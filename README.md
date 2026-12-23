@@ -8,6 +8,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-Gateway%20v3.1-009688?logo=fastapi&logoColor=white)
 ![TFLite](https://img.shields.io/badge/TensorFlow%20Lite-INT8%203.28%20MB-FF6F00?logo=tensorflow&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 Stratum is an offline-first industrial defect inspection, worker safety, and delay-tolerant local Wi-Fi communication platform built for connectivity-constrained environments—such as offshore rigs, ship compartments, bridges, refineries, and machinery rooms—where cloud and cellular access are unavailable.
 
@@ -34,6 +35,7 @@ Stratum is an offline-first industrial defect inspection, worker safety, and del
 - [Security Architecture & Limitations](#security-architecture--limitations)
 - [Documentation Index](#documentation-index)
 - [Dataset Attribution](#dataset-attribution)
+- [License](#license)
 
 ---
 
@@ -354,3 +356,9 @@ The training and evaluation benchmarks were constructed from public **CC BY 4.0*
 - `LibreYOLO/corrosion-bi3q3` (Roboflow-100 Benchmark, CC BY 4.0)
 - `avinashhm/The-Welding-Defect-Dataset` (CC BY 4.0)
 - `khoaliamle/Corrosion_Rust` (CC BY 4.0)
+
+---
+
+## License
+
+This project's source code is licensed under the [MIT License](LICENSE). Third-party dataset images under `data/processed_v3_clean/` remain subject to their original CC BY 4.0 licenses listed above.
