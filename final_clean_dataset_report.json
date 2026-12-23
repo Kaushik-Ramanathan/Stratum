@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-11-11T13:15:00+05:30",
+  "dataset_name": "Stratum Clean Industrial Defect Benchmark v3",
+  "random_seed": 42,
+  "classes": [
+    "CORROSION_RUST",
+    "STRUCTURAL_CRACK",
+    "WELD_DEFECT",
+    "SURFACE_DAMAGE",
+    "SOUND_EQUIPMENT"
+  ],
+  "total_valid_images": 844,
+  "splits_summary": {
+    "train": 676,
+    "val": 84,
+    "test": 84,
+    "split_ratios": {
+      "train": 0.8009,
+      "val": 0.0995,
+      "test": 0.0995
+    }
+  },
+  "class_support_analysis": {
+    "CORROSION_RUST": {
+      "original_count": 180,
+      "excluded_count": 16,
+      "valid_count": 164,
+      "retention_percentage": 91.11,
+      "status": "SUFFICIENT"
+    },
+    "STRUCTURAL_CRACK": {
+      "original_count": 180,
+      "excluded_count": 6,
+      "valid_count": 174,
+      "retention_percentage": 96.67,
+      "status": "SUFFICIENT"
+    },
+    "WELD_DEFECT": {
+      "original_count": 180,
+      "excluded_count": 1,
+      "valid_count": 179,
+      "retention_percentage": 99.44,
+      "status": "SUFFICIENT"
+    },
+    "SURFACE_DAMAGE": {
+      "original_count": 180,
+      "excluded_count": 32,
+      "valid_count": 148,
+      "retention_percentage": 82.22,
+      "status": "SUFFICIENT"
+    },
+    "SOUND_EQUIPMENT": {
+      "original_count": 180,
+      "excluded_count": 1,
+      "valid_count": 179,
+      "retention_percentage": 99.44,
+      "status": "SUFFICIENT"
+    }
+  },
+  "class_distribution_by_split": {
+    "train": {
+      "CORROSION_RUST": 132,
+      "STRUCTURAL_CRACK": 140,
+      "WELD_DEFECT": 143,
+      "SURFACE_DAMAGE": 118,
+      "SOUND_EQUIPMENT": 143
+    },
+    "val": {
+      "CORROSION_RUST": 16,
+      "STRUCTURAL_CRACK": 17,
+      "WELD_DEFECT": 18,
+      "SURFACE_DAMAGE": 15,
+      "SOUND_EQUIPMENT": 18
+    },
+    "test": {
+      "CORROSION_RUST": 16,
+      "STRUCTURAL_CRACK": 17,
+      "WELD_DEFECT": 18,
+      "SURFACE_DAMAGE": 15,
+      "SOUND_EQUIPMENT": 18
+    }
+  },
+  "leakage_verification": {
+    "cross_split_direct_duplicates": 0,
+    "cross_split_horizontal_mirror_duplicates": 0,
+    "status": "PASSED_ZERO_LEAKAGE"
+  }
+}

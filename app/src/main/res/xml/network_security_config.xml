@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stratum Local Wi-Fi Prototype Network Security Config.
+  Android's <domain-config> only matches hostnames and cannot express arbitrary
+  user-entered RFC1918 local IPv4 addresses (such as Windows 11 Mobile Hotspot IPs).
+  Cleartext HTTP is therefore enabled here for trusted local Wi-Fi operation, while
+  GatewayConfig enforces in code that plaintext HTTP is strictly restricted to
+  private RFC1918 / link-local / loopback addresses and rejected for public hosts.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

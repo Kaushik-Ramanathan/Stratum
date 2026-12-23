@@ -1,0 +1,48 @@
+{
+  "dataset_name": "Stratum Expanded Unified Industrial Defect Benchmark",
+  "random_seed": 42,
+  "classes": [
+    "CORROSION_RUST",
+    "STRUCTURAL_CRACK",
+    "WELD_DEFECT",
+    "SURFACE_DAMAGE",
+    "SOUND_EQUIPMENT"
+  ],
+  "splits": {
+    "train": 720,
+    "val": 90,
+    "test": 90
+  },
+  "class_distribution": {
+    "CORROSION_RUST": {
+      "total": 180,
+      "train": 144,
+      "val": 18,
+      "test": 18
+    },
+    "STRUCTURAL_CRACK": {
+      "total": 180,
+      "train": 144,
+      "val": 18,
+      "test": 18
+    },
+    "WELD_DEFECT": {
+      "total": 180,
+      "train": 144,
+      "val": 18,
+      "test": 18
+    },
+    "SURFACE_DAMAGE": {
+      "total": 180,
+      "train": 144,
+      "val": 18,
+      "test": 18
+    },
+    "SOUND_EQUIPMENT": {
+      "total": 180,
+      "train": 144,
+      "val": 18,
+      "test": 18
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "dataset_name": "Stratum Unified Industrial Defect Benchmark",
+  "total_images": 900,
+  "corrupted_images": 0,
+  "splits_summary": {
+    "train": {
+      "count": 720,
+      "ratio": 0.8
+    },
+    "val": {
+      "count": 90,
+      "ratio": 0.1
+    },
+    "test": {
+      "count": 90,
+      "ratio": 0.1
+    },
+    "rule_compliance_80_20": {
+      "train_pct": 80.0,
+      "holdout_pct": 20.0,
+      "compliant": true
+    }
+  },
+  "class_breakdown": {
+    "CORROSION_RUST": {
+      "train": 144,
+      "total": 180,
+      "val": 18,
+      "test": 18
+    },
+    "STRUCTURAL_CRACK": {
+      "train": 144,
+      "total": 180,
+      "val": 18,
+      "test": 18
+    },
+    "WELD_DEFECT": {
+      "train": 144,
+      "total": 180,
+      "val": 18,
+      "test": 18
+    },
+    "SURFACE_DAMAGE": {
+      "train": 144,
+      "total": 180,
+      "val": 18,
+      "test": 18
+    },
+    "SOUND_EQUIPMENT": {
+      "train": 144,
+      "total": 180,
+      "val": 18,
+      "test": 18
+    }
+  },
+  "rgb_channel_stats": {
+    "mean_255": [
+      137.53627836651273,
+      136.02178262498643,
+      129.0780755848355
+    ],
+    "std_255": [
+      40.5262693728341,
+      40.005448002020515,
+      41.31530460384157
+    ],
+    "mean_norm": [
+      0.5393579543784813,
+      0.5334187553921036,
+      0.5061885317052373
+    ],
+    "std_norm": [
+      0.15892654656013372,
+      0.15688410981184517,
+      0.16202080236800614
+    ]
+  },
+  "per_class_visual_stats": {
+    "CORROSION_RUST": {
+      "mean_brightness": 114.30129013061523,
+      "std_brightness": 25.831174209463516,
+      "mean_contrast": 34.28989258342319,
+      "std_contrast": 15.789884980813785,
+      "sample_count": 180
+    },
+    "STRUCTURAL_CRACK": {
+      "mean_brightness": 177.53410742017957,
+      "std_brightness": 29.763394464131945,
+      "mean_contrast": 45.87610708872477,
+      "std_contrast": 13.38979604909634,
+      "sample_count": 180
+    },
+    "WELD_DEFECT": {
+      "mean_brightness": 131.02213781144883,
+      "std_brightness": 44.88649179669247,
+      "mean_contrast": 49.80342511600918,
+      "std_contrast": 10.130509375018146,
+      "sample_count": 180
+    },
+    "SURFACE_DAMAGE": {
+      "mean_brightness": 118.47529428270128,
+      "std_brightness": 14.152975727430265,
+      "mean_contrast": 45.49557278156281,
+      "std_contrast": 21.813794710184943,
+      "sample_count": 180
+    },
+    "SOUND_EQUIPMENT": {
+      "mean_brightness": 137.08234608968098,
+      "std_brightness": 35.00228238259516,
+      "mean_contrast": 23.6139829410447,
+      "std_contrast": 13.251178115348885,
+      "sample_count": 180
+    }
+  },
+  "cross_split_leakage_audit": {
+    "near_duplicates_found": 0,
+    "leakage_pairs": []
+  }
+}

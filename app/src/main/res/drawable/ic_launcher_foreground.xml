@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Precision Hexagon Outline matching reference image -->
+    <path
+        android:fillColor="#222222"
+        android:pathData="M 54.0,33.16 L 71.39,43.74 L 71.39,64.26 L 54.0,74.84 L 36.61,64.26 L 36.61,43.74 Z M 38.88,45.14 L 38.88,62.86 L 54.0,72.04 L 69.12,62.86 L 69.12,45.14 L 54.0,35.96 Z" />
+</vector>

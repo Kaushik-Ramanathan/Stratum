@@ -1,0 +1,4242 @@
+{
+  "audit_timestamp": "2026-11-10 20:58:55",
+  "dataset_leakage_and_duplicate_audit": {
+    "total_images": 900,
+    "exact_byte_or_pixel_duplicates": 0,
+    "dhash_direct_pairs_le_4": 27,
+    "dhash_direct_cross_split_pairs_le_4": 9,
+    "true_direct_visual_duplicates_rmse_lt_15": 0,
+    "true_direct_visual_duplicates_list": [],
+    "all_direct_dhash_cross_split_pairs": [
+      {
+        "img1": "train/CORROSION_RUST/CORROSION_RUST_0065.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "CORROSION_RUST",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": false,
+        "dhash_distance": 2,
+        "pixel_rmse": 25.83,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0001.jpg",
+        "img2": "val/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0007.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "STRUCTURAL_CRACK",
+        "class2": "STRUCTURAL_CRACK",
+        "same_split": false,
+        "same_class": true,
+        "dhash_distance": 4,
+        "pixel_rmse": 26.75,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0001.jpg",
+        "img2": "val/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0009.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "STRUCTURAL_CRACK",
+        "class2": "STRUCTURAL_CRACK",
+        "same_split": false,
+        "same_class": true,
+        "dhash_distance": 4,
+        "pixel_rmse": 26.45,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0119.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "STRUCTURAL_CRACK",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": false,
+        "dhash_distance": 2,
+        "pixel_rmse": 50.5,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/WELD_DEFECT/WELD_DEFECT_0137.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "WELD_DEFECT",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": false,
+        "dhash_distance": 3,
+        "pixel_rmse": 52.72,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0015.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": true,
+        "dhash_distance": 4,
+        "pixel_rmse": 27.77,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0066.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": true,
+        "dhash_distance": 3,
+        "pixel_rmse": 30.6,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/SOUND_EQUIPMENT/SOUND_EQUIPMENT_0052.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "SOUND_EQUIPMENT",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": false,
+        "dhash_distance": 4,
+        "pixel_rmse": 79.22,
+        "is_true_visual_duplicate": false
+      },
+      {
+        "img1": "train/SOUND_EQUIPMENT/SOUND_EQUIPMENT_0134.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "SOUND_EQUIPMENT",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": false,
+        "dhash_distance": 2,
+        "pixel_rmse": 29.35,
+        "is_true_visual_duplicate": false
+      }
+    ],
+    "dhash_flip_pairs_le_4": 43,
+    "true_horizontal_mirror_pairs_rmse_lt_5": 11,
+    "true_horizontal_mirror_within_split": [
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0001.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0134.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 1.11,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0013.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0101.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 1,
+        "mirror_pixel_rmse": 0.64,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0015.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0122.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.94,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0019.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0094.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.69,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0026.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0119.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.83,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0034.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0121.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.85,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0041.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0070.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.69,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0086.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0114.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.94,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0104.jpg",
+        "img2": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0115.jpg",
+        "split1": "train",
+        "split2": "train",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.67,
+        "is_exact_horizontal_flip": true
+      },
+      {
+        "img1": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0007.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0017.jpg",
+        "split1": "val",
+        "split2": "val",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": true,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 1.13,
+        "is_exact_horizontal_flip": true
+      }
+    ],
+    "true_horizontal_mirror_cross_split": [
+      {
+        "img1": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0118.jpg",
+        "img2": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+        "split1": "train",
+        "split2": "val",
+        "class1": "SURFACE_DAMAGE",
+        "class2": "SURFACE_DAMAGE",
+        "same_split": false,
+        "same_class": true,
+        "flip_dhash_distance": 0,
+        "mirror_pixel_rmse": 0.52,
+        "is_exact_horizontal_flip": true
+      }
+    ]
+  },
+  "fallback_backbone_inspection": {
+    "path": "C:\\project2\\app\\src\\main\\assets\\backbone.tflite",
+    "size_bytes": 3292096,
+    "size_mb": 3.1396,
+    "sha256": "d8f2648e5ffdd13fb100e360207d58aabc2ae349eb3239980e171982eb42d2e8",
+    "quantization_mode": "Dynamic-Range Quantization (INT8 Weights >=1024 elems, FP32 Small Weights/Biases, FP32 Activations & I/O)",
+    "total_tensors": 247,
+    "total_operators": 118,
+    "weight_dtype_counts": {
+      "FLOAT32": 70,
+      "INT32": 1,
+      "INT8": 57
+    },
+    "activation_dtype_counts": {
+      "FLOAT32": 119
+    },
+    "quantized_weights": 57,
+    "quantized_activations": 0
+  },
+  "models_comparison": {
+    "fp32": {
+      "name": "MobileNetV3-Large FP32",
+      "flatbuffer_info": {
+        "path": "C:\\project2\\data\\models\\stratum_mobilenetv3_fp32.tflite",
+        "size_bytes": 12420944,
+        "size_mb": 11.8455,
+        "sha256": "13de3b9fad0bc2f8ad10c2c1ebf06d6df04422fb04226c09cc5c75500909b9b0",
+        "quantization_mode": "Unquantized Float32 (FP32 Weights, Biases, Activations & I/O)",
+        "total_tensors": 262,
+        "total_operators": 126,
+        "weight_dtype_counts": {
+          "FLOAT32": 131,
+          "INT32": 4
+        },
+        "activation_dtype_counts": {
+          "FLOAT32": 124,
+          "INT32": 3
+        },
+        "quantized_weights": 0,
+        "quantized_activations": 0
+      },
+      "benchmark": {
+        "file_size_mb": 11.8455,
+        "file_size_bytes": 12420944,
+        "init_time_ms": 69.93,
+        "mean_latency_ms": 75.19,
+        "p50_latency_ms": 76.33,
+        "p95_latency_ms": 94.33,
+        "p99_latency_ms": 106.34,
+        "constant_weights_ram_mb": 11.7623,
+        "activation_arena_ram_mb": 28.2152,
+        "total_estimated_runtime_ram_mb": 39.9775
+      },
+      "val": {
+        "total_samples": 90,
+        "correct": 84,
+        "misclassified_count": 6,
+        "accuracy": 0.933333,
+        "weighted_precision": 0.934683,
+        "weighted_recall": 0.933333,
+        "weighted_f1": 0.932585,
+        "macro_precision": 0.934683,
+        "macro_recall": 0.933333,
+        "macro_f1": 0.932585,
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            16,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            17
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.9375,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8823529411764706,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.8947368421052632,
+            "recall": 0.9444444444444444,
+            "f1-score": 0.918918918918919,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0004.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8323,
+            "true_class_prob": 0.1164,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1164,
+            "margin": 0.7159,
+            "entropy": 0.581,
+            "brightness": 125.9,
+            "contrast": 56.28,
+            "probabilities": {
+              "CORROSION_RUST": 0.1164,
+              "STRUCTURAL_CRACK": 0.0024,
+              "WELD_DEFECT": 0.0048,
+              "SURFACE_DAMAGE": 0.8323,
+              "SOUND_EQUIPMENT": 0.044
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0007.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.839,
+            "true_class_prob": 0.1356,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1356,
+            "margin": 0.7034,
+            "entropy": 0.5364,
+            "brightness": 137.89,
+            "contrast": 71.1,
+            "probabilities": {
+              "CORROSION_RUST": 0.1356,
+              "STRUCTURAL_CRACK": 0.0138,
+              "WELD_DEFECT": 0.0074,
+              "SURFACE_DAMAGE": 0.0041,
+              "SOUND_EQUIPMENT": 0.839
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0009.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.8478,
+            "true_class_prob": 0.121,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.121,
+            "margin": 0.7268,
+            "entropy": 0.5369,
+            "brightness": 142.88,
+            "contrast": 29.68,
+            "probabilities": {
+              "CORROSION_RUST": 0.121,
+              "STRUCTURAL_CRACK": 0.0142,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.0092,
+              "SOUND_EQUIPMENT": 0.8478
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0003.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.6635,
+            "true_class_prob": 0.0179,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2694,
+            "margin": 0.3941,
+            "entropy": 0.8574,
+            "brightness": 122.39,
+            "contrast": 54.5,
+            "probabilities": {
+              "CORROSION_RUST": 0.2694,
+              "STRUCTURAL_CRACK": 0.0179,
+              "WELD_DEFECT": 0.0461,
+              "SURFACE_DAMAGE": 0.6635,
+              "SOUND_EQUIPMENT": 0.0031
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0014.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6517,
+            "true_class_prob": 0.0556,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2505,
+            "margin": 0.4011,
+            "entropy": 0.9487,
+            "brightness": 138.07,
+            "contrast": 93.51,
+            "probabilities": {
+              "CORROSION_RUST": 0.6517,
+              "STRUCTURAL_CRACK": 0.0556,
+              "WELD_DEFECT": 0.0175,
+              "SURFACE_DAMAGE": 0.2505,
+              "SOUND_EQUIPMENT": 0.0247
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0013.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "STRUCTURAL_CRACK",
+            "pred_idx": 1,
+            "confidence": 0.7781,
+            "true_class_prob": 0.18,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.18,
+            "margin": 0.5981,
+            "entropy": 0.6699,
+            "brightness": 129.47,
+            "contrast": 49.48,
+            "probabilities": {
+              "CORROSION_RUST": 0.0297,
+              "STRUCTURAL_CRACK": 0.7781,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.0043,
+              "SOUND_EQUIPMENT": 0.18
+            }
+          }
+        ]
+      },
+      "test": {
+        "total_samples": 90,
+        "correct": 77,
+        "misclassified_count": 13,
+        "accuracy": 0.855556,
+        "weighted_precision": 0.85678,
+        "weighted_recall": 0.855556,
+        "weighted_f1": 0.855111,
+        "macro_precision": 0.85678,
+        "macro_recall": 0.855556,
+        "macro_f1": 0.855111,
+        "confusion_matrix": [
+          [
+            13,
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            1,
+            16,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.7647058823529411,
+            "recall": 0.7222222222222222,
+            "f1-score": 0.7428571428571429,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.7368421052631579,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7567567567567568,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0002.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.4507,
+            "true_class_prob": 0.3674,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.3674,
+            "margin": 0.0833,
+            "entropy": 1.1975,
+            "brightness": 119.01,
+            "contrast": 65.87,
+            "probabilities": {
+              "CORROSION_RUST": 0.3674,
+              "STRUCTURAL_CRACK": 0.119,
+              "WELD_DEFECT": 0.028,
+              "SURFACE_DAMAGE": 0.4507,
+              "SOUND_EQUIPMENT": 0.0349
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0005.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "WELD_DEFECT",
+            "pred_idx": 2,
+            "confidence": 0.4824,
+            "true_class_prob": 0.2026,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.266,
+            "margin": 0.2164,
+            "entropy": 1.2092,
+            "brightness": 100.85,
+            "contrast": 43.26,
+            "probabilities": {
+              "CORROSION_RUST": 0.2026,
+              "STRUCTURAL_CRACK": 0.0244,
+              "WELD_DEFECT": 0.4824,
+              "SURFACE_DAMAGE": 0.266,
+              "SOUND_EQUIPMENT": 0.0246
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0006.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.9828,
+            "true_class_prob": 0.0036,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.0076,
+            "margin": 0.9752,
+            "entropy": 0.1089,
+            "brightness": 121.55,
+            "contrast": 13.15,
+            "probabilities": {
+              "CORROSION_RUST": 0.0036,
+              "STRUCTURAL_CRACK": 0.0042,
+              "WELD_DEFECT": 0.0018,
+              "SURFACE_DAMAGE": 0.9828,
+              "SOUND_EQUIPMENT": 0.0076
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0012.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.706,
+            "true_class_prob": 0.2054,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2054,
+            "margin": 0.5006,
+            "entropy": 0.8757,
+            "brightness": 87.72,
+            "contrast": 44.17,
+            "probabilities": {
+              "CORROSION_RUST": 0.2054,
+              "STRUCTURAL_CRACK": 0.0241,
+              "WELD_DEFECT": 0.0467,
+              "SURFACE_DAMAGE": 0.706,
+              "SOUND_EQUIPMENT": 0.0178
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0016.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8354,
+            "true_class_prob": 0.0978,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.0978,
+            "margin": 0.7376,
+            "entropy": 0.619,
+            "brightness": 123.07,
+            "contrast": 44.59,
+            "probabilities": {
+              "CORROSION_RUST": 0.0978,
+              "STRUCTURAL_CRACK": 0.0196,
+              "WELD_DEFECT": 0.04,
+              "SURFACE_DAMAGE": 0.8354,
+              "SOUND_EQUIPMENT": 0.0072
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0006.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.3857,
+            "true_class_prob": 0.1027,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3834,
+            "margin": 0.0023,
+            "entropy": 1.3186,
+            "brightness": 115.84,
+            "contrast": 42.65,
+            "probabilities": {
+              "CORROSION_RUST": 0.3857,
+              "STRUCTURAL_CRACK": 0.1027,
+              "WELD_DEFECT": 0.0762,
+              "SURFACE_DAMAGE": 0.3834,
+              "SOUND_EQUIPMENT": 0.0519
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0015.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8562,
+            "true_class_prob": 0.0312,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.0591,
+            "margin": 0.7971,
+            "entropy": 0.5964,
+            "brightness": 123.52,
+            "contrast": 57.4,
+            "probabilities": {
+              "CORROSION_RUST": 0.0591,
+              "STRUCTURAL_CRACK": 0.0312,
+              "WELD_DEFECT": 0.0388,
+              "SURFACE_DAMAGE": 0.8562,
+              "SOUND_EQUIPMENT": 0.0147
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0004.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.6551,
+            "true_class_prob": 0.2386,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.2386,
+            "margin": 0.4164,
+            "entropy": 0.97,
+            "brightness": 117.29,
+            "contrast": 30.43,
+            "probabilities": {
+              "CORROSION_RUST": 0.0497,
+              "STRUCTURAL_CRACK": 0.0298,
+              "WELD_DEFECT": 0.2386,
+              "SURFACE_DAMAGE": 0.0269,
+              "SOUND_EQUIPMENT": 0.6551
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0015.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.9153,
+            "true_class_prob": 0.0471,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.0471,
+            "margin": 0.8682,
+            "entropy": 0.383,
+            "brightness": 202.03,
+            "contrast": 35.94,
+            "probabilities": {
+              "CORROSION_RUST": 0.0208,
+              "STRUCTURAL_CRACK": 0.0133,
+              "WELD_DEFECT": 0.0471,
+              "SURFACE_DAMAGE": 0.0036,
+              "SOUND_EQUIPMENT": 0.9153
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0000.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.625,
+            "true_class_prob": 0.3244,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3244,
+            "margin": 0.3006,
+            "entropy": 0.8625,
+            "brightness": 112.22,
+            "contrast": 36.38,
+            "probabilities": {
+              "CORROSION_RUST": 0.625,
+              "STRUCTURAL_CRACK": 0.0094,
+              "WELD_DEFECT": 0.0237,
+              "SURFACE_DAMAGE": 0.3244,
+              "SOUND_EQUIPMENT": 0.0176
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0006.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6503,
+            "true_class_prob": 0.1945,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.1945,
+            "margin": 0.4558,
+            "entropy": 0.9541,
+            "brightness": 119.32,
+            "contrast": 59.85,
+            "probabilities": {
+              "CORROSION_RUST": 0.6503,
+              "STRUCTURAL_CRACK": 0.1377,
+              "WELD_DEFECT": 0.0079,
+              "SURFACE_DAMAGE": 0.1945,
+              "SOUND_EQUIPMENT": 0.0096
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0008.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8991,
+            "true_class_prob": 0.0721,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.0721,
+            "margin": 0.827,
+            "entropy": 0.404,
+            "brightness": 112.72,
+            "contrast": 55.65,
+            "probabilities": {
+              "CORROSION_RUST": 0.8991,
+              "STRUCTURAL_CRACK": 0.0236,
+              "WELD_DEFECT": 0.0015,
+              "SURFACE_DAMAGE": 0.0721,
+              "SOUND_EQUIPMENT": 0.0036
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0011.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "STRUCTURAL_CRACK",
+            "pred_idx": 1,
+            "confidence": 0.4412,
+            "true_class_prob": 0.3948,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3948,
+            "margin": 0.0463,
+            "entropy": 1.1881,
+            "brightness": 119.8,
+            "contrast": 43.21,
+            "probabilities": {
+              "CORROSION_RUST": 0.0895,
+              "STRUCTURAL_CRACK": 0.4412,
+              "WELD_DEFECT": 0.0313,
+              "SURFACE_DAMAGE": 0.3948,
+              "SOUND_EQUIPMENT": 0.0431
+            }
+          }
+        ]
+      }
+    },
+    "fp16": {
+      "name": "MobileNetV3-Large Float16",
+      "flatbuffer_info": {
+        "path": "C:\\project2\\data\\models\\stratum_mobilenetv3_fp16.tflite",
+        "size_bytes": 6254636,
+        "size_mb": 5.9649,
+        "sha256": "ba050d968a388d41fea691cc8103723595fe2696036bea6948486ad6ec37a557",
+        "quantization_mode": "Float16 Quantization (IEEE-754 FP16 Weights, FP32 Activations & I/O)",
+        "total_tensors": 262,
+        "total_operators": 126,
+        "weight_dtype_counts": {
+          "FLOAT16": 131,
+          "INT32": 4
+        },
+        "activation_dtype_counts": {
+          "FLOAT32": 124,
+          "INT32": 3
+        },
+        "quantized_weights": 0,
+        "quantized_activations": 0
+      },
+      "benchmark": {
+        "file_size_mb": 5.9649,
+        "file_size_bytes": 6254636,
+        "init_time_ms": 84.5,
+        "mean_latency_ms": 65.35,
+        "p50_latency_ms": 64.52,
+        "p95_latency_ms": 74.66,
+        "p99_latency_ms": 93.77,
+        "constant_weights_ram_mb": 5.8812,
+        "activation_arena_ram_mb": 28.2152,
+        "total_estimated_runtime_ram_mb": 34.0964
+      },
+      "val": {
+        "total_samples": 90,
+        "correct": 84,
+        "misclassified_count": 6,
+        "accuracy": 0.933333,
+        "weighted_precision": 0.934683,
+        "weighted_recall": 0.933333,
+        "weighted_f1": 0.932585,
+        "macro_precision": 0.934683,
+        "macro_recall": 0.933333,
+        "macro_f1": 0.932585,
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            16,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            17
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.9375,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8823529411764706,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.8947368421052632,
+            "recall": 0.9444444444444444,
+            "f1-score": 0.918918918918919,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0004.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8347,
+            "true_class_prob": 0.1137,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1137,
+            "margin": 0.721,
+            "entropy": 0.5766,
+            "brightness": 125.9,
+            "contrast": 56.28,
+            "probabilities": {
+              "CORROSION_RUST": 0.1137,
+              "STRUCTURAL_CRACK": 0.0024,
+              "WELD_DEFECT": 0.0048,
+              "SURFACE_DAMAGE": 0.8347,
+              "SOUND_EQUIPMENT": 0.0444
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0007.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.8421,
+            "true_class_prob": 0.1338,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1338,
+            "margin": 0.7083,
+            "entropy": 0.5274,
+            "brightness": 137.89,
+            "contrast": 71.1,
+            "probabilities": {
+              "CORROSION_RUST": 0.1338,
+              "STRUCTURAL_CRACK": 0.013,
+              "WELD_DEFECT": 0.0071,
+              "SURFACE_DAMAGE": 0.004,
+              "SOUND_EQUIPMENT": 0.8421
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0009.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.8469,
+            "true_class_prob": 0.1222,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1222,
+            "margin": 0.7247,
+            "entropy": 0.5381,
+            "brightness": 142.88,
+            "contrast": 29.68,
+            "probabilities": {
+              "CORROSION_RUST": 0.1222,
+              "STRUCTURAL_CRACK": 0.0141,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.0091,
+              "SOUND_EQUIPMENT": 0.8469
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0003.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.6636,
+            "true_class_prob": 0.0177,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2692,
+            "margin": 0.3943,
+            "entropy": 0.8572,
+            "brightness": 122.39,
+            "contrast": 54.5,
+            "probabilities": {
+              "CORROSION_RUST": 0.2692,
+              "STRUCTURAL_CRACK": 0.0177,
+              "WELD_DEFECT": 0.0464,
+              "SURFACE_DAMAGE": 0.6636,
+              "SOUND_EQUIPMENT": 0.0031
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0014.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6472,
+            "true_class_prob": 0.0559,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2543,
+            "margin": 0.3929,
+            "entropy": 0.9546,
+            "brightness": 138.07,
+            "contrast": 93.51,
+            "probabilities": {
+              "CORROSION_RUST": 0.6472,
+              "STRUCTURAL_CRACK": 0.0559,
+              "WELD_DEFECT": 0.0177,
+              "SURFACE_DAMAGE": 0.2543,
+              "SOUND_EQUIPMENT": 0.025
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0013.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "STRUCTURAL_CRACK",
+            "pred_idx": 1,
+            "confidence": 0.7805,
+            "true_class_prob": 0.1778,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.1778,
+            "margin": 0.6026,
+            "entropy": 0.6659,
+            "brightness": 129.47,
+            "contrast": 49.48,
+            "probabilities": {
+              "CORROSION_RUST": 0.0298,
+              "STRUCTURAL_CRACK": 0.7805,
+              "WELD_DEFECT": 0.0077,
+              "SURFACE_DAMAGE": 0.0043,
+              "SOUND_EQUIPMENT": 0.1778
+            }
+          }
+        ]
+      },
+      "test": {
+        "total_samples": 90,
+        "correct": 77,
+        "misclassified_count": 13,
+        "accuracy": 0.855556,
+        "weighted_precision": 0.858971,
+        "weighted_recall": 0.855556,
+        "weighted_f1": 0.855498,
+        "macro_precision": 0.858971,
+        "macro_recall": 0.855556,
+        "macro_f1": 0.855498,
+        "confusion_matrix": [
+          [
+            13,
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.8125,
+            "recall": 0.7222222222222222,
+            "f1-score": 0.7647058823529411,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.7,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7368421052631579,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0002.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.454,
+            "true_class_prob": 0.3647,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.3647,
+            "margin": 0.0892,
+            "entropy": 1.1963,
+            "brightness": 119.01,
+            "contrast": 65.87,
+            "probabilities": {
+              "CORROSION_RUST": 0.3647,
+              "STRUCTURAL_CRACK": 0.1183,
+              "WELD_DEFECT": 0.0279,
+              "SURFACE_DAMAGE": 0.454,
+              "SOUND_EQUIPMENT": 0.035
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0005.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "WELD_DEFECT",
+            "pred_idx": 2,
+            "confidence": 0.4816,
+            "true_class_prob": 0.2019,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2683,
+            "margin": 0.2134,
+            "entropy": 1.2076,
+            "brightness": 100.85,
+            "contrast": 43.26,
+            "probabilities": {
+              "CORROSION_RUST": 0.2019,
+              "STRUCTURAL_CRACK": 0.0236,
+              "WELD_DEFECT": 0.4816,
+              "SURFACE_DAMAGE": 0.2683,
+              "SOUND_EQUIPMENT": 0.0246
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0006.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.9833,
+            "true_class_prob": 0.0035,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.0074,
+            "margin": 0.9759,
+            "entropy": 0.1061,
+            "brightness": 121.55,
+            "contrast": 13.15,
+            "probabilities": {
+              "CORROSION_RUST": 0.0035,
+              "STRUCTURAL_CRACK": 0.0041,
+              "WELD_DEFECT": 0.0017,
+              "SURFACE_DAMAGE": 0.9833,
+              "SOUND_EQUIPMENT": 0.0074
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0012.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.7059,
+            "true_class_prob": 0.2056,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2056,
+            "margin": 0.5003,
+            "entropy": 0.8756,
+            "brightness": 87.72,
+            "contrast": 44.17,
+            "probabilities": {
+              "CORROSION_RUST": 0.2056,
+              "STRUCTURAL_CRACK": 0.0241,
+              "WELD_DEFECT": 0.0465,
+              "SURFACE_DAMAGE": 0.7059,
+              "SOUND_EQUIPMENT": 0.0179
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0016.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8349,
+            "true_class_prob": 0.0984,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.0984,
+            "margin": 0.7364,
+            "entropy": 0.6199,
+            "brightness": 123.07,
+            "contrast": 44.59,
+            "probabilities": {
+              "CORROSION_RUST": 0.0984,
+              "STRUCTURAL_CRACK": 0.0197,
+              "WELD_DEFECT": 0.0399,
+              "SURFACE_DAMAGE": 0.8349,
+              "SOUND_EQUIPMENT": 0.0071
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0006.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.3854,
+            "true_class_prob": 0.1022,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.3851,
+            "margin": 0.0002,
+            "entropy": 1.3164,
+            "brightness": 115.84,
+            "contrast": 42.65,
+            "probabilities": {
+              "CORROSION_RUST": 0.3851,
+              "STRUCTURAL_CRACK": 0.1022,
+              "WELD_DEFECT": 0.0756,
+              "SURFACE_DAMAGE": 0.3854,
+              "SOUND_EQUIPMENT": 0.0517
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0015.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8562,
+            "true_class_prob": 0.0313,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.059,
+            "margin": 0.7971,
+            "entropy": 0.5965,
+            "brightness": 123.52,
+            "contrast": 57.4,
+            "probabilities": {
+              "CORROSION_RUST": 0.059,
+              "STRUCTURAL_CRACK": 0.0313,
+              "WELD_DEFECT": 0.0386,
+              "SURFACE_DAMAGE": 0.8562,
+              "SOUND_EQUIPMENT": 0.0148
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0004.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.647,
+            "true_class_prob": 0.2427,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.2427,
+            "margin": 0.4043,
+            "entropy": 0.9852,
+            "brightness": 117.29,
+            "contrast": 30.43,
+            "probabilities": {
+              "CORROSION_RUST": 0.0517,
+              "STRUCTURAL_CRACK": 0.0306,
+              "WELD_DEFECT": 0.2427,
+              "SURFACE_DAMAGE": 0.028,
+              "SOUND_EQUIPMENT": 0.647
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0015.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.9173,
+            "true_class_prob": 0.0457,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.0457,
+            "margin": 0.8716,
+            "entropy": 0.3762,
+            "brightness": 202.03,
+            "contrast": 35.94,
+            "probabilities": {
+              "CORROSION_RUST": 0.0203,
+              "STRUCTURAL_CRACK": 0.0132,
+              "WELD_DEFECT": 0.0457,
+              "SURFACE_DAMAGE": 0.0035,
+              "SOUND_EQUIPMENT": 0.9173
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0000.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6209,
+            "true_class_prob": 0.3276,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3276,
+            "margin": 0.2932,
+            "entropy": 0.8676,
+            "brightness": 112.22,
+            "contrast": 36.38,
+            "probabilities": {
+              "CORROSION_RUST": 0.6209,
+              "STRUCTURAL_CRACK": 0.0094,
+              "WELD_DEFECT": 0.0239,
+              "SURFACE_DAMAGE": 0.3276,
+              "SOUND_EQUIPMENT": 0.0181
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0006.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6546,
+            "true_class_prob": 0.1914,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.1914,
+            "margin": 0.4632,
+            "entropy": 0.9482,
+            "brightness": 119.32,
+            "contrast": 59.85,
+            "probabilities": {
+              "CORROSION_RUST": 0.6546,
+              "STRUCTURAL_CRACK": 0.1366,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.1914,
+              "SOUND_EQUIPMENT": 0.0096
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0008.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.901,
+            "true_class_prob": 0.0714,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.0714,
+            "margin": 0.8296,
+            "entropy": 0.3975,
+            "brightness": 112.72,
+            "contrast": 55.65,
+            "probabilities": {
+              "CORROSION_RUST": 0.901,
+              "STRUCTURAL_CRACK": 0.0225,
+              "WELD_DEFECT": 0.0015,
+              "SURFACE_DAMAGE": 0.0714,
+              "SOUND_EQUIPMENT": 0.0035
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0011.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "STRUCTURAL_CRACK",
+            "pred_idx": 1,
+            "confidence": 0.4405,
+            "true_class_prob": 0.3956,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3956,
+            "margin": 0.0449,
+            "entropy": 1.1882,
+            "brightness": 119.8,
+            "contrast": 43.21,
+            "probabilities": {
+              "CORROSION_RUST": 0.0895,
+              "STRUCTURAL_CRACK": 0.4405,
+              "WELD_DEFECT": 0.0313,
+              "SURFACE_DAMAGE": 0.3956,
+              "SOUND_EQUIPMENT": 0.0432
+            }
+          }
+        ]
+      }
+    },
+    "dynamic_range_int8": {
+      "name": "MobileNetV3-Large Dynamic-Range INT8 (Current Prod)",
+      "flatbuffer_info": {
+        "path": "C:\\project2\\data\\models\\stratum_mobilenetv3_quantized.tflite",
+        "size_bytes": 3439104,
+        "size_mb": 3.2798,
+        "sha256": "2e9e1749c3d7377af124cb93d91b3f1abc3cd23bec36fe1df00cac7744ffce66",
+        "quantization_mode": "Dynamic-Range Quantization (INT8 Weights >=1024 elems, FP32 Small Weights/Biases, FP32 Activations & I/O)",
+        "total_tensors": 262,
+        "total_operators": 126,
+        "weight_dtype_counts": {
+          "INT32": 4,
+          "FLOAT32": 73,
+          "INT8": 58
+        },
+        "activation_dtype_counts": {
+          "FLOAT32": 124,
+          "INT32": 3
+        },
+        "quantized_weights": 58,
+        "quantized_activations": 0
+      },
+      "benchmark": {
+        "file_size_mb": 3.2798,
+        "file_size_bytes": 3439104,
+        "init_time_ms": 576.97,
+        "mean_latency_ms": 69.25,
+        "p50_latency_ms": 68.41,
+        "p95_latency_ms": 79.17,
+        "p99_latency_ms": 92.45,
+        "constant_weights_ram_mb": 2.9981,
+        "activation_arena_ram_mb": 28.2152,
+        "total_estimated_runtime_ram_mb": 31.2133
+      },
+      "val": {
+        "total_samples": 90,
+        "correct": 84,
+        "misclassified_count": 6,
+        "accuracy": 0.933333,
+        "weighted_precision": 0.934683,
+        "weighted_recall": 0.933333,
+        "weighted_f1": 0.932585,
+        "macro_precision": 0.934683,
+        "macro_recall": 0.933333,
+        "macro_f1": 0.932585,
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            16,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            17
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.9375,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8823529411764706,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.8947368421052632,
+            "recall": 0.9444444444444444,
+            "f1-score": 0.918918918918919,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0004.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8476,
+            "true_class_prob": 0.0854,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.0854,
+            "margin": 0.7621,
+            "entropy": 0.5558,
+            "brightness": 125.9,
+            "contrast": 56.28,
+            "probabilities": {
+              "CORROSION_RUST": 0.0854,
+              "STRUCTURAL_CRACK": 0.0023,
+              "WELD_DEFECT": 0.0038,
+              "SURFACE_DAMAGE": 0.8476,
+              "SOUND_EQUIPMENT": 0.0609
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0007.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.8547,
+            "true_class_prob": 0.1247,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1247,
+            "margin": 0.73,
+            "entropy": 0.4946,
+            "brightness": 137.89,
+            "contrast": 71.1,
+            "probabilities": {
+              "CORROSION_RUST": 0.1247,
+              "STRUCTURAL_CRACK": 0.0104,
+              "WELD_DEFECT": 0.0066,
+              "SURFACE_DAMAGE": 0.0036,
+              "SOUND_EQUIPMENT": 0.8547
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0009.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.884,
+            "true_class_prob": 0.0957,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.0957,
+            "margin": 0.7883,
+            "entropy": 0.4338,
+            "brightness": 142.88,
+            "contrast": 29.68,
+            "probabilities": {
+              "CORROSION_RUST": 0.0957,
+              "STRUCTURAL_CRACK": 0.0105,
+              "WELD_DEFECT": 0.0046,
+              "SURFACE_DAMAGE": 0.0052,
+              "SOUND_EQUIPMENT": 0.884
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0003.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.6749,
+            "true_class_prob": 0.0168,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2604,
+            "margin": 0.4145,
+            "entropy": 0.8417,
+            "brightness": 122.39,
+            "contrast": 54.5,
+            "probabilities": {
+              "CORROSION_RUST": 0.2604,
+              "STRUCTURAL_CRACK": 0.0168,
+              "WELD_DEFECT": 0.0447,
+              "SURFACE_DAMAGE": 0.6749,
+              "SOUND_EQUIPMENT": 0.0032
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0014.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6442,
+            "true_class_prob": 0.0558,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2576,
+            "margin": 0.3866,
+            "entropy": 0.9571,
+            "brightness": 138.07,
+            "contrast": 93.51,
+            "probabilities": {
+              "CORROSION_RUST": 0.6442,
+              "STRUCTURAL_CRACK": 0.0558,
+              "WELD_DEFECT": 0.0187,
+              "SURFACE_DAMAGE": 0.2576,
+              "SOUND_EQUIPMENT": 0.0239
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0013.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "STRUCTURAL_CRACK",
+            "pred_idx": 1,
+            "confidence": 0.8039,
+            "true_class_prob": 0.1633,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.1633,
+            "margin": 0.6406,
+            "entropy": 0.6079,
+            "brightness": 129.47,
+            "contrast": 49.48,
+            "probabilities": {
+              "CORROSION_RUST": 0.0242,
+              "STRUCTURAL_CRACK": 0.8039,
+              "WELD_DEFECT": 0.005,
+              "SURFACE_DAMAGE": 0.0035,
+              "SOUND_EQUIPMENT": 0.1633
+            }
+          }
+        ]
+      },
+      "test": {
+        "total_samples": 90,
+        "correct": 77,
+        "misclassified_count": 13,
+        "accuracy": 0.855556,
+        "weighted_precision": 0.85678,
+        "weighted_recall": 0.855556,
+        "weighted_f1": 0.855111,
+        "macro_precision": 0.85678,
+        "macro_recall": 0.855556,
+        "macro_f1": 0.855111,
+        "confusion_matrix": [
+          [
+            13,
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            1,
+            16,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.7647058823529411,
+            "recall": 0.7222222222222222,
+            "f1-score": 0.7428571428571429,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.7368421052631579,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7567567567567568,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0002.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.4276,
+            "true_class_prob": 0.381,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.381,
+            "margin": 0.0466,
+            "entropy": 1.2072,
+            "brightness": 119.01,
+            "contrast": 65.87,
+            "probabilities": {
+              "CORROSION_RUST": 0.381,
+              "STRUCTURAL_CRACK": 0.1316,
+              "WELD_DEFECT": 0.0258,
+              "SURFACE_DAMAGE": 0.4276,
+              "SOUND_EQUIPMENT": 0.034
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0005.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "WELD_DEFECT",
+            "pred_idx": 2,
+            "confidence": 0.4846,
+            "true_class_prob": 0.1875,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2821,
+            "margin": 0.2025,
+            "entropy": 1.1951,
+            "brightness": 100.85,
+            "contrast": 43.26,
+            "probabilities": {
+              "CORROSION_RUST": 0.1875,
+              "STRUCTURAL_CRACK": 0.0219,
+              "WELD_DEFECT": 0.4846,
+              "SURFACE_DAMAGE": 0.2821,
+              "SOUND_EQUIPMENT": 0.024
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0006.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.9859,
+            "true_class_prob": 0.003,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.0064,
+            "margin": 0.9795,
+            "entropy": 0.092,
+            "brightness": 121.55,
+            "contrast": 13.15,
+            "probabilities": {
+              "CORROSION_RUST": 0.003,
+              "STRUCTURAL_CRACK": 0.0031,
+              "WELD_DEFECT": 0.0016,
+              "SURFACE_DAMAGE": 0.9859,
+              "SOUND_EQUIPMENT": 0.0064
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0012.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.7057,
+            "true_class_prob": 0.2015,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2015,
+            "margin": 0.5042,
+            "entropy": 0.8859,
+            "brightness": 87.72,
+            "contrast": 44.17,
+            "probabilities": {
+              "CORROSION_RUST": 0.2015,
+              "STRUCTURAL_CRACK": 0.0268,
+              "WELD_DEFECT": 0.0459,
+              "SURFACE_DAMAGE": 0.7057,
+              "SOUND_EQUIPMENT": 0.0201
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0016.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8465,
+            "true_class_prob": 0.088,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.088,
+            "margin": 0.7585,
+            "entropy": 0.594,
+            "brightness": 123.07,
+            "contrast": 44.59,
+            "probabilities": {
+              "CORROSION_RUST": 0.088,
+              "STRUCTURAL_CRACK": 0.0204,
+              "WELD_DEFECT": 0.0379,
+              "SURFACE_DAMAGE": 0.8465,
+              "SOUND_EQUIPMENT": 0.0072
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0006.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.3833,
+            "true_class_prob": 0.1097,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3779,
+            "margin": 0.0054,
+            "entropy": 1.3299,
+            "brightness": 115.84,
+            "contrast": 42.65,
+            "probabilities": {
+              "CORROSION_RUST": 0.3833,
+              "STRUCTURAL_CRACK": 0.1097,
+              "WELD_DEFECT": 0.0744,
+              "SURFACE_DAMAGE": 0.3779,
+              "SOUND_EQUIPMENT": 0.0546
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0015.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8693,
+            "true_class_prob": 0.026,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.055,
+            "margin": 0.8143,
+            "entropy": 0.5554,
+            "brightness": 123.52,
+            "contrast": 57.4,
+            "probabilities": {
+              "CORROSION_RUST": 0.055,
+              "STRUCTURAL_CRACK": 0.026,
+              "WELD_DEFECT": 0.035,
+              "SURFACE_DAMAGE": 0.8693,
+              "SOUND_EQUIPMENT": 0.0146
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0004.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.5948,
+            "true_class_prob": 0.2831,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.2831,
+            "margin": 0.3117,
+            "entropy": 1.0543,
+            "brightness": 117.29,
+            "contrast": 30.43,
+            "probabilities": {
+              "CORROSION_RUST": 0.0529,
+              "STRUCTURAL_CRACK": 0.0381,
+              "WELD_DEFECT": 0.2831,
+              "SURFACE_DAMAGE": 0.0312,
+              "SOUND_EQUIPMENT": 0.5948
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0015.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.9142,
+            "true_class_prob": 0.047,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.047,
+            "margin": 0.8672,
+            "entropy": 0.3882,
+            "brightness": 202.03,
+            "contrast": 35.94,
+            "probabilities": {
+              "CORROSION_RUST": 0.0202,
+              "STRUCTURAL_CRACK": 0.0147,
+              "WELD_DEFECT": 0.047,
+              "SURFACE_DAMAGE": 0.0039,
+              "SOUND_EQUIPMENT": 0.9142
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0000.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6349,
+            "true_class_prob": 0.3048,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3048,
+            "margin": 0.3301,
+            "entropy": 0.8834,
+            "brightness": 112.22,
+            "contrast": 36.38,
+            "probabilities": {
+              "CORROSION_RUST": 0.6349,
+              "STRUCTURAL_CRACK": 0.0119,
+              "WELD_DEFECT": 0.0239,
+              "SURFACE_DAMAGE": 0.3048,
+              "SOUND_EQUIPMENT": 0.0245
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0006.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6965,
+            "true_class_prob": 0.1631,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.1631,
+            "margin": 0.5334,
+            "entropy": 0.8842,
+            "brightness": 119.32,
+            "contrast": 59.85,
+            "probabilities": {
+              "CORROSION_RUST": 0.6965,
+              "STRUCTURAL_CRACK": 0.1244,
+              "WELD_DEFECT": 0.0077,
+              "SURFACE_DAMAGE": 0.1631,
+              "SOUND_EQUIPMENT": 0.0084
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0008.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.926,
+            "true_class_prob": 0.0528,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.0528,
+            "margin": 0.8732,
+            "entropy": 0.3203,
+            "brightness": 112.72,
+            "contrast": 55.65,
+            "probabilities": {
+              "CORROSION_RUST": 0.926,
+              "STRUCTURAL_CRACK": 0.0175,
+              "WELD_DEFECT": 0.001,
+              "SURFACE_DAMAGE": 0.0528,
+              "SOUND_EQUIPMENT": 0.0027
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0011.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "STRUCTURAL_CRACK",
+            "pred_idx": 1,
+            "confidence": 0.4558,
+            "true_class_prob": 0.3836,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3836,
+            "margin": 0.0722,
+            "entropy": 1.1816,
+            "brightness": 119.8,
+            "contrast": 43.21,
+            "probabilities": {
+              "CORROSION_RUST": 0.0856,
+              "STRUCTURAL_CRACK": 0.4558,
+              "WELD_DEFECT": 0.0319,
+              "SURFACE_DAMAGE": 0.3836,
+              "SOUND_EQUIPMENT": 0.0431
+            }
+          }
+        ]
+      }
+    },
+    "full_int8_calibrated": {
+      "name": "MobileNetV3-Large Full INT8 (Calibrated)",
+      "flatbuffer_info": {
+        "path": "C:\\project2\\data\\models\\stratum_mobilenetv3_int8_full.tflite",
+        "size_bytes": 3650984,
+        "size_mb": 3.4818,
+        "sha256": "6ce12ac837cdd65d7576ce0a671bd169b19adf2e6ec5214bddad37a57fac3730",
+        "quantization_mode": "Full INT8 Static Quantization (Per-Channel INT8 Weights, INT32 Biases, Calibrated INT8 Activations, FP32 I/O)",
+        "total_tensors": 262,
+        "total_operators": 126,
+        "weight_dtype_counts": {
+          "INT32": 68,
+          "INT8": 64,
+          "FLOAT32": 3
+        },
+        "activation_dtype_counts": {
+          "FLOAT32": 2,
+          "INT8": 122,
+          "INT32": 3
+        },
+        "quantized_weights": 128,
+        "quantized_activations": 124
+      },
+      "benchmark": {
+        "file_size_mb": 3.4818,
+        "file_size_bytes": 3650984,
+        "init_time_ms": 1175.3,
+        "mean_latency_ms": 101.71,
+        "p50_latency_ms": 102.94,
+        "p95_latency_ms": 107.73,
+        "p99_latency_ms": 110.4,
+        "constant_weights_ram_mb": 2.9904,
+        "activation_arena_ram_mb": 7.4845,
+        "total_estimated_runtime_ram_mb": 10.4749
+      },
+      "val": {
+        "total_samples": 90,
+        "correct": 62,
+        "misclassified_count": 28,
+        "accuracy": 0.688889,
+        "weighted_precision": 0.72598,
+        "weighted_recall": 0.688889,
+        "weighted_f1": 0.694624,
+        "macro_precision": 0.72598,
+        "macro_recall": 0.688889,
+        "macro_f1": 0.694624,
+        "confusion_matrix": [
+          [
+            14,
+            0,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            11,
+            4,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            11,
+            3
+          ],
+          [
+            6,
+            1,
+            0,
+            1,
+            10
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.5,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.6086956521739131,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9142857142857143,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 0.9166666666666666,
+            "recall": 0.6111111111111112,
+            "f1-score": 0.7333333333333333,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.6470588235294118,
+            "recall": 0.6111111111111112,
+            "f1-score": 0.6285714285714286,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.625,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.5882352941176471,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0004.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.6875,
+            "true_class_prob": 0.2148,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2148,
+            "margin": 0.4727,
+            "entropy": 0.8478,
+            "brightness": 125.9,
+            "contrast": 56.28,
+            "probabilities": {
+              "CORROSION_RUST": 0.2148,
+              "STRUCTURAL_CRACK": 0.0039,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.6875,
+              "SOUND_EQUIPMENT": 0.0898
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0006.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.5352,
+            "true_class_prob": 0.4258,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.4258,
+            "margin": 0.1094,
+            "entropy": 0.8724,
+            "brightness": 133.77,
+            "contrast": 20.64,
+            "probabilities": {
+              "CORROSION_RUST": 0.4258,
+              "STRUCTURAL_CRACK": 0.0273,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.0078,
+              "SOUND_EQUIPMENT": 0.5352
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0009.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.9141,
+            "true_class_prob": 0.0781,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.0781,
+            "margin": 0.8359,
+            "entropy": 0.3246,
+            "brightness": 142.88,
+            "contrast": 29.68,
+            "probabilities": {
+              "CORROSION_RUST": 0.0781,
+              "STRUCTURAL_CRACK": 0.0039,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.0,
+              "SOUND_EQUIPMENT": 0.9141
+            }
+          },
+          {
+            "split": "val",
+            "image": "CORROSION_RUST/CORROSION_RUST_0017.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.6133,
+            "true_class_prob": 0.2227,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2227,
+            "margin": 0.3906,
+            "entropy": 1.1092,
+            "brightness": 133.17,
+            "contrast": 23.34,
+            "probabilities": {
+              "CORROSION_RUST": 0.2227,
+              "STRUCTURAL_CRACK": 0.0664,
+              "WELD_DEFECT": 0.0469,
+              "SURFACE_DAMAGE": 0.0508,
+              "SOUND_EQUIPMENT": 0.6133
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0003.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8867,
+            "true_class_prob": 0.0156,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.0977,
+            "margin": 0.7891,
+            "entropy": 0.3988,
+            "brightness": 122.39,
+            "contrast": 54.5,
+            "probabilities": {
+              "CORROSION_RUST": 0.8867,
+              "STRUCTURAL_CRACK": 0.0156,
+              "WELD_DEFECT": 0.0,
+              "SURFACE_DAMAGE": 0.0977,
+              "SOUND_EQUIPMENT": 0.0
+            }
+          },
+          {
+            "split": "val",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0014.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8164,
+            "true_class_prob": 0.0039,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.1797,
+            "margin": 0.6367,
+            "entropy": 0.5174,
+            "brightness": 138.07,
+            "contrast": 93.51,
+            "probabilities": {
+              "CORROSION_RUST": 0.8164,
+              "STRUCTURAL_CRACK": 0.0039,
+              "WELD_DEFECT": 0.0,
+              "SURFACE_DAMAGE": 0.1797,
+              "SOUND_EQUIPMENT": 0.0039
+            }
+          },
+          {
+            "split": "val",
+            "image": "WELD_DEFECT/WELD_DEFECT_0000.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.3086,
+            "true_class_prob": 0.2578,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.2578,
+            "margin": 0.0508,
+            "entropy": 1.5102,
+            "brightness": 82.98,
+            "contrast": 39.83,
+            "probabilities": {
+              "CORROSION_RUST": 0.0625,
+              "STRUCTURAL_CRACK": 0.1758,
+              "WELD_DEFECT": 0.2578,
+              "SURFACE_DAMAGE": 0.3086,
+              "SOUND_EQUIPMENT": 0.1953
+            }
+          },
+          {
+            "split": "val",
+            "image": "WELD_DEFECT/WELD_DEFECT_0002.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.5195,
+            "true_class_prob": 0.1562,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.1875,
+            "margin": 0.332,
+            "entropy": 1.3034,
+            "brightness": 128.65,
+            "contrast": 53.35,
+            "probabilities": {
+              "CORROSION_RUST": 0.5195,
+              "STRUCTURAL_CRACK": 0.0586,
+              "WELD_DEFECT": 0.1562,
+              "SURFACE_DAMAGE": 0.0742,
+              "SOUND_EQUIPMENT": 0.1875
+            }
+          },
+          {
+            "split": "val",
+            "image": "WELD_DEFECT/WELD_DEFECT_0003.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.3438,
+            "true_class_prob": 0.1094,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.207,
+            "margin": 0.1367,
+            "entropy": 1.5337,
+            "brightness": 82.39,
+            "contrast": 40.93,
+            "probabilities": {
+              "CORROSION_RUST": 0.1562,
+              "STRUCTURAL_CRACK": 0.207,
+              "WELD_DEFECT": 0.1094,
+              "SURFACE_DAMAGE": 0.3438,
+              "SOUND_EQUIPMENT": 0.1797
+            }
+          },
+          {
+            "split": "val",
+            "image": "WELD_DEFECT/WELD_DEFECT_0006.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8672,
+            "true_class_prob": 0.0195,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.0586,
+            "margin": 0.8086,
+            "entropy": 0.5519,
+            "brightness": 120.6,
+            "contrast": 54.52,
+            "probabilities": {
+              "CORROSION_RUST": 0.8672,
+              "STRUCTURAL_CRACK": 0.0312,
+              "WELD_DEFECT": 0.0195,
+              "SURFACE_DAMAGE": 0.0586,
+              "SOUND_EQUIPMENT": 0.0195
+            }
+          },
+          {
+            "split": "val",
+            "image": "WELD_DEFECT/WELD_DEFECT_0011.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.6992,
+            "true_class_prob": 0.125,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1445,
+            "margin": 0.5547,
+            "entropy": 0.9068,
+            "brightness": 108.97,
+            "contrast": 60.87,
+            "probabilities": {
+              "CORROSION_RUST": 0.1445,
+              "STRUCTURAL_CRACK": 0.0156,
+              "WELD_DEFECT": 0.125,
+              "SURFACE_DAMAGE": 0.6992,
+              "SOUND_EQUIPMENT": 0.0117
+            }
+          },
+          {
+            "split": "val",
+            "image": "WELD_DEFECT/WELD_DEFECT_0015.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.5859,
+            "true_class_prob": 0.293,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.293,
+            "margin": 0.293,
+            "entropy": 1.0538,
+            "brightness": 124.55,
+            "contrast": 52.21,
+            "probabilities": {
+              "CORROSION_RUST": 0.5859,
+              "STRUCTURAL_CRACK": 0.0391,
+              "WELD_DEFECT": 0.293,
+              "SURFACE_DAMAGE": 0.0586,
+              "SOUND_EQUIPMENT": 0.0234
+            }
+          },
+          {
+            "split": "val",
+            "image": "WELD_DEFECT/WELD_DEFECT_0016.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.5938,
+            "true_class_prob": 0.043,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.1875,
+            "margin": 0.4062,
+            "entropy": 1.1579,
+            "brightness": 98.91,
+            "contrast": 45.04,
+            "probabilities": {
+              "CORROSION_RUST": 0.1289,
+              "STRUCTURAL_CRACK": 0.043,
+              "WELD_DEFECT": 0.043,
+              "SURFACE_DAMAGE": 0.5938,
+              "SOUND_EQUIPMENT": 0.1875
+            }
+          },
+          {
+            "split": "val",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0002.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "WELD_DEFECT",
+            "pred_idx": 2,
+            "confidence": 0.5,
+            "true_class_prob": 0.0938,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.3164,
+            "margin": 0.1836,
+            "entropy": 1.2043,
+            "brightness": 126.73,
+            "contrast": 83.86,
+            "probabilities": {
+              "CORROSION_RUST": 0.0625,
+              "STRUCTURAL_CRACK": 0.3164,
+              "WELD_DEFECT": 0.5,
+              "SURFACE_DAMAGE": 0.0938,
+              "SOUND_EQUIPMENT": 0.0273
+            }
+          },
+          {
+            "split": "val",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0004.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4805,
+            "true_class_prob": 0.4805,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.4805,
+            "margin": 0.0,
+            "entropy": 0.8661,
+            "brightness": 124.52,
+            "contrast": 52.21,
+            "probabilities": {
+              "CORROSION_RUST": 0.4805,
+              "STRUCTURAL_CRACK": 0.0234,
+              "WELD_DEFECT": 0.0117,
+              "SURFACE_DAMAGE": 0.4805,
+              "SOUND_EQUIPMENT": 0.0039
+            }
+          },
+          {
+            "split": "val",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0008.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.4258,
+            "true_class_prob": 0.4062,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.4062,
+            "margin": 0.0195,
+            "entropy": 1.115,
+            "brightness": 118.87,
+            "contrast": 14.89,
+            "probabilities": {
+              "CORROSION_RUST": 0.0234,
+              "STRUCTURAL_CRACK": 0.1406,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.4062,
+              "SOUND_EQUIPMENT": 0.4258
+            }
+          },
+          {
+            "split": "val",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0012.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.7617,
+            "true_class_prob": 0.043,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1914,
+            "margin": 0.5703,
+            "entropy": 0.6807,
+            "brightness": 106.67,
+            "contrast": 55.3,
+            "probabilities": {
+              "CORROSION_RUST": 0.1914,
+              "STRUCTURAL_CRACK": 0.0039,
+              "WELD_DEFECT": 0.0,
+              "SURFACE_DAMAGE": 0.043,
+              "SOUND_EQUIPMENT": 0.7617
+            }
+          },
+          {
+            "split": "val",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0013.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.3398,
+            "true_class_prob": 0.2461,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.2812,
+            "margin": 0.0586,
+            "entropy": 1.4288,
+            "brightness": 109.3,
+            "contrast": 47.18,
+            "probabilities": {
+              "CORROSION_RUST": 0.0664,
+              "STRUCTURAL_CRACK": 0.2812,
+              "WELD_DEFECT": 0.0664,
+              "SURFACE_DAMAGE": 0.2461,
+              "SOUND_EQUIPMENT": 0.3398
+            }
+          },
+          {
+            "split": "val",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0016.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4102,
+            "true_class_prob": 0.2383,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.3438,
+            "margin": 0.0664,
+            "entropy": 1.1339,
+            "brightness": 120.5,
+            "contrast": 47.1,
+            "probabilities": {
+              "CORROSION_RUST": 0.4102,
+              "STRUCTURAL_CRACK": 0.0039,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.2383,
+              "SOUND_EQUIPMENT": 0.3438
+            }
+          },
+          {
+            "split": "val",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0017.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4141,
+            "true_class_prob": 0.375,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.375,
+            "margin": 0.0391,
+            "entropy": 1.2566,
+            "brightness": 134.39,
+            "contrast": 55.37,
+            "probabilities": {
+              "CORROSION_RUST": 0.4141,
+              "STRUCTURAL_CRACK": 0.1289,
+              "WELD_DEFECT": 0.0508,
+              "SURFACE_DAMAGE": 0.375,
+              "SOUND_EQUIPMENT": 0.0312
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0001.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8477,
+            "true_class_prob": 0.1211,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.1211,
+            "margin": 0.7266,
+            "entropy": 0.5203,
+            "brightness": 192.97,
+            "contrast": 32.44,
+            "probabilities": {
+              "CORROSION_RUST": 0.8477,
+              "STRUCTURAL_CRACK": 0.0078,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.0156,
+              "SOUND_EQUIPMENT": 0.1211
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0002.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.5,
+            "true_class_prob": 0.4141,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.4141,
+            "margin": 0.0859,
+            "entropy": 0.9542,
+            "brightness": 193.2,
+            "contrast": 38.74,
+            "probabilities": {
+              "CORROSION_RUST": 0.5,
+              "STRUCTURAL_CRACK": 0.0781,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.0039,
+              "SOUND_EQUIPMENT": 0.4141
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0005.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4219,
+            "true_class_prob": 0.3359,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.3359,
+            "margin": 0.0859,
+            "entropy": 1.2699,
+            "brightness": 97.77,
+            "contrast": 9.72,
+            "probabilities": {
+              "CORROSION_RUST": 0.4219,
+              "STRUCTURAL_CRACK": 0.1445,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.0938,
+              "SOUND_EQUIPMENT": 0.3359
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0006.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4727,
+            "true_class_prob": 0.2852,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.2852,
+            "margin": 0.1875,
+            "entropy": 1.2637,
+            "brightness": 132.75,
+            "contrast": 28.93,
+            "probabilities": {
+              "CORROSION_RUST": 0.4727,
+              "STRUCTURAL_CRACK": 0.1406,
+              "WELD_DEFECT": 0.0156,
+              "SURFACE_DAMAGE": 0.0859,
+              "SOUND_EQUIPMENT": 0.2852
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0008.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.5586,
+            "true_class_prob": 0.2227,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.2227,
+            "margin": 0.3359,
+            "entropy": 1.2216,
+            "brightness": 136.41,
+            "contrast": 9.67,
+            "probabilities": {
+              "CORROSION_RUST": 0.1055,
+              "STRUCTURAL_CRACK": 0.0625,
+              "WELD_DEFECT": 0.0508,
+              "SURFACE_DAMAGE": 0.5586,
+              "SOUND_EQUIPMENT": 0.2227
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0011.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4844,
+            "true_class_prob": 0.2305,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2539,
+            "margin": 0.2305,
+            "entropy": 1.1471,
+            "brightness": 166.78,
+            "contrast": 28.73,
+            "probabilities": {
+              "CORROSION_RUST": 0.4844,
+              "STRUCTURAL_CRACK": 0.0234,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.2539,
+              "SOUND_EQUIPMENT": 0.2305
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0012.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "STRUCTURAL_CRACK",
+            "pred_idx": 1,
+            "confidence": 0.418,
+            "true_class_prob": 0.3633,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.3633,
+            "margin": 0.0547,
+            "entropy": 1.2049,
+            "brightness": 57.39,
+            "contrast": 7.07,
+            "probabilities": {
+              "CORROSION_RUST": 0.1719,
+              "STRUCTURAL_CRACK": 0.418,
+              "WELD_DEFECT": 0.0117,
+              "SURFACE_DAMAGE": 0.0352,
+              "SOUND_EQUIPMENT": 0.3633
+            }
+          },
+          {
+            "split": "val",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0015.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.75,
+            "true_class_prob": 0.2383,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.2383,
+            "margin": 0.5117,
+            "entropy": 0.6225,
+            "brightness": 185.8,
+            "contrast": 33.97,
+            "probabilities": {
+              "CORROSION_RUST": 0.75,
+              "STRUCTURAL_CRACK": 0.0039,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.0039,
+              "SOUND_EQUIPMENT": 0.2383
+            }
+          }
+        ]
+      },
+      "test": {
+        "total_samples": 90,
+        "correct": 60,
+        "misclassified_count": 30,
+        "accuracy": 0.666667,
+        "weighted_precision": 0.745532,
+        "weighted_recall": 0.666667,
+        "weighted_f1": 0.681697,
+        "macro_precision": 0.745532,
+        "macro_recall": 0.666667,
+        "macro_f1": 0.681697,
+        "confusion_matrix": [
+          [
+            14,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            1,
+            15,
+            0,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            11,
+            1,
+            2
+          ],
+          [
+            6,
+            0,
+            0,
+            11,
+            1
+          ],
+          [
+            8,
+            0,
+            0,
+            1,
+            9
+          ]
+        ],
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 0.42424242424242425,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.5490196078431373,
+            "support": 18.0
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 18.0
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 0.6111111111111112,
+            "f1-score": 0.7586206896551724,
+            "support": 18.0
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.6111111111111112,
+            "recall": 0.6111111111111112,
+            "f1-score": 0.6111111111111112,
+            "support": 18.0
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.6923076923076923,
+            "recall": 0.5,
+            "f1-score": 0.5806451612903226,
+            "support": 18.0
+          }
+        },
+        "misclassified_images": [
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0002.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.5234,
+            "true_class_prob": 0.3164,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.3164,
+            "margin": 0.207,
+            "entropy": 1.0563,
+            "brightness": 119.01,
+            "contrast": 65.87,
+            "probabilities": {
+              "CORROSION_RUST": 0.3164,
+              "STRUCTURAL_CRACK": 0.1445,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.5234,
+              "SOUND_EQUIPMENT": 0.0117
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0006.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.9961,
+            "true_class_prob": 0.0,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.0039,
+            "margin": 0.9922,
+            "entropy": 0.0256,
+            "brightness": 121.55,
+            "contrast": 13.15,
+            "probabilities": {
+              "CORROSION_RUST": 0.0,
+              "STRUCTURAL_CRACK": 0.0039,
+              "WELD_DEFECT": 0.0,
+              "SURFACE_DAMAGE": 0.9961,
+              "SOUND_EQUIPMENT": 0.0
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0012.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.8281,
+            "true_class_prob": 0.1094,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.1094,
+            "margin": 0.7188,
+            "entropy": 0.633,
+            "brightness": 87.72,
+            "contrast": 44.17,
+            "probabilities": {
+              "CORROSION_RUST": 0.1094,
+              "STRUCTURAL_CRACK": 0.0156,
+              "WELD_DEFECT": 0.0117,
+              "SURFACE_DAMAGE": 0.8281,
+              "SOUND_EQUIPMENT": 0.0352
+            }
+          },
+          {
+            "split": "test",
+            "image": "CORROSION_RUST/CORROSION_RUST_0016.jpg",
+            "true_class": "CORROSION_RUST",
+            "true_idx": 0,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.707,
+            "true_class_prob": 0.2031,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2031,
+            "margin": 0.5039,
+            "entropy": 0.8585,
+            "brightness": 123.07,
+            "contrast": 44.59,
+            "probabilities": {
+              "CORROSION_RUST": 0.2031,
+              "STRUCTURAL_CRACK": 0.0469,
+              "WELD_DEFECT": 0.0312,
+              "SURFACE_DAMAGE": 0.707,
+              "SOUND_EQUIPMENT": 0.0078
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0001.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.8164,
+            "true_class_prob": 0.0508,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.0938,
+            "margin": 0.7227,
+            "entropy": 0.6782,
+            "brightness": 164.79,
+            "contrast": 45.28,
+            "probabilities": {
+              "CORROSION_RUST": 0.0938,
+              "STRUCTURAL_CRACK": 0.0508,
+              "WELD_DEFECT": 0.0352,
+              "SURFACE_DAMAGE": 0.0039,
+              "SOUND_EQUIPMENT": 0.8164
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0012.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.9727,
+            "true_class_prob": 0.0195,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.0195,
+            "margin": 0.9531,
+            "entropy": 0.1417,
+            "brightness": 183.09,
+            "contrast": 44.59,
+            "probabilities": {
+              "CORROSION_RUST": 0.9727,
+              "STRUCTURAL_CRACK": 0.0195,
+              "WELD_DEFECT": 0.0,
+              "SURFACE_DAMAGE": 0.0,
+              "SOUND_EQUIPMENT": 0.0078
+            }
+          },
+          {
+            "split": "test",
+            "image": "STRUCTURAL_CRACK/STRUCTURAL_CRACK_0015.jpg",
+            "true_class": "STRUCTURAL_CRACK",
+            "true_idx": 1,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.7305,
+            "true_class_prob": 0.0078,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2109,
+            "margin": 0.5195,
+            "entropy": 0.7808,
+            "brightness": 123.52,
+            "contrast": 57.4,
+            "probabilities": {
+              "CORROSION_RUST": 0.2109,
+              "STRUCTURAL_CRACK": 0.0078,
+              "WELD_DEFECT": 0.0312,
+              "SURFACE_DAMAGE": 0.7305,
+              "SOUND_EQUIPMENT": 0.0195
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0000.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.4648,
+            "true_class_prob": 0.1016,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.2773,
+            "margin": 0.1875,
+            "entropy": 1.3326,
+            "brightness": 127.61,
+            "contrast": 47.64,
+            "probabilities": {
+              "CORROSION_RUST": 0.0508,
+              "STRUCTURAL_CRACK": 0.2773,
+              "WELD_DEFECT": 0.1016,
+              "SURFACE_DAMAGE": 0.4648,
+              "SOUND_EQUIPMENT": 0.1055
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0003.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8242,
+            "true_class_prob": 0.0234,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.125,
+            "margin": 0.6992,
+            "entropy": 0.6243,
+            "brightness": 114.07,
+            "contrast": 30.8,
+            "probabilities": {
+              "CORROSION_RUST": 0.8242,
+              "STRUCTURAL_CRACK": 0.125,
+              "WELD_DEFECT": 0.0234,
+              "SURFACE_DAMAGE": 0.0117,
+              "SOUND_EQUIPMENT": 0.0156
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0004.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.6211,
+            "true_class_prob": 0.0977,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2266,
+            "margin": 0.3945,
+            "entropy": 1.0549,
+            "brightness": 117.29,
+            "contrast": 30.43,
+            "probabilities": {
+              "CORROSION_RUST": 0.2266,
+              "STRUCTURAL_CRACK": 0.0469,
+              "WELD_DEFECT": 0.0977,
+              "SURFACE_DAMAGE": 0.0117,
+              "SOUND_EQUIPMENT": 0.6211
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0010.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.7422,
+            "true_class_prob": 0.1797,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.1797,
+            "margin": 0.5625,
+            "entropy": 0.8078,
+            "brightness": 173.46,
+            "contrast": 54.12,
+            "probabilities": {
+              "CORROSION_RUST": 0.0352,
+              "STRUCTURAL_CRACK": 0.0312,
+              "WELD_DEFECT": 0.1797,
+              "SURFACE_DAMAGE": 0.0117,
+              "SOUND_EQUIPMENT": 0.7422
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0012.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.5,
+            "true_class_prob": 0.418,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.418,
+            "margin": 0.082,
+            "entropy": 0.9654,
+            "brightness": 88.6,
+            "contrast": 59.66,
+            "probabilities": {
+              "CORROSION_RUST": 0.5,
+              "STRUCTURAL_CRACK": 0.0,
+              "WELD_DEFECT": 0.418,
+              "SURFACE_DAMAGE": 0.0586,
+              "SOUND_EQUIPMENT": 0.0234
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0015.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.3594,
+            "true_class_prob": 0.1875,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.3125,
+            "margin": 0.0469,
+            "entropy": 1.3955,
+            "brightness": 202.03,
+            "contrast": 35.94,
+            "probabilities": {
+              "CORROSION_RUST": 0.3594,
+              "STRUCTURAL_CRACK": 0.1094,
+              "WELD_DEFECT": 0.1875,
+              "SURFACE_DAMAGE": 0.0312,
+              "SOUND_EQUIPMENT": 0.3125
+            }
+          },
+          {
+            "split": "test",
+            "image": "WELD_DEFECT/WELD_DEFECT_0016.jpg",
+            "true_class": "WELD_DEFECT",
+            "true_idx": 2,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6328,
+            "true_class_prob": 0.1758,
+            "runner_up_class": "WELD_DEFECT",
+            "runner_up_prob": 0.1758,
+            "margin": 0.457,
+            "entropy": 1.064,
+            "brightness": 106.21,
+            "contrast": 52.03,
+            "probabilities": {
+              "CORROSION_RUST": 0.6328,
+              "STRUCTURAL_CRACK": 0.0273,
+              "WELD_DEFECT": 0.1758,
+              "SURFACE_DAMAGE": 0.1367,
+              "SOUND_EQUIPMENT": 0.0273
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0000.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4844,
+            "true_class_prob": 0.4609,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.4609,
+            "margin": 0.0234,
+            "entropy": 0.9158,
+            "brightness": 112.22,
+            "contrast": 36.38,
+            "probabilities": {
+              "CORROSION_RUST": 0.4844,
+              "STRUCTURAL_CRACK": 0.0352,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.4609,
+              "SOUND_EQUIPMENT": 0.0117
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0005.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8672,
+            "true_class_prob": 0.1289,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.1289,
+            "margin": 0.7383,
+            "entropy": 0.3877,
+            "brightness": 124.72,
+            "contrast": 72.9,
+            "probabilities": {
+              "CORROSION_RUST": 0.8672,
+              "STRUCTURAL_CRACK": 0.0,
+              "WELD_DEFECT": 0.0,
+              "SURFACE_DAMAGE": 0.1289,
+              "SOUND_EQUIPMENT": 0.0
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0006.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6172,
+            "true_class_prob": 0.2812,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2812,
+            "margin": 0.3359,
+            "entropy": 0.9686,
+            "brightness": 119.32,
+            "contrast": 59.85,
+            "probabilities": {
+              "CORROSION_RUST": 0.6172,
+              "STRUCTURAL_CRACK": 0.0781,
+              "WELD_DEFECT": 0.0195,
+              "SURFACE_DAMAGE": 0.2812,
+              "SOUND_EQUIPMENT": 0.0078
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0008.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.8164,
+            "true_class_prob": 0.1562,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.1562,
+            "margin": 0.6602,
+            "entropy": 0.5802,
+            "brightness": 112.72,
+            "contrast": 55.65,
+            "probabilities": {
+              "CORROSION_RUST": 0.8164,
+              "STRUCTURAL_CRACK": 0.0078,
+              "WELD_DEFECT": 0.0156,
+              "SURFACE_DAMAGE": 0.1562,
+              "SOUND_EQUIPMENT": 0.0039
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.75,
+            "true_class_prob": 0.2344,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2344,
+            "margin": 0.5156,
+            "entropy": 0.6296,
+            "brightness": 130.68,
+            "contrast": 44.22,
+            "probabilities": {
+              "CORROSION_RUST": 0.75,
+              "STRUCTURAL_CRACK": 0.0,
+              "WELD_DEFECT": 0.0117,
+              "SURFACE_DAMAGE": 0.2344,
+              "SOUND_EQUIPMENT": 0.0039
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0012.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "SOUND_EQUIPMENT",
+            "pred_idx": 4,
+            "confidence": 0.3633,
+            "true_class_prob": 0.2656,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.2656,
+            "margin": 0.0977,
+            "entropy": 1.3803,
+            "brightness": 108.22,
+            "contrast": 21.67,
+            "probabilities": {
+              "CORROSION_RUST": 0.1836,
+              "STRUCTURAL_CRACK": 0.1836,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.2656,
+              "SOUND_EQUIPMENT": 0.3633
+            }
+          },
+          {
+            "split": "test",
+            "image": "SURFACE_DAMAGE/SURFACE_DAMAGE_0014.jpg",
+            "true_class": "SURFACE_DAMAGE",
+            "true_idx": 3,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.5781,
+            "true_class_prob": 0.3828,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3828,
+            "margin": 0.1953,
+            "entropy": 0.8522,
+            "brightness": 107.07,
+            "contrast": 59.68,
+            "probabilities": {
+              "CORROSION_RUST": 0.5781,
+              "STRUCTURAL_CRACK": 0.0312,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.3828,
+              "SOUND_EQUIPMENT": 0.0039
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0000.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.5078,
+            "true_class_prob": 0.3203,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.3203,
+            "margin": 0.1875,
+            "entropy": 1.0617,
+            "brightness": 135.01,
+            "contrast": 34.32,
+            "probabilities": {
+              "CORROSION_RUST": 0.5078,
+              "STRUCTURAL_CRACK": 0.0078,
+              "WELD_DEFECT": 0.0039,
+              "SURFACE_DAMAGE": 0.1602,
+              "SOUND_EQUIPMENT": 0.3203
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0001.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.3867,
+            "true_class_prob": 0.3672,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.3672,
+            "margin": 0.0195,
+            "entropy": 1.2986,
+            "brightness": 158.74,
+            "contrast": 20.18,
+            "probabilities": {
+              "CORROSION_RUST": 0.3867,
+              "STRUCTURAL_CRACK": 0.1523,
+              "WELD_DEFECT": 0.0547,
+              "SURFACE_DAMAGE": 0.0352,
+              "SOUND_EQUIPMENT": 0.3672
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0002.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.2695,
+            "true_class_prob": 0.1953,
+            "runner_up_class": "STRUCTURAL_CRACK",
+            "runner_up_prob": 0.2227,
+            "margin": 0.0469,
+            "entropy": 1.5578,
+            "brightness": 114.61,
+            "contrast": 10.93,
+            "probabilities": {
+              "CORROSION_RUST": 0.2695,
+              "STRUCTURAL_CRACK": 0.2227,
+              "WELD_DEFECT": 0.0898,
+              "SURFACE_DAMAGE": 0.2227,
+              "SOUND_EQUIPMENT": 0.1953
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0005.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6484,
+            "true_class_prob": 0.1484,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.1484,
+            "margin": 0.5,
+            "entropy": 1.0367,
+            "brightness": 92.99,
+            "contrast": 5.44,
+            "probabilities": {
+              "CORROSION_RUST": 0.6484,
+              "STRUCTURAL_CRACK": 0.0547,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.1406,
+              "SOUND_EQUIPMENT": 0.1484
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0006.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "SURFACE_DAMAGE",
+            "pred_idx": 3,
+            "confidence": 0.332,
+            "true_class_prob": 0.1602,
+            "runner_up_class": "CORROSION_RUST",
+            "runner_up_prob": 0.2773,
+            "margin": 0.0547,
+            "entropy": 1.4202,
+            "brightness": 178.48,
+            "contrast": 7.05,
+            "probabilities": {
+              "CORROSION_RUST": 0.2773,
+              "STRUCTURAL_CRACK": 0.2109,
+              "WELD_DEFECT": 0.0195,
+              "SURFACE_DAMAGE": 0.332,
+              "SOUND_EQUIPMENT": 0.1602
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0008.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.9688,
+            "true_class_prob": 0.0117,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.0117,
+            "margin": 0.957,
+            "entropy": 0.1803,
+            "brightness": 47.21,
+            "contrast": 39.6,
+            "probabilities": {
+              "CORROSION_RUST": 0.9688,
+              "STRUCTURAL_CRACK": 0.0078,
+              "WELD_DEFECT": 0.0078,
+              "SURFACE_DAMAGE": 0.0039,
+              "SOUND_EQUIPMENT": 0.0117
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0009.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.5859,
+            "true_class_prob": 0.1523,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.1523,
+            "margin": 0.4336,
+            "entropy": 1.2414,
+            "brightness": 124.1,
+            "contrast": 41.93,
+            "probabilities": {
+              "CORROSION_RUST": 0.5859,
+              "STRUCTURAL_CRACK": 0.0781,
+              "WELD_DEFECT": 0.082,
+              "SURFACE_DAMAGE": 0.1055,
+              "SOUND_EQUIPMENT": 0.1523
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0010.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.6328,
+            "true_class_prob": 0.332,
+            "runner_up_class": "SOUND_EQUIPMENT",
+            "runner_up_prob": 0.332,
+            "margin": 0.3008,
+            "entropy": 0.8106,
+            "brightness": 158.48,
+            "contrast": 34.44,
+            "probabilities": {
+              "CORROSION_RUST": 0.6328,
+              "STRUCTURAL_CRACK": 0.0078,
+              "WELD_DEFECT": 0.0117,
+              "SURFACE_DAMAGE": 0.0156,
+              "SOUND_EQUIPMENT": 0.332
+            }
+          },
+          {
+            "split": "test",
+            "image": "SOUND_EQUIPMENT/SOUND_EQUIPMENT_0014.jpg",
+            "true_class": "SOUND_EQUIPMENT",
+            "true_idx": 4,
+            "predicted_class": "CORROSION_RUST",
+            "pred_idx": 0,
+            "confidence": 0.4141,
+            "true_class_prob": 0.1367,
+            "runner_up_class": "SURFACE_DAMAGE",
+            "runner_up_prob": 0.3984,
+            "margin": 0.0156,
+            "entropy": 1.1902,
+            "brightness": 88.63,
+            "contrast": 6.88,
+            "probabilities": {
+              "CORROSION_RUST": 0.4141,
+              "STRUCTURAL_CRACK": 0.0273,
+              "WELD_DEFECT": 0.0234,
+              "SURFACE_DAMAGE": 0.3984,
+              "SOUND_EQUIPMENT": 0.1367
+            }
+          }
+        ]
+      }
+    }
+  },
+  "confidence_threshold_analysis": {
+    "dynamic_range_int8": {
+      "val_sweep": [
+        {
+          "threshold": 0.35,
+          "coverage_pct": 100.0,
+          "requires_inspection_count": 0,
+          "requires_inspection_pct": 0.0,
+          "selective_accuracy_pct": 93.33,
+          "accepted_correct": 84,
+          "accepted_errors_remaining": 6,
+          "misclassifications_caught_by_fallback": 0,
+          "error_capture_rate_pct": 0.0,
+          "valid_predictions_deferred": 0
+        },
+        {
+          "threshold": 0.45,
+          "coverage_pct": 100.0,
+          "requires_inspection_count": 0,
+          "requires_inspection_pct": 0.0,
+          "selective_accuracy_pct": 93.33,
+          "accepted_correct": 84,
+          "accepted_errors_remaining": 6,
+          "misclassifications_caught_by_fallback": 0,
+          "error_capture_rate_pct": 0.0,
+          "valid_predictions_deferred": 0
+        },
+        {
+          "threshold": 0.5,
+          "coverage_pct": 100.0,
+          "requires_inspection_count": 0,
+          "requires_inspection_pct": 0.0,
+          "selective_accuracy_pct": 93.33,
+          "accepted_correct": 84,
+          "accepted_errors_remaining": 6,
+          "misclassifications_caught_by_fallback": 0,
+          "error_capture_rate_pct": 0.0,
+          "valid_predictions_deferred": 0
+        },
+        {
+          "threshold": 0.55,
+          "coverage_pct": 97.78,
+          "requires_inspection_count": 2,
+          "requires_inspection_pct": 2.22,
+          "selective_accuracy_pct": 93.18,
+          "accepted_correct": 82,
+          "accepted_errors_remaining": 6,
+          "misclassifications_caught_by_fallback": 0,
+          "error_capture_rate_pct": 0.0,
+          "valid_predictions_deferred": 2
+        },
+        {
+          "threshold": 0.6,
+          "coverage_pct": 95.56,
+          "requires_inspection_count": 4,
+          "requires_inspection_pct": 4.44,
+          "selective_accuracy_pct": 93.02,
+          "accepted_correct": 80,
+          "accepted_errors_remaining": 6,
+          "misclassifications_caught_by_fallback": 0,
+          "error_capture_rate_pct": 0.0,
+          "valid_predictions_deferred": 4
+        },
+        {
+          "threshold": 0.65,
+          "coverage_pct": 92.22,
+          "requires_inspection_count": 7,
+          "requires_inspection_pct": 7.78,
+          "selective_accuracy_pct": 93.98,
+          "accepted_correct": 78,
+          "accepted_errors_remaining": 5,
+          "misclassifications_caught_by_fallback": 1,
+          "error_capture_rate_pct": 16.67,
+          "valid_predictions_deferred": 6
+        },
+        {
+          "threshold": 0.7,
+          "coverage_pct": 87.78,
+          "requires_inspection_count": 11,
+          "requires_inspection_pct": 12.22,
+          "selective_accuracy_pct": 94.94,
+          "accepted_correct": 75,
+          "accepted_errors_remaining": 4,
+          "misclassifications_caught_by_fallback": 2,
+          "error_capture_rate_pct": 33.33,
+          "valid_predictions_deferred": 9
+        },
+        {
+          "threshold": 0.75,
+          "coverage_pct": 85.56,
+          "requires_inspection_count": 13,
+          "requires_inspection_pct": 14.44,
+          "selective_accuracy_pct": 94.81,
+          "accepted_correct": 73,
+          "accepted_errors_remaining": 4,
+          "misclassifications_caught_by_fallback": 2,
+          "error_capture_rate_pct": 33.33,
+          "valid_predictions_deferred": 11
+        },
+        {
+          "threshold": 0.8,
+          "coverage_pct": 82.22,
+          "requires_inspection_count": 16,
+          "requires_inspection_pct": 17.78,
+          "selective_accuracy_pct": 94.59,
+          "accepted_correct": 70,
+          "accepted_errors_remaining": 4,
+          "misclassifications_caught_by_fallback": 2,
+          "error_capture_rate_pct": 33.33,
+          "valid_predictions_deferred": 14
+        },
+        {
+          "threshold": 0.85,
+          "coverage_pct": 77.78,
+          "requires_inspection_count": 20,
+          "requires_inspection_pct": 22.22,
+          "selective_accuracy_pct": 97.14,
+          "accepted_correct": 68,
+          "accepted_errors_remaining": 2,
+          "misclassifications_caught_by_fallback": 4,
+          "error_capture_rate_pct": 66.67,
+          "valid_predictions_deferred": 16
+        }
+      ],
+      "test_sweep": [
+        {
+          "threshold": 0.35,
+          "coverage_pct": 100.0,
+          "requires_inspection_count": 0,
+          "requires_inspection_pct": 0.0,
+          "selective_accuracy_pct": 85.56,
+          "accepted_correct": 77,
+          "accepted_errors_remaining": 13,
+          "misclassifications_caught_by_fallback": 0,
+          "error_capture_rate_pct": 0.0,
+          "valid_predictions_deferred": 0
+        },
+        {
+          "threshold": 0.45,
+          "coverage_pct": 96.67,
+          "requires_inspection_count": 3,
+          "requires_inspection_pct": 3.33,
+          "selective_accuracy_pct": 87.36,
+          "accepted_correct": 76,
+          "accepted_errors_remaining": 11,
+          "misclassifications_caught_by_fallback": 2,
+          "error_capture_rate_pct": 15.38,
+          "valid_predictions_deferred": 1
+        },
+        {
+          "threshold": 0.5,
+          "coverage_pct": 91.11,
+          "requires_inspection_count": 8,
+          "requires_inspection_pct": 8.89,
+          "selective_accuracy_pct": 89.02,
+          "accepted_correct": 73,
+          "accepted_errors_remaining": 9,
+          "misclassifications_caught_by_fallback": 4,
+          "error_capture_rate_pct": 30.77,
+          "valid_predictions_deferred": 4
+        },
+        {
+          "threshold": 0.55,
+          "coverage_pct": 90.0,
+          "requires_inspection_count": 9,
+          "requires_inspection_pct": 10.0,
+          "selective_accuracy_pct": 88.89,
+          "accepted_correct": 72,
+          "accepted_errors_remaining": 9,
+          "misclassifications_caught_by_fallback": 4,
+          "error_capture_rate_pct": 30.77,
+          "valid_predictions_deferred": 5
+        },
+        {
+          "threshold": 0.6,
+          "coverage_pct": 87.78,
+          "requires_inspection_count": 11,
+          "requires_inspection_pct": 12.22,
+          "selective_accuracy_pct": 89.87,
+          "accepted_correct": 71,
+          "accepted_errors_remaining": 8,
+          "misclassifications_caught_by_fallback": 5,
+          "error_capture_rate_pct": 38.46,
+          "valid_predictions_deferred": 6
+        },
+        {
+          "threshold": 0.65,
+          "coverage_pct": 85.56,
+          "requires_inspection_count": 13,
+          "requires_inspection_pct": 14.44,
+          "selective_accuracy_pct": 90.91,
+          "accepted_correct": 70,
+          "accepted_errors_remaining": 7,
+          "misclassifications_caught_by_fallback": 6,
+          "error_capture_rate_pct": 46.15,
+          "valid_predictions_deferred": 7
+        },
+        {
+          "threshold": 0.7,
+          "coverage_pct": 82.22,
+          "requires_inspection_count": 16,
+          "requires_inspection_pct": 17.78,
+          "selective_accuracy_pct": 91.89,
+          "accepted_correct": 68,
+          "accepted_errors_remaining": 6,
+          "misclassifications_caught_by_fallback": 7,
+          "error_capture_rate_pct": 53.85,
+          "valid_predictions_deferred": 9
+        },
+        {
+          "threshold": 0.75,
+          "coverage_pct": 78.89,
+          "requires_inspection_count": 19,
+          "requires_inspection_pct": 21.11,
+          "selective_accuracy_pct": 92.96,
+          "accepted_correct": 66,
+          "accepted_errors_remaining": 5,
+          "misclassifications_caught_by_fallback": 8,
+          "error_capture_rate_pct": 61.54,
+          "valid_predictions_deferred": 11
+        },
+        {
+          "threshold": 0.8,
+          "coverage_pct": 71.11,
+          "requires_inspection_count": 26,
+          "requires_inspection_pct": 28.89,
+          "selective_accuracy_pct": 92.19,
+          "accepted_correct": 59,
+          "accepted_errors_remaining": 5,
+          "misclassifications_caught_by_fallback": 8,
+          "error_capture_rate_pct": 61.54,
+          "valid_predictions_deferred": 18
+        },
+        {
+          "threshold": 0.85,
+          "coverage_pct": 63.33,
+          "requires_inspection_count": 33,
+          "requires_inspection_pct": 36.67,
+          "selective_accuracy_pct": 92.98,
+          "accepted_correct": 53,
+          "accepted_errors_remaining": 4,
+          "misclassifications_caught_by_fallback": 9,
+          "error_capture_rate_pct": 69.23,
+          "valid_predictions_deferred": 24
+        }
+      ]
+    },
+    "full_int8_calibrated": {
+      "val_sweep": [
+        {
+          "threshold": 0.35,
+          "coverage_pct": 96.67,
+          "requires_inspection_count": 3,
+          "requires_inspection_pct": 3.33,
+          "selective_accuracy_pct": 71.26,
+          "accepted_correct": 62,
+          "accepted_errors_remaining": 25,
+          "misclassifications_caught_by_fallback": 3,
+          "error_capture_rate_pct": 10.71,
+          "valid_predictions_deferred": 0
+        },
+        {
+          "threshold": 0.45,
+          "coverage_pct": 85.56,
+          "requires_inspection_count": 13,
+          "requires_inspection_pct": 14.44,
+          "selective_accuracy_pct": 74.03,
+          "accepted_correct": 57,
+          "accepted_errors_remaining": 20,
+          "misclassifications_caught_by_fallback": 8,
+          "error_capture_rate_pct": 28.57,
+          "valid_predictions_deferred": 5
+        },
+        {
+          "threshold": 0.5,
+          "coverage_pct": 82.22,
+          "requires_inspection_count": 16,
+          "requires_inspection_pct": 17.78,
+          "selective_accuracy_pct": 77.03,
+          "accepted_correct": 57,
+          "accepted_errors_remaining": 17,
+          "misclassifications_caught_by_fallback": 11,
+          "error_capture_rate_pct": 39.29,
+          "valid_predictions_deferred": 5
+        },
+        {
+          "threshold": 0.55,
+          "coverage_pct": 77.78,
+          "requires_inspection_count": 20,
+          "requires_inspection_pct": 22.22,
+          "selective_accuracy_pct": 81.43,
+          "accepted_correct": 57,
+          "accepted_errors_remaining": 13,
+          "misclassifications_caught_by_fallback": 15,
+          "error_capture_rate_pct": 53.57,
+          "valid_predictions_deferred": 5
+        },
+        {
+          "threshold": 0.6,
+          "coverage_pct": 70.0,
+          "requires_inspection_count": 27,
+          "requires_inspection_pct": 30.0,
+          "selective_accuracy_pct": 84.13,
+          "accepted_correct": 53,
+          "accepted_errors_remaining": 10,
+          "misclassifications_caught_by_fallback": 18,
+          "error_capture_rate_pct": 64.29,
+          "valid_predictions_deferred": 9
+        },
+        {
+          "threshold": 0.65,
+          "coverage_pct": 66.67,
+          "requires_inspection_count": 30,
+          "requires_inspection_pct": 33.33,
+          "selective_accuracy_pct": 85.0,
+          "accepted_correct": 51,
+          "accepted_errors_remaining": 9,
+          "misclassifications_caught_by_fallback": 19,
+          "error_capture_rate_pct": 67.86,
+          "valid_predictions_deferred": 11
+        },
+        {
+          "threshold": 0.7,
+          "coverage_pct": 57.78,
+          "requires_inspection_count": 38,
+          "requires_inspection_pct": 42.22,
+          "selective_accuracy_pct": 86.54,
+          "accepted_correct": 45,
+          "accepted_errors_remaining": 7,
+          "misclassifications_caught_by_fallback": 21,
+          "error_capture_rate_pct": 75.0,
+          "valid_predictions_deferred": 17
+        },
+        {
+          "threshold": 0.75,
+          "coverage_pct": 55.56,
+          "requires_inspection_count": 40,
+          "requires_inspection_pct": 44.44,
+          "selective_accuracy_pct": 86.0,
+          "accepted_correct": 43,
+          "accepted_errors_remaining": 7,
+          "misclassifications_caught_by_fallback": 21,
+          "error_capture_rate_pct": 75.0,
+          "valid_predictions_deferred": 19
+        },
+        {
+          "threshold": 0.8,
+          "coverage_pct": 48.89,
+          "requires_inspection_count": 46,
+          "requires_inspection_pct": 51.11,
+          "selective_accuracy_pct": 88.64,
+          "accepted_correct": 39,
+          "accepted_errors_remaining": 5,
+          "misclassifications_caught_by_fallback": 23,
+          "error_capture_rate_pct": 82.14,
+          "valid_predictions_deferred": 23
+        },
+        {
+          "threshold": 0.85,
+          "coverage_pct": 42.22,
+          "requires_inspection_count": 52,
+          "requires_inspection_pct": 57.78,
+          "selective_accuracy_pct": 92.11,
+          "accepted_correct": 35,
+          "accepted_errors_remaining": 3,
+          "misclassifications_caught_by_fallback": 25,
+          "error_capture_rate_pct": 89.29,
+          "valid_predictions_deferred": 27
+        }
+      ],
+      "test_sweep": [
+        {
+          "threshold": 0.35,
+          "coverage_pct": 97.78,
+          "requires_inspection_count": 2,
+          "requires_inspection_pct": 2.22,
+          "selective_accuracy_pct": 68.18,
+          "accepted_correct": 60,
+          "accepted_errors_remaining": 28,
+          "misclassifications_caught_by_fallback": 2,
+          "error_capture_rate_pct": 6.67,
+          "valid_predictions_deferred": 0
+        },
+        {
+          "threshold": 0.45,
+          "coverage_pct": 88.89,
+          "requires_inspection_count": 10,
+          "requires_inspection_pct": 11.11,
+          "selective_accuracy_pct": 70.0,
+          "accepted_correct": 56,
+          "accepted_errors_remaining": 24,
+          "misclassifications_caught_by_fallback": 6,
+          "error_capture_rate_pct": 20.0,
+          "valid_predictions_deferred": 4
+        },
+        {
+          "threshold": 0.5,
+          "coverage_pct": 85.56,
+          "requires_inspection_count": 13,
+          "requires_inspection_pct": 14.44,
+          "selective_accuracy_pct": 71.43,
+          "accepted_correct": 55,
+          "accepted_errors_remaining": 22,
+          "misclassifications_caught_by_fallback": 8,
+          "error_capture_rate_pct": 26.67,
+          "valid_predictions_deferred": 5
+        },
+        {
+          "threshold": 0.55,
+          "coverage_pct": 76.67,
+          "requires_inspection_count": 21,
+          "requires_inspection_pct": 23.33,
+          "selective_accuracy_pct": 72.46,
+          "accepted_correct": 50,
+          "accepted_errors_remaining": 19,
+          "misclassifications_caught_by_fallback": 11,
+          "error_capture_rate_pct": 36.67,
+          "valid_predictions_deferred": 10
+        },
+        {
+          "threshold": 0.6,
+          "coverage_pct": 72.22,
+          "requires_inspection_count": 25,
+          "requires_inspection_pct": 27.78,
+          "selective_accuracy_pct": 73.85,
+          "accepted_correct": 48,
+          "accepted_errors_remaining": 17,
+          "misclassifications_caught_by_fallback": 13,
+          "error_capture_rate_pct": 43.33,
+          "valid_predictions_deferred": 12
+        },
+        {
+          "threshold": 0.65,
+          "coverage_pct": 62.22,
+          "requires_inspection_count": 34,
+          "requires_inspection_pct": 37.78,
+          "selective_accuracy_pct": 78.57,
+          "accepted_correct": 44,
+          "accepted_errors_remaining": 12,
+          "misclassifications_caught_by_fallback": 18,
+          "error_capture_rate_pct": 60.0,
+          "valid_predictions_deferred": 16
+        },
+        {
+          "threshold": 0.7,
+          "coverage_pct": 58.89,
+          "requires_inspection_count": 37,
+          "requires_inspection_pct": 41.11,
+          "selective_accuracy_pct": 77.36,
+          "accepted_correct": 41,
+          "accepted_errors_remaining": 12,
+          "misclassifications_caught_by_fallback": 18,
+          "error_capture_rate_pct": 60.0,
+          "valid_predictions_deferred": 19
+        },
+        {
+          "threshold": 0.75,
+          "coverage_pct": 51.11,
+          "requires_inspection_count": 44,
+          "requires_inspection_pct": 48.89,
+          "selective_accuracy_pct": 80.43,
+          "accepted_correct": 37,
+          "accepted_errors_remaining": 9,
+          "misclassifications_caught_by_fallback": 21,
+          "error_capture_rate_pct": 70.0,
+          "valid_predictions_deferred": 23
+        },
+        {
+          "threshold": 0.8,
+          "coverage_pct": 46.67,
+          "requires_inspection_count": 48,
+          "requires_inspection_pct": 53.33,
+          "selective_accuracy_pct": 80.95,
+          "accepted_correct": 34,
+          "accepted_errors_remaining": 8,
+          "misclassifications_caught_by_fallback": 22,
+          "error_capture_rate_pct": 73.33,
+          "valid_predictions_deferred": 26
+        },
+        {
+          "threshold": 0.85,
+          "coverage_pct": 36.67,
+          "requires_inspection_count": 57,
+          "requires_inspection_pct": 63.33,
+          "selective_accuracy_pct": 87.88,
+          "accepted_correct": 29,
+          "accepted_errors_remaining": 4,
+          "misclassifications_caught_by_fallback": 26,
+          "error_capture_rate_pct": 86.67,
+          "valid_predictions_deferred": 31
+        }
+      ]
+    }
+  }
+}

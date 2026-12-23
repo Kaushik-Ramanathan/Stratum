@@ -1,0 +1,11 @@
+# Stratum Evaluation & Platform Verification Dependencies
+requests>=2.31.0
+numpy>=1.26.0
+pillow>=10.0.0
+flatbuffers>=24.0.0
+scikit-learn>=1.4.0
+
+# Optional — only required for full dataset retraining pipelines
+# tensorflow>=2.16.0
+# tensorflow-hub>=0.16.0
+# torch>=2.2.0

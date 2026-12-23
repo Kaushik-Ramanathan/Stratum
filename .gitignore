@@ -1,0 +1,44 @@
+# Android / Gradle
+*.iml
+.gradle/
+/local.properties
+local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+build.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.coverage
+htmlcov/
+
+# Gateway runtime data (auto-created on server startup)
+server/stratum_rig_gateway.db
+server/stratum_rig_gateway.db-wal
+server/stratum_rig_gateway.db-shm
+server/gateway_storage/
+
+# Intermediate datasets (clean audited benchmark in data/processed_v3_clean/ is tracked)
+data/processed/
+data/processed_v2_improved/
+data/audit_excluded_images/
+
+# Scratch & design preview artifacts
+tmp_stitch/
+logo_preview/
+screen_stratum.png
+GRADLE_WRAPPER_NOTE.md

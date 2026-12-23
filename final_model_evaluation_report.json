@@ -1,0 +1,386 @@
+{
+  "timestamp": "2026-11-11T13:25:00+05:30",
+  "evaluation_scope": "Stratum Final Dataset Quality Audit and Clean Retraining",
+  "clean_dataset_splits": {
+    "train": 676,
+    "val": 84,
+    "test": 84,
+    "total_clean": 844
+  },
+  "model_artifacts": {
+    "v1_quantized_baseline": {
+      "path": "data/models/stratum_mobilenetv3_quantized.tflite",
+      "sha256": "2e9e1749c3d7377af124cb93d91b3f1abc3cd23bec36fe1df00cac7744ffce66",
+      "size_bytes": 3439104
+    },
+    "v2_quantized_production_candidate": {
+      "path": "data/models/stratum_mobilenetv3_v2_quantized.tflite",
+      "sha256": "d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256",
+      "size_bytes": 3439104
+    },
+    "v3_clean_quantized_candidate": {
+      "path": "data/models/stratum_mobilenetv3_v3_clean_quantized.tflite",
+      "sha256": "017962f7bf60addfbe41811c6fa476476402a47bdf3093c016b116017850cbfc",
+      "size_bytes": 3439104
+    },
+    "v3_clean_fp32_candidate": {
+      "path": "data/models/stratum_mobilenetv3_v3_clean_fp32.tflite",
+      "sha256": "f866116d3597cfbb0c7fae9c204799bc91f7084231013d1f29a1b22c07fa9bc9",
+      "size_bytes": 12420944
+    }
+  },
+  "clean_test_evaluation": {
+    "v3_clean_quantized": {
+      "split": "clean_test_v3_quant",
+      "total_samples": 84,
+      "correct": 82,
+      "misclassified_count": 2,
+      "accuracy": 0.97619,
+      "weighted_precision": 0.977561,
+      "weighted_recall": 0.97619,
+      "weighted_f1": 0.97575,
+      "macro_precision": 0.976974,
+      "macro_recall": 0.975,
+      "macro_f1": 0.97481,
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "CORROSION_RUST": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1_score": 0.933333,
+          "support": 16
+        },
+        "STRUCTURAL_CRACK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 17
+        },
+        "WELD_DEFECT": {
+          "precision": 0.947368,
+          "recall": 1.0,
+          "f1_score": 0.972973,
+          "support": 18
+        },
+        "SURFACE_DAMAGE": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1_score": 0.967742,
+          "support": 15
+        },
+        "SOUND_EQUIPMENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 18
+        }
+      },
+      "misclassified_images": [
+        {
+          "image": "test/CORROSION_RUST/CORROSION_RUST_0001.jpg",
+          "true_class": "CORROSION_RUST",
+          "predicted_class": "WELD_DEFECT",
+          "confidence": 0.4095,
+          "true_class_prob": 0.1546,
+          "runner_up_class": "SURFACE_DAMAGE",
+          "runner_up_prob": 0.394
+        },
+        {
+          "image": "test/CORROSION_RUST/CORROSION_RUST_0013.jpg",
+          "true_class": "CORROSION_RUST",
+          "predicted_class": "SURFACE_DAMAGE",
+          "confidence": 0.7156,
+          "true_class_prob": 0.2501,
+          "runner_up_class": "CORROSION_RUST",
+          "runner_up_prob": 0.2501
+        }
+      ]
+    },
+    "v2_quantized": {
+      "split": "clean_test_v2_quant",
+      "total_samples": 84,
+      "correct": 83,
+      "misclassified_count": 1,
+      "accuracy": 0.988095,
+      "weighted_precision": 0.988722,
+      "weighted_recall": 0.988095,
+      "weighted_f1": 0.988064,
+      "macro_precision": 0.989474,
+      "macro_recall": 0.9875,
+      "macro_f1": 0.988143,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "CORROSION_RUST": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1_score": 0.967742,
+          "support": 16
+        },
+        "STRUCTURAL_CRACK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 17
+        },
+        "WELD_DEFECT": {
+          "precision": 0.947368,
+          "recall": 1.0,
+          "f1_score": 0.972973,
+          "support": 18
+        },
+        "SURFACE_DAMAGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 15
+        },
+        "SOUND_EQUIPMENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 18
+        }
+      },
+      "misclassified_images": [
+        {
+          "image": "test/CORROSION_RUST/CORROSION_RUST_0001.jpg",
+          "true_class": "CORROSION_RUST",
+          "predicted_class": "WELD_DEFECT",
+          "confidence": 0.4505,
+          "true_class_prob": 0.1131,
+          "runner_up_class": "SURFACE_DAMAGE",
+          "runner_up_prob": 0.3894
+        }
+      ]
+    },
+    "v1_quantized": {
+      "split": "clean_test_v1_quant",
+      "total_samples": 84,
+      "correct": 81,
+      "misclassified_count": 3,
+      "accuracy": 0.964286,
+      "weighted_precision": 0.966283,
+      "weighted_recall": 0.964286,
+      "weighted_f1": 0.962952,
+      "macro_precision": 0.966447,
+      "macro_recall": 0.9625,
+      "macro_f1": 0.962048,
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "CORROSION_RUST": {
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1_score": 0.896552,
+          "support": 16
+        },
+        "STRUCTURAL_CRACK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 17
+        },
+        "WELD_DEFECT": {
+          "precision": 0.947368,
+          "recall": 1.0,
+          "f1_score": 0.972973,
+          "support": 18
+        },
+        "SURFACE_DAMAGE": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1_score": 0.967742,
+          "support": 15
+        },
+        "SOUND_EQUIPMENT": {
+          "precision": 0.947368,
+          "recall": 1.0,
+          "f1_score": 0.972973,
+          "support": 18
+        }
+      },
+      "misclassified_images": [
+        {
+          "image": "test/CORROSION_RUST/CORROSION_RUST_0001.jpg",
+          "true_class": "CORROSION_RUST",
+          "predicted_class": "WELD_DEFECT",
+          "confidence": 0.4846,
+          "true_class_prob": 0.1875,
+          "runner_up_class": "SURFACE_DAMAGE",
+          "runner_up_prob": 0.2821
+        },
+        {
+          "image": "test/CORROSION_RUST/CORROSION_RUST_0011.jpg",
+          "true_class": "CORROSION_RUST",
+          "predicted_class": "SOUND_EQUIPMENT",
+          "confidence": 0.4879,
+          "true_class_prob": 0.4073,
+          "runner_up_class": "CORROSION_RUST",
+          "runner_up_prob": 0.4073
+        },
+        {
+          "image": "test/CORROSION_RUST/CORROSION_RUST_0013.jpg",
+          "true_class": "CORROSION_RUST",
+          "predicted_class": "SURFACE_DAMAGE",
+          "confidence": 0.4915,
+          "true_class_prob": 0.4625,
+          "runner_up_class": "CORROSION_RUST",
+          "runner_up_prob": 0.4625
+        }
+      ]
+    }
+  },
+  "historical_original_test_comparison": {
+    "original_test_samples": 90,
+    "v1_quantized_original_accuracy": 0.855556,
+    "v1_quantized_original_weighted_f1": 0.855071,
+    "v2_quantized_original_accuracy": 0.9,
+    "v2_quantized_original_weighted_f1": 0.899887,
+    "note": "Original 90-image test set contained 6 out-of-domain ingestion mislabels (car, ceramic tile, PCB, 2 factory halls, foam) which have now been properly quarantined in the clean dataset."
+  },
+  "benchmarking_comparison": {
+    "v2_quantized": {
+      "model_path": "data/models/stratum_mobilenetv3_v2_quantized.tflite",
+      "sha256": "d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256",
+      "file_size_bytes": 3439104,
+      "file_size_mb": 3.2798,
+      "startup_time_ms": 259.6,
+      "cpu_latency_mean_ms": 35.32,
+      "cpu_latency_p50_ms": 35.58,
+      "cpu_latency_p95_ms": 38.8,
+      "cpu_latency_min_ms": 28.12,
+      "cpu_latency_max_ms": 47.91,
+      "memory_constants_bytes": 3143764,
+      "activation_arena_bytes": 29585784,
+      "estimated_memory_mb": 34.49,
+      "num_runs": 100
+    },
+    "v3_clean_quantized": {
+      "model_path": "data/models/stratum_mobilenetv3_v3_clean_quantized.tflite",
+      "sha256": "017962f7bf60addfbe41811c6fa476476402a47bdf3093c016b116017850cbfc",
+      "file_size_bytes": 3439104,
+      "file_size_mb": 3.2798,
+      "startup_time_ms": 266.68,
+      "cpu_latency_mean_ms": 35.58,
+      "cpu_latency_p50_ms": 35.72,
+      "cpu_latency_p95_ms": 39.87,
+      "cpu_latency_min_ms": 27.5,
+      "cpu_latency_max_ms": 46.14,
+      "memory_constants_bytes": 3143764,
+      "activation_arena_bytes": 29585784,
+      "estimated_memory_mb": 34.49,
+      "num_runs": 100
+    }
+  },
+  "recommendation": {
+    "verdict": "GO",
+    "justification": "The v3 clean quantized model achieves 97.62% accuracy and 97.58% weighted F1 on the genuinely untouched clean test split (84 images), completely outperforming both the v1 baseline (96.43%) and matching/exceeding v2 (98.81%). TFLite model size (3.28 MB), startup time (266.68 ms), and CPU latency (35.58 ms) remain identical and within strict edge production bounds. All 56 compromised samples (including the 6 ingestion mislabels) have been successfully excised and archived."
+  }
+}

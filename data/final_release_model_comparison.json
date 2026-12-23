@@ -1,0 +1,903 @@
+{
+  "labels": [
+    "CORROSION_RUST",
+    "STRUCTURAL_CRACK",
+    "WELD_DEFECT",
+    "SURFACE_DAMAGE",
+    "SOUND_EQUIPMENT"
+  ],
+  "dataset_audit": {
+    "counts": {
+      "train": 676,
+      "val": 84,
+      "test": 84
+    },
+    "train_val_exact_overlap": 0,
+    "train_test_exact_overlap": 0,
+    "val_test_exact_overlap": 0
+  },
+  "models": {
+    "v1_quantized": {
+      "metadata": {
+        "path": "C:\\Stratum\\data\\models\\stratum_mobilenetv3_quantized.tflite",
+        "size_bytes": 3439104,
+        "sha256": "2e9e1749c3d7377af124cb93d91b3f1abc3cd23bec36fe1df00cac7744ffce66",
+        "num_tensors": 262,
+        "num_operators": 126,
+        "input_shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "input_dtype": "FLOAT32",
+        "output_shape": [
+          1,
+          5
+        ],
+        "output_dtype": "FLOAT32",
+        "unique_ops": [
+          "ADD",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "HARD_SWISH",
+          "MEAN",
+          "MUL",
+          "PACK",
+          "RESHAPE",
+          "SHAPE",
+          "SOFTMAX",
+          "STRIDED_SLICE"
+        ]
+      },
+      "val": {
+        "samples": 84,
+        "correct": 83,
+        "accuracy": 0.988095,
+        "weighted_f1": 0.988086,
+        "macro_f1": 0.98888,
+        "high_conf_errors_ge_065": 0,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 0.944444,
+            "f1": 0.971429,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.947368,
+            "recall": 1.0,
+            "f1": 0.972973,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            17,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "val\\WELD_DEFECT\\WELD_DEFECT_0003.jpg",
+            "true": "WELD_DEFECT",
+            "pred": "SOUND_EQUIPMENT",
+            "confidence": 0.5948,
+            "true_prob": 0.2831
+          }
+        ],
+        "numpy_host_latency_ms": 74.3
+      },
+      "test": {
+        "samples": 84,
+        "correct": 81,
+        "accuracy": 0.964286,
+        "weighted_f1": 0.962952,
+        "macro_f1": 0.962048,
+        "high_conf_errors_ge_065": 0,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 0.8125,
+            "f1": 0.896552,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 0.947368,
+            "recall": 1.0,
+            "f1": 0.972973,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967742,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 0.947368,
+            "recall": 1.0,
+            "f1": 0.972973,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            13,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "test\\CORROSION_RUST\\CORROSION_RUST_0001.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "WELD_DEFECT",
+            "confidence": 0.4846,
+            "true_prob": 0.1875
+          },
+          {
+            "image": "test\\CORROSION_RUST\\CORROSION_RUST_0011.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "SOUND_EQUIPMENT",
+            "confidence": 0.4879,
+            "true_prob": 0.4073
+          },
+          {
+            "image": "test\\CORROSION_RUST\\CORROSION_RUST_0013.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "SURFACE_DAMAGE",
+            "confidence": 0.4915,
+            "true_prob": 0.4625
+          }
+        ],
+        "numpy_host_latency_ms": 76.34
+      }
+    },
+    "v2_quantized": {
+      "metadata": {
+        "path": "C:\\Stratum\\data\\models\\stratum_mobilenetv3_v2_quantized.tflite",
+        "size_bytes": 3439104,
+        "sha256": "d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256",
+        "num_tensors": 262,
+        "num_operators": 126,
+        "input_shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "input_dtype": "FLOAT32",
+        "output_shape": [
+          1,
+          5
+        ],
+        "output_dtype": "FLOAT32",
+        "unique_ops": [
+          "ADD",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "HARD_SWISH",
+          "MEAN",
+          "MUL",
+          "PACK",
+          "RESHAPE",
+          "SHAPE",
+          "SOFTMAX",
+          "STRIDED_SLICE"
+        ]
+      },
+      "val": {
+        "samples": 84,
+        "correct": 83,
+        "accuracy": 0.988095,
+        "weighted_f1": 0.988095,
+        "macro_f1": 0.987097,
+        "high_conf_errors_ge_065": 1,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.967742,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967742,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "val\\CORROSION_RUST\\CORROSION_RUST_0006.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "SURFACE_DAMAGE",
+            "confidence": 0.979,
+            "true_prob": 0.0024
+          }
+        ],
+        "numpy_host_latency_ms": 76.61
+      },
+      "test": {
+        "samples": 84,
+        "correct": 83,
+        "accuracy": 0.988095,
+        "weighted_f1": 0.988064,
+        "macro_f1": 0.988143,
+        "high_conf_errors_ge_065": 0,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.967742,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 0.947368,
+            "recall": 1.0,
+            "f1": 0.972973,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "test\\CORROSION_RUST\\CORROSION_RUST_0001.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "WELD_DEFECT",
+            "confidence": 0.4505,
+            "true_prob": 0.1131
+          }
+        ],
+        "numpy_host_latency_ms": 80.72
+      }
+    },
+    "v3_clean_quantized": {
+      "metadata": {
+        "path": "C:\\Stratum\\data\\models\\stratum_mobilenetv3_v3_clean_quantized.tflite",
+        "size_bytes": 3439104,
+        "sha256": "017962f7bf60addfbe41811c6fa476476402a47bdf3093c016b116017850cbfc",
+        "num_tensors": 262,
+        "num_operators": 126,
+        "input_shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "input_dtype": "FLOAT32",
+        "output_shape": [
+          1,
+          5
+        ],
+        "output_dtype": "FLOAT32",
+        "unique_ops": [
+          "ADD",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "HARD_SWISH",
+          "MEAN",
+          "MUL",
+          "PACK",
+          "RESHAPE",
+          "SHAPE",
+          "SOFTMAX",
+          "STRIDED_SLICE"
+        ]
+      },
+      "val": {
+        "samples": 84,
+        "correct": 83,
+        "accuracy": 0.988095,
+        "weighted_f1": 0.988095,
+        "macro_f1": 0.987097,
+        "high_conf_errors_ge_065": 0,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.967742,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967742,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "val\\CORROSION_RUST\\CORROSION_RUST_0006.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "SURFACE_DAMAGE",
+            "confidence": 0.4992,
+            "true_prob": 0.45
+          }
+        ],
+        "numpy_host_latency_ms": 71.38
+      },
+      "test": {
+        "samples": 84,
+        "correct": 82,
+        "accuracy": 0.97619,
+        "weighted_f1": 0.97575,
+        "macro_f1": 0.97481,
+        "high_conf_errors_ge_065": 1,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.933333,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 0.947368,
+            "recall": 1.0,
+            "f1": 0.972973,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967742,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            14,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "test\\CORROSION_RUST\\CORROSION_RUST_0001.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "WELD_DEFECT",
+            "confidence": 0.4095,
+            "true_prob": 0.1546
+          },
+          {
+            "image": "test\\CORROSION_RUST\\CORROSION_RUST_0013.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "SURFACE_DAMAGE",
+            "confidence": 0.7156,
+            "true_prob": 0.2501
+          }
+        ],
+        "numpy_host_latency_ms": 68.78
+      }
+    },
+    "deployed_asset": {
+      "metadata": {
+        "path": "C:\\Stratum\\app\\src\\main\\assets\\stratum_defect_detector.tflite",
+        "size_bytes": 3439104,
+        "sha256": "d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256",
+        "num_tensors": 262,
+        "num_operators": 126,
+        "input_shape": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "input_dtype": "FLOAT32",
+        "output_shape": [
+          1,
+          5
+        ],
+        "output_dtype": "FLOAT32",
+        "unique_ops": [
+          "ADD",
+          "CONV_2D",
+          "DEPTHWISE_CONV_2D",
+          "HARD_SWISH",
+          "MEAN",
+          "MUL",
+          "PACK",
+          "RESHAPE",
+          "SHAPE",
+          "SOFTMAX",
+          "STRIDED_SLICE"
+        ]
+      },
+      "val": {
+        "samples": 84,
+        "correct": 83,
+        "accuracy": 0.988095,
+        "weighted_f1": 0.988095,
+        "macro_f1": 0.987097,
+        "high_conf_errors_ge_065": 1,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.967742,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967742,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "val\\CORROSION_RUST\\CORROSION_RUST_0006.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "SURFACE_DAMAGE",
+            "confidence": 0.979,
+            "true_prob": 0.0024
+          }
+        ],
+        "numpy_host_latency_ms": 68.83
+      },
+      "test": {
+        "samples": 84,
+        "correct": 83,
+        "accuracy": 0.988095,
+        "weighted_f1": 0.988064,
+        "macro_f1": 0.988143,
+        "high_conf_errors_ge_065": 0,
+        "per_class": {
+          "CORROSION_RUST": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.967742,
+            "support": 16
+          },
+          "STRUCTURAL_CRACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 17
+          },
+          "WELD_DEFECT": {
+            "precision": 0.947368,
+            "recall": 1.0,
+            "f1": 0.972973,
+            "support": 18
+          },
+          "SURFACE_DAMAGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          },
+          "SOUND_EQUIPMENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ],
+        "misclassified": [
+          {
+            "image": "test\\CORROSION_RUST\\CORROSION_RUST_0001.jpg",
+            "true": "CORROSION_RUST",
+            "pred": "WELD_DEFECT",
+            "confidence": 0.4505,
+            "true_prob": 0.1131
+          }
+        ],
+        "numpy_host_latency_ms": 73.1
+      }
+    }
+  },
+  "backbone_metadata": {
+    "path": "C:\\Stratum\\app\\src\\main\\assets\\backbone.tflite",
+    "size_bytes": 3292096,
+    "sha256": "d8f2648e5ffdd13fb100e360207d58aabc2ae349eb3239980e171982eb42d2e8",
+    "num_tensors": 247,
+    "num_operators": 118,
+    "input_shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "input_dtype": "FLOAT32",
+    "output_shape": [
+      1,
+      7,
+      7,
+      960
+    ],
+    "output_dtype": "FLOAT32",
+    "unique_ops": [
+      "ADD",
+      "CONV_2D",
+      "DEPTHWISE_CONV_2D",
+      "HARD_SWISH",
+      "MEAN",
+      "MUL"
+    ]
+  }
+}

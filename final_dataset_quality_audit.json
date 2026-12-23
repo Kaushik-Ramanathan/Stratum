@@ -1,0 +1,693 @@
+{
+  "timestamp": "2026-11-11T13:15:00+05:30",
+  "dataset_name": "Stratum Industrial Defect Benchmark",
+  "original_total_images": 900,
+  "original_per_class": 180,
+  "total_excluded_images": 56,
+  "total_surviving_valid_images": 844,
+  "exclusion_breakdown_by_category": {
+    "DUPLICATE_HORIZONTAL_FLIP": 11,
+    "INCORRECT_LABEL": 8,
+    "OUT_OF_DOMAIN_AUTOMOTIVE": 3,
+    "OUT_OF_DOMAIN_FACTORY_ROOM": 9,
+    "OUT_OF_DOMAIN_FOAM": 3,
+    "OUT_OF_DOMAIN_PCB": 15,
+    "OUT_OF_DOMAIN_TILE": 7
+  },
+  "exclusion_breakdown_by_original_class": {
+    "CORROSION_RUST": 16,
+    "STRUCTURAL_CRACK": 6,
+    "WELD_DEFECT": 1,
+    "SURFACE_DAMAGE": 32,
+    "SOUND_EQUIPMENT": 1
+  },
+  "exclusion_breakdown_by_original_split": {
+    "train": 38,
+    "val": 7,
+    "test": 11
+  },
+  "investigation_of_six_ingestion_mislabels": [
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0002.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0002.jpg",
+      "sha256": "09ACA633D039CA4E0DDA3BA0C38E2B2DE85D4B2CD68903E26C7144D5E80BFC69",
+      "category": "OUT_OF_DOMAIN_AUTOMOTIVE",
+      "exclusion_reason": "Automotive passenger car on lift in assembly bay. Completely out-of-domain for oilfield equipment, industrial machinery, and structural defect inspection.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_AUTOMOTIVE/test_CORROSION_RUST_CORROSION_RUST_0002.jpg"
+    },
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0006.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0006.jpg",
+      "sha256": "A66ED899899E6C3C7678ABF393D984A2C9855BDD462036E4ED95DD812232910A",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for heavy industrial metal inspection.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/test_CORROSION_RUST_CORROSION_RUST_0006.jpg"
+    },
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0012.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0012.jpg",
+      "sha256": "1CF51C7C153A5A0392C0E309A136B40645A2CAAE3A12DA5C9923D77974BDAEB0",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered component traces. Electronics domain, not heavy industrial rig/pipeline defect.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_CORROSION_RUST_CORROSION_RUST_0012.jpg"
+    },
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0016.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0016.jpg",
+      "sha256": "C16EBBADED97647D80AD52E4CB01D34B9A0DF235CA4B2E8C4C9370A7AD6A428D",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Wide-angle factory hall interior with clean aisle. Distant room perspective lacking any localized corrosion, rust, or metal defect.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/test_CORROSION_RUST_CORROSION_RUST_0016.jpg"
+    },
+    {
+      "relative_path": "test/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0006.jpg",
+      "original_split": "test",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0006.jpg",
+      "sha256": "7CFEFF4160C2688FCA333977A006278E8A46149D9BE9687A265C2EFEC48C1333",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant interior warehouse storage aisle. Wide scene without localized structural crack or heavy industrial defect.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/test_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0006.jpg"
+    },
+    {
+      "relative_path": "test/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0015.jpg",
+      "original_split": "test",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0015.jpg",
+      "sha256": "DF2335AE59FF2C9E259C5ACF3BD2840A1E98F4A3C752B140D7E4B9C790F5448A",
+      "category": "OUT_OF_DOMAIN_FOAM",
+      "exclusion_reason": "Microscopic cellular foam mesh (MVTec AD foam). Porous synthetic polymer material unrelated to oilfield or metal defect inspection.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FOAM/test_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0015.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0002.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0002.jpg",
+      "sha256": "60ACD251E03AD5D7DDD4F9C8DABC42147902B422100C305BC22039667E4D3ADA",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for oilfield metal surfaces.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0002.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0006.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0006.jpg",
+      "sha256": "3A9197FC6C9ADD0EEC07D01A6A744A1B6DE053CBD983F2B25D86F49AF7714615",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0006.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0008.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0008.jpg",
+      "sha256": "FA55C542E1C3B76E734234A858A14C672ADA9DB7308304D1E373FB6D13604F7B",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0008.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0011.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0011.jpg",
+      "sha256": "F1E9EA073A80977334929556AE248BFF8EFFA131E028D03DB40349B47EDED5CA",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0011.jpg"
+    }
+  ],
+  "all_excluded_images": [
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0002.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0002.jpg",
+      "sha256": "09ACA633D039CA4E0DDA3BA0C38E2B2DE85D4B2CD68903E26C7144D5E80BFC69",
+      "category": "OUT_OF_DOMAIN_AUTOMOTIVE",
+      "exclusion_reason": "Automotive passenger car on lift in assembly bay. Completely out-of-domain for oilfield equipment, industrial machinery, and structural defect inspection.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_AUTOMOTIVE/test_CORROSION_RUST_CORROSION_RUST_0002.jpg"
+    },
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0006.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0006.jpg",
+      "sha256": "A66ED899899E6C3C7678ABF393D984A2C9855BDD462036E4ED95DD812232910A",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for heavy industrial metal inspection.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/test_CORROSION_RUST_CORROSION_RUST_0006.jpg"
+    },
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0012.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0012.jpg",
+      "sha256": "1CF51C7C153A5A0392C0E309A136B40645A2CAAE3A12DA5C9923D77974BDAEB0",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered component traces. Electronics domain, not heavy industrial rig/pipeline defect.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_CORROSION_RUST_CORROSION_RUST_0012.jpg"
+    },
+    {
+      "relative_path": "test/CORROSION_RUST/CORROSION_RUST_0016.jpg",
+      "original_split": "test",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0016.jpg",
+      "sha256": "C16EBBADED97647D80AD52E4CB01D34B9A0DF235CA4B2E8C4C9370A7AD6A428D",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Wide-angle factory hall interior with clean aisle. Distant room perspective lacking any localized corrosion, rust, or metal defect.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/test_CORROSION_RUST_CORROSION_RUST_0016.jpg"
+    },
+    {
+      "relative_path": "test/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0006.jpg",
+      "original_split": "test",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0006.jpg",
+      "sha256": "7CFEFF4160C2688FCA333977A006278E8A46149D9BE9687A265C2EFEC48C1333",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant interior warehouse storage aisle. Wide scene without localized structural crack or heavy industrial defect.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/test_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0006.jpg"
+    },
+    {
+      "relative_path": "test/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0015.jpg",
+      "original_split": "test",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0015.jpg",
+      "sha256": "DF2335AE59FF2C9E259C5ACF3BD2840A1E98F4A3C752B140D7E4B9C790F5448A",
+      "category": "OUT_OF_DOMAIN_FOAM",
+      "exclusion_reason": "Microscopic cellular foam mesh (MVTec AD foam). Porous synthetic polymer material unrelated to oilfield or metal defect inspection.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FOAM/test_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0015.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0002.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0002.jpg",
+      "sha256": "60ACD251E03AD5D7DDD4F9C8DABC42147902B422100C305BC22039667E4D3ADA",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for oilfield metal surfaces.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0002.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0006.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0006.jpg",
+      "sha256": "3A9197FC6C9ADD0EEC07D01A6A744A1B6DE053CBD983F2B25D86F49AF7714615",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0006.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0008.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0008.jpg",
+      "sha256": "FA55C542E1C3B76E734234A858A14C672ADA9DB7308304D1E373FB6D13604F7B",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0008.jpg"
+    },
+    {
+      "relative_path": "test/SURFACE_DAMAGE/SURFACE_DAMAGE_0011.jpg",
+      "original_split": "test",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0011.jpg",
+      "sha256": "F1E9EA073A80977334929556AE248BFF8EFFA131E028D03DB40349B47EDED5CA",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/test_SURFACE_DAMAGE_SURFACE_DAMAGE_0011.jpg"
+    },
+    {
+      "relative_path": "test/WELD_DEFECT/WELD_DEFECT_0015.jpg",
+      "original_split": "test",
+      "original_class": "WELD_DEFECT",
+      "filename": "WELD_DEFECT_0015.jpg",
+      "sha256": "94083585E333903B283B02BE474571883D167E83621BBDFF258EF0F40E171E3A",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Clean sound metal specimen with no weld defect present. Contradicts WELD_DEFECT label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/test_WELD_DEFECT_WELD_DEFECT_0015.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0021.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0021.jpg",
+      "sha256": "C5053DBFE6856229EC311141895BE54B59F1E3DE84D3A04660CE759E180A6FAD",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Clean gray sound steel plate with 0.0% rust pixels. Directly contradicts CORROSION_RUST label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/train_CORROSION_RUST_CORROSION_RUST_0021.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0054.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0054.jpg",
+      "sha256": "FF3185AC208487C1A806C53CE5CFCC0ABFE2827E543F613179D333751169F0E2",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_CORROSION_RUST_CORROSION_RUST_0054.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0065.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0065.jpg",
+      "sha256": "CE208D34781ABA8960DAA426C7E6F2B25376244560FCA178CEF3C3B8D9887AF9",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Mechanical surface dent with no rust (chroma < 0.03, rust < 3.1%). Contradicts CORROSION_RUST label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/train_CORROSION_RUST_CORROSION_RUST_0065.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0069.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0069.jpg",
+      "sha256": "F2E734C19FF7A575699E9C1BF422100F6340D5E5712E06DC0378D12BEF320E34",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant wide-angle factory room / warehouse interior lacking localized defect on heavy industrial machinery or metal.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/train_CORROSION_RUST_CORROSION_RUST_0069.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0072.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0072.jpg",
+      "sha256": "D993818AC6CE7327FE8ACBC4A1FAA6549B6BC538E62775A93F8B222E584BB03A",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Clean aluminum surface with shallow scratch and 0.0% rust. Contradicts CORROSION_RUST label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/train_CORROSION_RUST_CORROSION_RUST_0072.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0095.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0095.jpg",
+      "sha256": "E87BE6AEF7B45AB58B0C94E618A71ACC7D0D98A658A82FEB733489B4F68CE647",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Clean steel plate with mechanical scoring/indentation and 0.0% rust. Contradicts CORROSION_RUST label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/train_CORROSION_RUST_CORROSION_RUST_0095.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0097.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0097.jpg",
+      "sha256": "CD3EB14E0F5AB2F201F861E424CB85071F71A9545F667074A08EC1089207CA29",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Sound uncorroded industrial metal surface with 0.0% rust. Contradicts CORROSION_RUST label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/train_CORROSION_RUST_CORROSION_RUST_0097.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0118.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0118.jpg",
+      "sha256": "26D736F97A7B6DEA223CD1A76423E37C71EB8D2B26723AE236CD404EEAF5A8F2",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_CORROSION_RUST_CORROSION_RUST_0118.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0130.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0130.jpg",
+      "sha256": "7C394913BDA6B7875E658171869EFCF1FE055E41183ED08CF84EEF9C8F26797B",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_CORROSION_RUST_CORROSION_RUST_0130.jpg"
+    },
+    {
+      "relative_path": "train/CORROSION_RUST/CORROSION_RUST_0143.jpg",
+      "original_split": "train",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0143.jpg",
+      "sha256": "168B649DF0C831C7D1694BAC540713B4687343EE8285145392761005D9FA409D",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_CORROSION_RUST_CORROSION_RUST_0143.jpg"
+    },
+    {
+      "relative_path": "train/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0003.jpg",
+      "original_split": "train",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0003.jpg",
+      "sha256": "C5B4EC8C154290C9E1FBA0138F8E8EB9569BF239C08AF1DB250646C243DD1953",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0003.jpg"
+    },
+    {
+      "relative_path": "train/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0029.jpg",
+      "original_split": "train",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0029.jpg",
+      "sha256": "CD70B2C8130E3A96F3C53F4298D6CAC527E54ADE7D30D83D676994C93342E785",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0029.jpg"
+    },
+    {
+      "relative_path": "train/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0096.jpg",
+      "original_split": "train",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0096.jpg",
+      "sha256": "41D297EB906495EB92730914EB972EA58872B3DC30F9B58D114C9AB47E55F673",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0096.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0002.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0002.jpg",
+      "sha256": "99CFDD08725B09C9A2AC45F60DB304821E97B3E93C56E24482E8FAB7AEC5585B",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for oilfield metal surfaces.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0002.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0009.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0009.jpg",
+      "sha256": "9153E4EA19395132929B7F89F33948320C02B33C432695438D0D12BD366A93DA",
+      "category": "OUT_OF_DOMAIN_AUTOMOTIVE",
+      "exclusion_reason": "Automobile passenger car body in assembly plant. Unrelated automotive vehicle out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_AUTOMOTIVE/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0009.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0016.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0016.jpg",
+      "sha256": "F8EBD5B69BF35FE0F4399FD776EAEEABDDE80D40DADC0719F10CF91E4E45DBB3",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0016.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0028.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0028.jpg",
+      "sha256": "BAF6215BC2C6B59D139117304F65BBE5368D770FB12ED503715DE9F5DF55B2FC",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for oilfield metal surfaces.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0028.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0033.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0033.jpg",
+      "sha256": "5B26CA2462388D7F8CB37A6532903C4A8E276B4D673D9CC238BF8193EC19EDC8",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for oilfield metal surfaces.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0033.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0043.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0043.jpg",
+      "sha256": "6F20548DB3604445F219869BE20EF17A9B42D7FEE00A7B5E3609640ED5F60AAC",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0043.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0044.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0044.jpg",
+      "sha256": "73957612AAEFA00722F758D8DC8A1340B5D439E22F1A70AFE30E741148474DB1",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant wide-angle factory room / warehouse interior lacking localized defect on heavy industrial machinery or metal.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0044.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0048.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0048.jpg",
+      "sha256": "55AC92823AF443AAFC6DDF3C49B958A49399B20EF944EF24CA6259F0A1F9E59C",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0048.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0049.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0049.jpg",
+      "sha256": "796D5A869DF7B76D7E69DA1B4C4947876181F3BF26CC638C20DA8EC7885D4A11",
+      "category": "OUT_OF_DOMAIN_FOAM",
+      "exclusion_reason": "Microscopic cellular porous foam (MVTec AD foam). Unrelated porous synthetic material out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FOAM/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0049.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0070.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0070.jpg",
+      "sha256": "367ED3A4C8C774E2355288544C7206302850898B7AA009751084C488329A563B",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0041.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0070.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0072.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0072.jpg",
+      "sha256": "803A93BFFBB0C33375923112AF43E2FA64E525761C6CB73ABC898871AA4AF09B",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for oilfield metal surfaces.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0072.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0074.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0074.jpg",
+      "sha256": "EE17C235C1ABD413041242BD4094444CB08DAEC7432C1CF6F62B1D992F2BB60F",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant wide-angle factory room / warehouse interior lacking localized defect on heavy industrial machinery or metal.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0074.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0076.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0076.jpg",
+      "sha256": "B37AD3A91F06AB2DF670188CEC7E06DF9F00DCAC8DD5B9C71578078EB28EAADF",
+      "category": "OUT_OF_DOMAIN_FOAM",
+      "exclusion_reason": "Microscopic cellular porous foam (MVTec AD foam). Unrelated porous synthetic material out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FOAM/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0076.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0086.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0086.jpg",
+      "sha256": "F965E91C926132C566ACE0E84194A7B76145E15B61A138B5460336B429436948",
+      "category": "OUT_OF_DOMAIN_TILE",
+      "exclusion_reason": "Ceramic tile floor grid (MVTec AD tile). Unrelated building/interior surface; out-of-domain for oilfield metal surfaces.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_TILE/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0086.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0094.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0094.jpg",
+      "sha256": "6E4E3F2CEE374D77D1FBD5C1F35BBD3D546796FD96E1CB18BEC6A279555E4171",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0019.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0094.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0095.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0095.jpg",
+      "sha256": "3641993724B914EC484E24748D50735B306E3B1D380D2A4427C25AB70A0D8EF7",
+      "category": "OUT_OF_DOMAIN_PCB",
+      "exclusion_reason": "Green printed circuit board (PCB) with soldered traces and electronic components. Unrelated electronics out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_PCB/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0095.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0101.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0101.jpg",
+      "sha256": "3A2914EA9C53CC75B22F9F318D7550E71504497E079E6ADD7C95E891A003DFD1",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0013.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0101.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0112.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0112.jpg",
+      "sha256": "B73BC3A7E3C8EC6E63B0D07766761FBFD26F23BA0E73696986AE336625830F0A",
+      "category": "OUT_OF_DOMAIN_AUTOMOTIVE",
+      "exclusion_reason": "Automobile passenger car body in assembly plant. Unrelated automotive vehicle out-of-domain.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_AUTOMOTIVE/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0112.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0114.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0114.jpg",
+      "sha256": "4A88EF52C9025702B3F7580B161F0D2CEAEBD26A471DC9D89FDD69B94E1EAC65",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0086.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0114.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0115.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0115.jpg",
+      "sha256": "60E729F9C2AB8967A8A94479D1C9E38A68216AD32224B2F79F7E057C4C4A93D4",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0104.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0115.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0119.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0119.jpg",
+      "sha256": "A56BA7308E4D7E23D597A4F7F18B7807C6EAC47AEB21C359C391C00CF9659EEC",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0026.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0119.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0121.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0121.jpg",
+      "sha256": "36B435A0F3706724DEA8977905A1200A851278D44D14E2B28C195DAD78685DAD",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0034.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0121.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0122.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0122.jpg",
+      "sha256": "54B28D4CBC462C6029D8072D55AE219EE2F835EC5B7AFE27E02114AB617366DC",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0015.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0122.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0123.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0123.jpg",
+      "sha256": "C61C4343442BCA3A0BB511287B494D409DFB595CCBB65FD7C8012E139DE89D7C",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant wide-angle factory room / warehouse interior lacking localized defect on heavy industrial machinery or metal.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0123.jpg"
+    },
+    {
+      "relative_path": "train/SURFACE_DAMAGE/SURFACE_DAMAGE_0134.jpg",
+      "original_split": "train",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0134.jpg",
+      "sha256": "AC948D5B1FAC400DA41AE2BAC3404F02941D51193A469C060F35CAAD2DCC3068",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0001.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/train_SURFACE_DAMAGE_SURFACE_DAMAGE_0134.jpg"
+    },
+    {
+      "relative_path": "val/CORROSION_RUST/CORROSION_RUST_0004.jpg",
+      "original_split": "val",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0004.jpg",
+      "sha256": "31B4317B82F3339A4194A6D95152DA2A6BB59EFF569091A297F2798697456319",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Clean bluish coated steel panel with 0.2% rust. Contradicts CORROSION_RUST label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/val_CORROSION_RUST_CORROSION_RUST_0004.jpg"
+    },
+    {
+      "relative_path": "val/CORROSION_RUST/CORROSION_RUST_0016.jpg",
+      "original_split": "val",
+      "original_class": "CORROSION_RUST",
+      "filename": "CORROSION_RUST_0016.jpg",
+      "sha256": "5F27D371CE8A760E18189A0C3D693B57D2A8729A530C5DB2EB8A0B8BEFE4DC45",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant wide-angle factory room / warehouse interior lacking localized defect on heavy industrial machinery or metal.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/val_CORROSION_RUST_CORROSION_RUST_0016.jpg"
+    },
+    {
+      "relative_path": "val/SOUND_EQUIPMENT/SOUND_EQUIPMENT_0013.jpg",
+      "original_split": "val",
+      "original_class": "SOUND_EQUIPMENT",
+      "filename": "SOUND_EQUIPMENT_0013.jpg",
+      "sha256": "FC428564A6C4A953BEC439836A3A4A278998C102A56065E95975C6DD667D69A2",
+      "category": "INCORRECT_LABEL",
+      "exclusion_reason": "Contains prominent structural fracture across surface. Contradicts SOUND_EQUIPMENT label.",
+      "audit_copy_path": "data/audit_excluded_images/INCORRECT_LABEL/val_SOUND_EQUIPMENT_SOUND_EQUIPMENT_0013.jpg"
+    },
+    {
+      "relative_path": "val/STRUCTURAL_CRACK/STRUCTURAL_CRACK_0003.jpg",
+      "original_split": "val",
+      "original_class": "STRUCTURAL_CRACK",
+      "filename": "STRUCTURAL_CRACK_0003.jpg",
+      "sha256": "FCE6E86F5BC60D891421970009D89E287D98AF37D9A4D7F3FCEAF7D480890356",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant wide-angle factory room / warehouse interior lacking localized defect on heavy industrial machinery or metal.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/val_STRUCTURAL_CRACK_STRUCTURAL_CRACK_0003.jpg"
+    },
+    {
+      "relative_path": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0007.jpg",
+      "original_split": "val",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0007.jpg",
+      "sha256": "8888522BED04F0BB033D9EB88610E292FBEA23C5F91EA408DC68DA1615E900FF",
+      "category": "OUT_OF_DOMAIN_FACTORY_ROOM",
+      "exclusion_reason": "Distant wide-angle factory room / warehouse interior lacking localized defect on heavy industrial machinery or metal.",
+      "audit_copy_path": "data/audit_excluded_images/OUT_OF_DOMAIN_FACTORY_ROOM/val_SURFACE_DAMAGE_SURFACE_DAMAGE_0007.jpg"
+    },
+    {
+      "relative_path": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0010.jpg",
+      "original_split": "val",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0010.jpg",
+      "sha256": "4B0CEAD84A4CA9D8D9B23A27BB469736D81191FF1AEC18374B2D48FC2002F238",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'train/SURFACE_DAMAGE/SURFACE_DAMAGE_0118.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/val_SURFACE_DAMAGE_SURFACE_DAMAGE_0010.jpg"
+    },
+    {
+      "relative_path": "val/SURFACE_DAMAGE/SURFACE_DAMAGE_0017.jpg",
+      "original_split": "val",
+      "original_class": "SURFACE_DAMAGE",
+      "filename": "SURFACE_DAMAGE_0017.jpg",
+      "sha256": "B808772302A28AE955203D51881EBF6BAE30CE551340B0CC59D0A4C335A35C87",
+      "category": "DUPLICATE_HORIZONTAL_FLIP",
+      "exclusion_reason": "Exact horizontal mirror-flip copy of original image 'val/SURFACE_DAMAGE/SURFACE_DAMAGE_0007.jpg' (dHash flip dist=0, pixel RMSE < 1.2).",
+      "audit_copy_path": "data/audit_excluded_images/DUPLICATE_HORIZONTAL_FLIP/val_SURFACE_DAMAGE_SURFACE_DAMAGE_0017.jpg"
+    }
+  ]
+}

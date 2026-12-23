@@ -1,0 +1,121 @@
+{
+  "timestamp": "2026-09-25 20:43:07",
+  "architecture": "MobileNetV3-Large (Transfer Fine-Tuning + Anti-Overfitting Regularization)",
+  "dataset_size": 900,
+  "classes": [
+    "CORROSION_RUST",
+    "STRUCTURAL_CRACK",
+    "WELD_DEFECT",
+    "SURFACE_DAMAGE",
+    "SOUND_EQUIPMENT"
+  ],
+  "anti_overfitting_measures": [
+    "Perceptual dHash deduplication across all dataset splits",
+    "Multi-axis augmentation (flips, rotation, contrast, brightness, zoom)",
+    "L2 weight regularization (1e-4) on projection and classification layers",
+    "Multi-stage dropout (0.4 / 0.3)",
+    "Label smoothing categorical crossentropy (0.1)",
+    "EarlyStopping with restore_best_weights=True monitoring validation loss",
+    "ReduceLROnPlateau dynamic decay"
+  ],
+  "evaluation_metrics": {
+    "accuracy": 0.8555555555555555,
+    "precision": 0.8567801857585138,
+    "recall": 0.8555555555555555,
+    "f1_score": 0.8551107498475919,
+    "confusion_matrix": [
+      [
+        13,
+        0,
+        1,
+        4,
+        0
+      ],
+      [
+        1,
+        16,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        16,
+        0,
+        2
+      ],
+      [
+        3,
+        1,
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "classification_report": {
+      "CORROSION_RUST": {
+        "precision": 0.7647058823529411,
+        "recall": 0.7222222222222222,
+        "f1-score": 0.7428571428571429,
+        "support": 18.0
+      },
+      "STRUCTURAL_CRACK": {
+        "precision": 0.9411764705882353,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.9142857142857143,
+        "support": 18.0
+      },
+      "WELD_DEFECT": {
+        "precision": 0.9411764705882353,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.9142857142857143,
+        "support": 18.0
+      },
+      "SURFACE_DAMAGE": {
+        "precision": 0.7368421052631579,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.7567567567567568,
+        "support": 18.0
+      },
+      "SOUND_EQUIPMENT": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1-score": 0.9473684210526315,
+        "support": 18.0
+      },
+      "accuracy": 0.8555555555555555,
+      "macro avg": {
+        "precision": 0.856780185758514,
+        "recall": 0.8555555555555555,
+        "f1-score": 0.855110749847592,
+        "support": 90.0
+      },
+      "weighted avg": {
+        "precision": 0.8567801857585138,
+        "recall": 0.8555555555555555,
+        "f1-score": 0.8551107498475919,
+        "support": 90.0
+      }
+    }
+  },
+  "benchmark_comparison": {
+    "fp32": {
+      "size_mb": 11.845535278320312,
+      "avg_latency_ms": 9.850064444860132,
+      "accuracy": 0.8555555555555555
+    },
+    "quantized": {
+      "size_mb": 3.27978515625,
+      "avg_latency_ms": 44.66309111085138,
+      "accuracy": 0.8555555555555555
+    }
+  }
+}
