@@ -297,10 +297,10 @@ Outputs structured `SeverityRecommendation` with `rationale`, `protocolGuidance`
 
 ## 6. Dataset Evolution, Quality Audit & Model Lineage
 
-All training/evaluation data comes exclusively from public open-license Hugging Face repositories (zero synthetic datasets):
+The acquisition pipeline references the following Hugging Face repositories. See [data sources and licensing](docs/ML_AND_VERIFICATION.md#data-sources) for provenance and license status:
 - `xanoutas/industrial-defects-detection` (cracks, rust/corrosion, dents, scratches, discoloration)
-- `khoaliamle/Corrosion_Rust` (CC BY 4.0 — rust vs. sound industrial surfaces)
-- `avinashhm/The-Welding-Defect-Dataset` (CC BY 4.0 — bad/cracked/porous welds vs. good welds)
+- `khoaliamle/Corrosion_Rust` (MIT listed by publisher — rust vs. sound industrial surfaces)
+- `avinashhm/The-Welding-Defect-Dataset` (license unverified — bad/cracked/porous welds vs. good welds)
 - `LibreYOLO/corrosion-bi3q3` (CC BY 4.0 — Roboflow-100 corrosion, crack, surface slippage)
 
 ### 6.1 Dataset Progression

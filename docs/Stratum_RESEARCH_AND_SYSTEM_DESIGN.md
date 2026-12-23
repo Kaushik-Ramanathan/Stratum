@@ -50,7 +50,7 @@ We evaluated four communication paradigms for offshore industrial operations:
 
 ## 1.2 Industrial Machine Defect Dataset Research
 
-In compliance with strict data-integrity requirements, **no synthetic or invented datasets were used**. A comprehensive survey was conducted across Kaggle, Mendeley Data, GitHub repositories, and academic research archives to identify authentic datasets representing industrial machinery, steel surfaces, pipe systems, and rotating equipment defects.
+The initial research aimed to use authentic industrial defect imagery. The later acquisition pipeline included a source tagged as synthetic imagery; see [data sources and licensing](ML_AND_VERIFICATION.md#data-sources). A comprehensive survey was conducted across Kaggle, Mendeley Data, GitHub repositories, and academic research archives to identify authentic datasets representing industrial machinery, steel surfaces, pipe systems, and rotating equipment defects.
 
 ### Evaluated Public Datasets
 

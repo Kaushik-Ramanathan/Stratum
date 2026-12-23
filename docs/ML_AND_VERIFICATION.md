@@ -46,9 +46,9 @@ The acquisition, training and audit scripts in `scripts/` capture the model deve
 
 The dataset acquisition pipeline references these upstream repositories. Images were resized to 224 × 224, grouped into Stratum's five classes and audited for duplicate and out-of-domain samples.
 
-- [LibreYOLO/corrosion-bi3q3](https://huggingface.co/datasets/LibreYOLO/corrosion-bi3q3)
-- [avinashhm/The-Welding-Defect-Dataset](https://huggingface.co/datasets/avinashhm/The-Welding-Defect-Dataset)
-- [khoaliamle/Corrosion_Rust](https://huggingface.co/datasets/khoaliamle/Corrosion_Rust)
-- [xanoutas/industrial-defects-detection](https://huggingface.co/datasets/xanoutas/industrial-defects-detection)
+- [LibreYOLO/corrosion-bi3q3](https://huggingface.co/datasets/LibreYOLO/corrosion-bi3q3) — CC BY 4.0, as listed by the publisher.
+- [avinashhm/The-Welding-Defect-Dataset](https://huggingface.co/datasets/avinashhm/The-Welding-Defect-Dataset) — redistribution terms have not been verified from the publisher's listing.
+- [khoaliamle/Corrosion_Rust](https://huggingface.co/datasets/khoaliamle/Corrosion_Rust) — MIT, as listed by the publisher.
+- [xanoutas/industrial-defects-detection](https://huggingface.co/datasets/xanoutas/industrial-defects-detection) — sample dataset with synthetic imagery tags; public redistribution terms have not been verified.
 
-Refer to upstream dataset cards and underlying collection terms for licensing. The project's MIT source-code license does not grant rights over third-party images. See the [expanded acquisition script](../scripts/acquire_and_prepare_expanded_dataset.py) and [dataset quality audit](../final_dataset_quality_audit.md) for preparation details.
+License metadata was reviewed on 2026-12-23. Source-level and image-level provenance and redistribution permissions require further verification. The project's MIT source-code license does not grant rights over third-party images. See the [expanded acquisition script](../scripts/acquire_and_prepare_expanded_dataset.py) and [dataset quality audit](../final_dataset_quality_audit.md) for preparation details.

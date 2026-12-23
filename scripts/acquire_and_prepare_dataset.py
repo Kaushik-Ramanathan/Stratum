@@ -1,9 +1,9 @@
 """
 Stratum Automated Dataset Acquisition and Normalization Pipeline
-Acquires real industrial defect images from verified public repositories:
+Acquires real industrial defect images from public repositories (see docs/ML_AND_VERIFICATION.md for license status):
 - LibreYOLO/corrosion-bi3q3 (Roboflow-100 Benchmark, CC BY 4.0)
-- avinashhm/The-Welding-Defect-Dataset (CC BY 4.0)
-- khoaliamle/Corrosion_Rust (CC BY 4.0)
+- avinashhm/The-Welding-Defect-Dataset (license unverified)
+- khoaliamle/Corrosion_Rust (MIT listed by publisher)
 
 Generates a unified, standardized 80/10/10 stratified split for:
 1. CORROSION_RUST
@@ -118,7 +118,7 @@ def run_pipeline():
     print()
 
     # --- 2. khoaliamle/Corrosion_Rust ---
-    print("\n[Source 2/3] Querying khoaliamle/Corrosion_Rust (CC BY 4.0)...")
+    print("\n[Source 2/3] Querying khoaliamle/Corrosion_Rust (MIT listed by publisher)...")
     rust_files = fetch_hf_file_list("khoaliamle/Corrosion_Rust")
     rust_imgs = [f for f in rust_files if "Corrosion/rust/" in f and f.endswith(".jpg")]
     norust_imgs = [f for f in rust_files if "Corrosion/no rust/" in f and f.endswith(".jpg")]
@@ -148,7 +148,7 @@ def run_pipeline():
     print()
 
     # --- 3. avinashhm/The-Welding-Defect-Dataset ---
-    print("\n[Source 3/3] Querying avinashhm/The-Welding-Defect-Dataset (CC BY 4.0)...")
+    print("\n[Source 3/3] Querying avinashhm/The-Welding-Defect-Dataset (license unverified)...")
     weld_files = fetch_hf_file_list("avinashhm/The-Welding-Defect-Dataset")
     bad_welds = [f for f in weld_files if "Bad-Welding" in f or "SampleV1" in f or "Hot-crack" in f or "Defect" in f]
     good_welds = [f for f in weld_files if "Good-Welding" in f]

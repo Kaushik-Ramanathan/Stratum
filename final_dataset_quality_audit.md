@@ -54,7 +54,7 @@ In the prior evaluation, six images in the test set exhibited unexpected predict
 
 ## Class Support and Retention Analysis
 
-All five required classes were preserved. Support analysis confirms sufficient valid real data across all classes without generating synthetic data:
+All five required classes were preserved in the curated benchmark:
 
 | Class | Original Count | Excluded Count | Valid Count | Retention % | Data Sufficiency Status |
 |---|---|---|---|---|---|
@@ -65,7 +65,7 @@ All five required classes were preserved. Support analysis confirms sufficient v
 | `SOUND_EQUIPMENT` | 180 | 1 | **179** | 99.44% | **SUFFICIENT** |
 
 > [!NOTE]
-> `SURFACE_DAMAGE` experienced the largest reduction (32 excluded) because the scraper ingested bulk multi-defect datasets containing non-metal benchmarks. With **148 valid real images**, the class retains ample statistical power for MobileNetV3-Large transfer learning without synthetic data injection.
+> `SURFACE_DAMAGE` experienced the largest reduction (32 excluded) because the scraper ingested bulk multi-defect datasets containing non-metal benchmarks. With **148 retained images**, the class remains represented in the benchmark.
 
 ---
 
