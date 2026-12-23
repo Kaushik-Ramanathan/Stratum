@@ -212,7 +212,7 @@ def main():
     base_model = MobileNetV3SplitGraph(ORIG_FP32_PATH)
     base_model.eval()
 
-    trunk_cache_path = r"C:\Users\Kaushik\.gemini\antigravity-cli\brain\9942c75e-2a16-4e23-b43d-319383c30464\scratch\trunk_229_cache.pt"
+    trunk_cache_path = os.path.join(os.environ.get("STRATUM_RESEARCH_CACHE", os.path.join(BASE_DIR, "data", ".cache")), "trunk_229_cache.pt")
     hash_to_f229 = {}
     if os.path.exists(trunk_cache_path):
         cache_d = torch.load(trunk_cache_path, weights_only=False)

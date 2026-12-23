@@ -1,0 +1,54 @@
+# ML and platform verification
+
+## Model evaluation
+
+The Android app bundles the deployed v2 model in `app/src/main/assets/stratum_defect_detector.tflite`. The audited dataset contains 676 training, 84 validation and 84 test images. Exact cross-split duplicate checks returned zero overlaps.
+
+Install the evaluation dependencies in a virtual environment. The NumPy runner loads TensorFlow's generated FlatBuffers schema from the installed package without importing its native runtime.
+
+```bash
+python -m pip install -r scripts/requirements.txt
+python -m pip install tensorflow==2.16.1
+python scripts/evaluate_final_models.py
+```
+
+Results in [the comparison report](../data/final_release_model_comparison.json) include class-level metrics, confusion matrices and artifact hashes. The deployed model's SHA-256 is:
+
+```text
+d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256
+```
+
+| Model | Clean test accuracy | Weighted F1 |
+| --- | --- | --- |
+| v1 quantized | 96.43% (81/84) | 96.30% |
+| v2 quantized (deployed) | 98.81% (83/84) | 98.81% |
+| v3 clean quantized | 97.62% (82/84) | 97.58% |
+
+These measurements are from a limited, curated dataset. The v2 model remains deployed; v3 is a research candidate. The benchmark results do not establish performance on independent industrial sites.
+
+## Platform verification
+
+With the gateway running in a separate terminal, run:
+
+```bash
+python -m pip install -r scripts/requirements.txt
+python -m pip install tensorflow==2.16.1
+python scripts/test_stratum_platform.py
+```
+
+The script checks the gateway, message synchronization, deduplication, priority ordering, retry logic, severity calculations and model inference. Set `STRATUM_GATEWAY_URL` to override the default `http://127.0.0.1:8000`.
+
+## Research utilities
+
+The acquisition, training and audit scripts in `scripts/` capture the model development process. Training additionally requires the optional packages listed in `scripts/requirements.txt`. Some historical inspection scripts rely on intermediate feature caches and records produced during earlier research runs. Set `STRATUM_RESEARCH_CACHE` to the directory containing `dataset_records.json` and `imagenet_backbone_feats.npz` if you have those artifacts (the default is `data/.cache/`). The published benchmark and evaluation entry point above are the recommended starting point.
+
+## Data sources
+
+The dataset acquisition pipeline references these upstream repositories. Images were resized to 224 × 224, grouped into Stratum's five classes and audited for duplicate and out-of-domain samples.
+
+- [LibreYOLO/corrosion-bi3q3](https://huggingface.co/datasets/LibreYOLO/corrosion-bi3q3)
+- [avinashhm/The-Welding-Defect-Dataset](https://huggingface.co/datasets/avinashhm/The-Welding-Defect-Dataset)
+- [khoaliamle/Corrosion_Rust](https://huggingface.co/datasets/khoaliamle/Corrosion_Rust)
+- [xanoutas/industrial-defects-detection](https://huggingface.co/datasets/xanoutas/industrial-defects-detection)
+
+Refer to upstream dataset cards and underlying collection terms for licensing. The project's MIT source-code license does not grant rights over third-party images. See the [expanded acquisition script](../scripts/acquire_and_prepare_expanded_dataset.py) and [dataset quality audit](../final_dataset_quality_audit.md) for preparation details.

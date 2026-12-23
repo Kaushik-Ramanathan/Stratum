@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-A visual and algorithmic audit was performed across all 900 images in the Stratum dataset. The audit identified **56 compromised images** (5.4% of the dataset) spanning out-of-domain objects, pre-split horizontal-flip augmentation duplicates, incorrect labels, and ambiguous visual evidence. All 56 compromised images were quarantined and preserved in `data/audit_excluded_images/` with their original paths, labels, SHA-256 hashes, and specific exclusion rationales. A clean, reproducible, stratified split (80% train / 10% val / 10% test) of the surviving **844 valid images** was built in `data/processed_v3_clean`, with mathematical verification of zero cross-split leakage.
+A visual and algorithmic audit was performed across all 900 images in the Stratum dataset. The audit identified **56 compromised images** (6.22% of the dataset) spanning out-of-domain objects, pre-split horizontal-flip augmentation duplicates, incorrect labels, and ambiguous visual evidence. All 56 compromised images were quarantined and preserved in `data/audit_excluded_images/` with their original paths, labels, SHA-256 hashes, and specific exclusion rationales. A clean, reproducible, stratified split (80% train / 10% val / 10% test) of the surviving **844 valid images** was built in `data/processed_v3_clean`, with mathematical verification of zero cross-split leakage.
 
 ### High-Level Audit Metrics
 
@@ -39,7 +39,7 @@ A visual and algorithmic audit was performed across all 900 images in the Stratu
 
 ## Investigation of the Six Ingestion Mislabels
 
-In the prior evaluation, six images in the test set exhibited unexpected prediction patterns. In accordance with prompt instructions, these were thoroughly inspected and **NOT** automatically relabeled as `SURFACE_DAMAGE`. The audit revealed that all six are out-of-domain images originating from external benchmark ingestion (`xanoutas/industrial-defects-detection`), having no relevance to oilfield equipment or heavy industrial defect inspection:
+In the prior evaluation, six images in the test set exhibited unexpected prediction patterns. These were visually inspected and excluded instead of automatically relabeled as `SURFACE_DAMAGE`. The audit revealed that all six are out-of-domain images originating from external benchmark ingestion (`xanoutas/industrial-defects-detection`), having no relevance to oilfield equipment or heavy industrial defect inspection:
 
 | Original Path | Ingestion Label | Actual Visual Content | Audit Disposition & Rationale |
 |---|---|---|---|
@@ -65,7 +65,7 @@ All five required classes were preserved. Support analysis confirms sufficient v
 | `SOUND_EQUIPMENT` | 180 | 1 | **179** | 99.44% | **SUFFICIENT** |
 
 > [!NOTE]
-> `SURFACE_DAMAGE` experienced the largest reduction (30 excluded: 11 horizontal-flip copies, 8 PCBs, 5 tiles, 4 factory rooms, 2 foams) because the scraper ingested bulk multi-defect datasets containing non-metal benchmarks. With **150 valid real images**, the class retains ample statistical power for MobileNetV3-Large transfer learning without synthetic data injection.
+> `SURFACE_DAMAGE` experienced the largest reduction (32 excluded) because the scraper ingested bulk multi-defect datasets containing non-metal benchmarks. With **148 valid real images**, the class retains ample statistical power for MobileNetV3-Large transfer learning without synthetic data injection.
 
 ---
 

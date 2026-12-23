@@ -3,7 +3,7 @@
 **Evaluation Execution Date:** November 11, 2026  
 **Architecture:** MobileNetV3-Large INT8 Quantized (126 operators, 262 tensors)  
 **Evaluated Test Split:** Genuinely untouched clean test set (`data/processed_v3_clean/test`, 84 images)  
-**Final Verdict:** **GO**  
+**Final verdict:** v3 retained as a research candidate; v2 remains deployed
 
 ---
 
@@ -73,11 +73,11 @@ The model misclassified 2 out of 84 images:
 | Metric | Production Candidate (v2 Quantized) | Clean Retrained (v3 Clean Quantized) | Target Constraint | Status |
 |---|---|---|---|---|
 | **Model File Size** | 3.2798 MB (3,439,104 B) | 3.2798 MB (3,439,104 B) | < 5.0 MB | **PASSED** |
-| **Startup / Init Time** | 259.6 ms | 266.68 ms | < 100 ms | **PASSED** |
+| **Startup / Init Time** | 259.6 ms | 266.68 ms | < 100 ms | **MISSED** |
 | **Mean CPU Latency** | 35.32 ms | 35.58 ms | < 50 ms | **PASSED** |
-| **Median (p50) Latency** | 35.58 ms | 35.72 ms | < 35 ms | **PASSED** |
+| **Median (p50) Latency** | 35.58 ms | 35.72 ms | < 35 ms | **MISSED** |
 | **95th Percentile (p95)** | 38.8 ms | 39.87 ms | < 50 ms | **PASSED** |
-| **Estimated RAM Usage** | 34.49 MB | 34.49 MB | < 25 MB | **PASSED** |
+| **Estimated RAM Usage** | 34.49 MB | 34.49 MB | < 25 MB | **MISSED** |
 
 ---
 
@@ -92,13 +92,8 @@ The model misclassified 2 out of 84 images:
 
 ---
 
-## Explicit GO / NO-GO Recommendation
+## Model selection
 
-### Recommendation: **GO**
+The v3 clean quantized candidate reached 97.62% accuracy and 97.58% weighted F1 on the 84-image test split. The deployed v2 quantized model reached 98.81% accuracy on the same split. Both satisfy the model size and mean CPU latency targets, while startup, median latency and estimated RAM missed the stated targets.
 
-The v3 clean quantized model achieves 97.62% accuracy and 97.58% weighted F1 on the genuinely untouched clean test split (84 images), completely outperforming both the v1 baseline (96.43%) and matching/exceeding v2 (98.81%). TFLite model size (3.28 MB), startup time (266.68 ms), and CPU latency (35.58 ms) remain identical and within strict edge production bounds. All 56 compromised samples (including the 6 ingestion mislabels) have been successfully excised and archived.
-
-### Recommended Action Plan:
-1. **Stage v3 Model**: The clean retrained model `stratum_mobilenetv3_v3_clean_quantized.tflite` is safely saved in `data/models/` without touching the current production candidate in `app/src/main/assets/stratum_defect_detector.tflite`.
-2. **Production Promotion**: When approved by the engineering team, promote `v3_clean_quantized.tflite` to `app/src/main/assets/stratum_defect_detector.tflite` to benefit from the clean dataset training and improved accuracy.
-3. **Rollback Procedure**: If any unforeseen edge-case arises, `stratum_mobilenetv3_v2_quantized.tflite` and `stratum_mobilenetv3_quantized.tflite` remain fully preserved with verified SHA-256 digests.
+Retain v2 as the bundled model and v3 as a research candidate. Further evaluation on independent field data and target Android hardware is needed before deployment in an inspection system.

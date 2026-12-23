@@ -28,7 +28,6 @@ import json
 import time
 import tracemalloc
 import hashlib
-import importlib.util
 from collections import defaultdict
 import numpy as np
 from PIL import Image
@@ -42,11 +41,7 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-# Load TFLite FlatBuffer schema directly (bypasses Windows WDAC block on _pywrap_tfe.pyd)
-SCHEMA_PATH = r"C:\Users\Kaushik\AppData\Local\Programs\Python\Python310\lib\site-packages\tensorflow\lite\python\schema_py_generated.py"
-spec = importlib.util.spec_from_file_location("schema_fb", SCHEMA_PATH)
-schema_fb = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(schema_fb)
+from tflite_numpy_runner import schema_fb
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(BASE_DIR, "data", "processed")

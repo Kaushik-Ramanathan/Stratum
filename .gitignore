@@ -42,3 +42,12 @@ tmp_stitch/
 logo_preview/
 screen_stratum.png
 GRADLE_WRAPPER_NOTE.md
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+data/.cache/

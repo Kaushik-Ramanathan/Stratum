@@ -346,9 +346,9 @@ def build_clean_dataset_and_audit():
     horizontal-flip duplicates in SURFACE_DAMAGE, and corrects verified cross-class
     label noise in `train` and `val`. Writes the clean dataset to `data/processed_v2_improved`.
     """
-    with open(r"C:\Users\Kaushik\.gemini\antigravity-cli\brain\9942c75e-2a16-4e23-b43d-319383c30464\scratch\dataset_records.json") as f:
+    with open(os.path.join(os.environ.get("STRATUM_RESEARCH_CACHE", os.path.join(BASE_DIR, "data", ".cache")), "dataset_records.json")) as f:
         records = json.load(f)
-    bb_norm = np.load(r"C:\Users\Kaushik\.gemini\antigravity-cli\brain\9942c75e-2a16-4e23-b43d-319383c30464\scratch\imagenet_backbone_feats.npz")["bb_norm"]
+    bb_norm = np.load(os.path.join(os.environ.get("STRATUM_RESEARCH_CACHE", os.path.join(BASE_DIR, "data", ".cache")), "imagenet_backbone_feats.npz"))["bb_norm"]
 
     tv_indices = [i for i, r in enumerate(records) if r["split"] in ("train", "val")]
     imgs_all = [np.array(Image.open(r["path"]).convert("RGB"), dtype=np.float32) for r in records]
@@ -643,7 +643,8 @@ def main():
     print("=" * 78)
 
     # Seed hash-based trunk cache from previous run if available so only modified images need trunk extraction
-    trunk_cache_path = r"C:\Users\Kaushik\.gemini\antigravity-cli\brain\9942c75e-2a16-4e23-b43d-319383c30464\scratch\trunk_229_cache.pt"
+    trunk_cache_path = os.path.join(os.environ.get("STRATUM_RESEARCH_CACHE", os.path.join(BASE_DIR, "data", ".cache")), "trunk_229_cache.pt")
+    os.makedirs(os.path.dirname(trunk_cache_path), exist_ok=True)
     hash_to_f229 = {}
     cached_val_orig = None
     cached_test = None

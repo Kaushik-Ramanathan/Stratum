@@ -5,10 +5,10 @@ import numpy as np
 from PIL import Image
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-with open(r"C:\Users\Kaushik\.gemini\antigravity-cli\brain\9942c75e-2a16-4e23-b43d-319383c30464\scratch\dataset_records.json") as f:
+with open(os.path.join(os.environ.get("STRATUM_RESEARCH_CACHE", os.path.join(BASE_DIR, "data", ".cache")), "dataset_records.json")) as f:
     records = json.load(f)
 
-bb_norm = np.load(r"C:\Users\Kaushik\.gemini\antigravity-cli\brain\9942c75e-2a16-4e23-b43d-319383c30464\scratch\imagenet_backbone_feats.npz")["bb_norm"]
+bb_norm = np.load(os.path.join(os.environ.get("STRATUM_RESEARCH_CACHE", os.path.join(BASE_DIR, "data", ".cache")), "imagenet_backbone_feats.npz"))["bb_norm"]
 
 # Let's inspect each of the 5 classes in detail
 classes = ["CORROSION_RUST", "STRUCTURAL_CRACK", "WELD_DEFECT", "SURFACE_DAMAGE", "SOUND_EQUIPMENT"]

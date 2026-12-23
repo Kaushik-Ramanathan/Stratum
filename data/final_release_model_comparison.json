@@ -19,7 +19,7 @@
   "models": {
     "v1_quantized": {
       "metadata": {
-        "path": "C:\\Stratum\\data\\models\\stratum_mobilenetv3_quantized.tflite",
+        "path": "data/models/stratum_mobilenetv3_quantized.tflite",
         "size_bytes": 3439104,
         "sha256": "2e9e1749c3d7377af124cb93d91b3f1abc3cd23bec36fe1df00cac7744ffce66",
         "num_tensors": 262,
@@ -241,7 +241,7 @@
     },
     "v2_quantized": {
       "metadata": {
-        "path": "C:\\Stratum\\data\\models\\stratum_mobilenetv3_v2_quantized.tflite",
+        "path": "data/models/stratum_mobilenetv3_v2_quantized.tflite",
         "size_bytes": 3439104,
         "sha256": "d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256",
         "num_tensors": 262,
@@ -449,7 +449,7 @@
     },
     "v3_clean_quantized": {
       "metadata": {
-        "path": "C:\\Stratum\\data\\models\\stratum_mobilenetv3_v3_clean_quantized.tflite",
+        "path": "data/models/stratum_mobilenetv3_v3_clean_quantized.tflite",
         "size_bytes": 3439104,
         "sha256": "017962f7bf60addfbe41811c6fa476476402a47bdf3093c016b116017850cbfc",
         "num_tensors": 262,
@@ -664,7 +664,7 @@
     },
     "deployed_asset": {
       "metadata": {
-        "path": "C:\\Stratum\\app\\src\\main\\assets\\stratum_defect_detector.tflite",
+        "path": "app/src/main/assets/stratum_defect_detector.tflite",
         "size_bytes": 3439104,
         "sha256": "d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256",
         "num_tensors": 262,
@@ -872,7 +872,7 @@
     }
   },
   "backbone_metadata": {
-    "path": "C:\\Stratum\\app\\src\\main\\assets\\backbone.tflite",
+    "path": "app/src/main/assets/backbone.tflite",
     "size_bytes": 3292096,
     "sha256": "d8f2648e5ffdd13fb100e360207d58aabc2ae349eb3239980e171982eb42d2e8",
     "num_tensors": 247,
