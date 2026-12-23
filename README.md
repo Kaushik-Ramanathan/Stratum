@@ -25,7 +25,7 @@ The Android app runs a five-class TensorFlow Lite image classifier locally, stor
 
 ## Model evaluation
 
-The shipped asset is the quantized MobileNetV3-Large v2 classifier. Results below come from the repository's recorded clean benchmark of 84 test images, following an audit of the original dataset.
+The shipped asset is the quantized MobileNetV3-Large v2 classifier. Results below come from the repository's recorded clean benchmark of 84 test images, following an audit of the original dataset. The benchmark images are maintained locally; the public source tree contains evaluation reports and model artifacts.
 
 | Metric | Recorded result |
 | --- | --- |
@@ -128,7 +128,7 @@ For additional platform verification and model evaluation, see the [ML and verif
 app/       Android application, embedded models and JVM tests
 server/    FastAPI gateway, supervisor console and integration tests
 scripts/   Dataset preparation, model training and evaluation utilities
-data/      Model artifacts, clean benchmark and evaluation reports
+data/      Model artifacts and evaluation reports
 docs/      Engineering documentation and research notes
 gradle/    Gradle wrapper
 ```

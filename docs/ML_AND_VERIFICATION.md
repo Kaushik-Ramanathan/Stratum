@@ -4,6 +4,8 @@
 
 The Android app bundles the deployed v2 model in `app/src/main/assets/stratum_defect_detector.tflite`. The audited dataset contains 676 training, 84 validation and 84 test images. Exact cross-split duplicate checks returned zero overlaps.
 
+The dataset images are maintained locally and excluded from the public source tree. To reproduce the complete benchmark, obtain authorized copies of the audited split under `data/processed_v3_clean/{train,val,test}/<class>/`. The acquisition and audit scripts document the preparation process, and the repository retains recorded results for reference.
+
 Install the evaluation dependencies in a virtual environment. The NumPy runner loads TensorFlow's generated FlatBuffers schema from the installed package without importing its native runtime.
 
 ```bash
@@ -36,11 +38,11 @@ python -m pip install tensorflow==2.16.1
 python scripts/test_stratum_platform.py
 ```
 
-The script checks the gateway, message synchronization, deduplication, priority ordering, retry logic, severity calculations and model inference. Set `STRATUM_GATEWAY_URL` to override the default `http://127.0.0.1:8000`.
+The script requires local test images for its inference check. It checks the gateway, message synchronization, deduplication, priority ordering, retry logic, severity calculations and model inference. Set `STRATUM_GATEWAY_URL` to override the default `http://127.0.0.1:8000`.
 
 ## Research utilities
 
-The acquisition, training and audit scripts in `scripts/` capture the model development process. Training additionally requires the optional packages listed in `scripts/requirements.txt`. Some historical inspection scripts rely on intermediate feature caches and records produced during earlier research runs. Set `STRATUM_RESEARCH_CACHE` to the directory containing `dataset_records.json` and `imagenet_backbone_feats.npz` if you have those artifacts (the default is `data/.cache/`). The published benchmark and evaluation entry point above are the recommended starting point.
+The acquisition, training and audit scripts in `scripts/` capture the model development process. Training additionally requires the optional packages listed in `scripts/requirements.txt`. Some historical inspection scripts rely on intermediate feature caches and records produced during earlier research runs. Set `STRATUM_RESEARCH_CACHE` to the directory containing `dataset_records.json` and `imagenet_backbone_feats.npz` if you have those artifacts (the default is `data/.cache/`). The recorded benchmark and evaluation entry point above are the recommended starting point.
 
 ## Data sources
 

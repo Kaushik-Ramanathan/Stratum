@@ -32,9 +32,10 @@ server/stratum_rig_gateway.db-wal
 server/stratum_rig_gateway.db-shm
 server/gateway_storage/
 
-# Intermediate datasets (clean audited benchmark in data/processed_v3_clean/ is tracked)
+# Local datasets (third-party images are kept outside the public source tree)
 data/processed/
 data/processed_v2_improved/
+data/processed_v3_clean/
 data/audit_excluded_images/
 
 # Scratch & design preview artifacts
