@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRATUM SUPERVISOR CONSOLE</title>
+<style>
+:root {
+  color-scheme:dark;
+  --ink:#f6faf6; --muted:#adbbb0; --line:#283b2c; --mint:#84fc94;
+  --field:#080f0a; --panel:#101c13; --danger:#ff9b9b;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0; min-height:100vh; color:var(--ink); font:15px/1.5 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; background:
+    radial-gradient(ellipse at 85% -15%,#377341 0%,transparent 45%),
+    radial-gradient(ellipse at 0 65%,#122f19 0%,transparent 38%),#040805 fixed;
+}
+main,.bar {width:min(1080px,92%); margin:auto}
+main {padding-bottom:48px}
+.bar,nav,.pair,.row,.metrics {display:flex; align-items:center; gap:12px}
+.bar {padding:30px 0; flex-wrap:wrap}
+.bar b {font-size:24px; letter-spacing:-.9px}
+h1 {margin:0; color:#c8d8cc; font-size:15px; font-weight:500}
+#refresh {margin-left:auto; color:#ccdecf; font-size:13px}
+h2 {margin:0 0 16px; font-size:21px; letter-spacing:-.65px}
+nav {margin:0 0 24px; flex-wrap:wrap; gap:8px}
+button,summary {cursor:pointer; color:inherit; font:inherit; font-weight:600}
+button {font-size:14px; padding:0 20px; min-height:46px; border:1px solid var(--line); background:var(--field); border-radius:40px}
+button[aria-pressed=true],#simulate {background:var(--mint); color:var(--field); border-color:var(--mint)}
+button:hover {border-color:var(--mint)}
+button:disabled {opacity:.6; cursor:progress}
+:focus-visible {outline:3px solid white; outline-offset:3px}
+.metrics {border-radius:22px; background:linear-gradient(115deg,#82fb93,#b3ffbb 48%,#71e887);
+  padding:24px 28px; color:var(--field); gap:10px; margin-bottom:24px; flex-wrap:wrap}
+.metric {font-size:14px; font-weight:550; line-height:1.3}
+.metric b {font-size:36px; font-weight:750; display:block; letter-spacing:-1px}
+.metric:not(:first-child) {order:2; background:#08140b; color:var(--ink); border-radius:16px; padding:14px 18px;
+  margin-left:auto; display:flex; align-items:center; gap:14px; font-size:14px}
+.metric:not(:first-child) b {font-size:22px; color:var(--mint)}
+.metric b.alert {color:var(--danger)}
+#sample {order:1; margin-left:10px; font-weight:500; font-size:13px; color:#26472c}
+#problem,#sos {margin-bottom:14px; border-radius:14px; padding:14px 18px; overflow-wrap:anywhere; font-weight:600}
+.scroll,.pad,details {border:1px solid var(--line); border-radius:19px; background:linear-gradient(140deg,#142719 0%,var(--field) 34%)}
+.scroll {overflow:auto; max-height:64vh; scrollbar-color:#4d6951 transparent}
+.row+.row,article+article {border-top:1px solid var(--line)}
+#defects {padding:10px; background:linear-gradient(160deg,#1e3924,#0c160f 50%); border-color:#34553a}
+.report {margin:0; border:0; border-radius:14px; background:var(--field)}
+.report+.report {margin-top:8px}
+.report summary {display:grid; grid-template-columns:2fr 1.6fr 1.15fr 100px 14px; gap:20px; align-items:center; list-style:none}
+.report summary::-webkit-details-marker {display:none}
+.report summary:hover {background:#142217; border-radius:14px}
+.report summary::after {content:''; height:7px; width:7px; border:solid var(--muted); border-width:0 2px 2px 0; transform:rotate(45deg)}
+.report[open] summary::after {transform:rotate(225deg)}
+.report summary small {display:inline; margin-left:8px}
+.report time,.finding {font-weight:400; color:var(--muted); font-size:14px}
+.report .tag {justify-self:start}
+.meta {font-size:14px; display:flex; gap:10px 24px; align-items:center; flex-wrap:wrap}
+.tag {display:inline-block; padding:5px 11px; background:#1b2b20; color:#c7d5ca; border-radius:24px; font-weight:600; font-size:13px; white-space:nowrap}
+.live,.synced {background:#163920; color:var(--mint)}
+#connection {padding:8px 14px; background:var(--field)}
+.high {background:#382910; color:#ffce80}
+.urgent,#problem,#sos {background:#381d21; color:var(--danger)}
+small,code,.empty {color:var(--muted)}
+small {display:block; font-size:13px; margin-top:3px}
+code {font-size:13px}
+.empty,.pad,summary,.row,article {padding:18px 22px; overflow-wrap:anywhere}
+.pair,.row {justify-content:space-between; align-items:flex-start}
+.pair {flex-wrap:wrap; gap:5px; margin-bottom:6px}
+.body {white-space:pre-line}
+audio {width:min(100%,440px); display:block; margin-top:10px}
+.columns {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px}
+#model details {margin-top:18px}
+details .pad {border:0; background:none; color:var(--muted); padding-top:0}
+#simulate {margin:14px 12px 0 0}
+@media(max-width:820px) {
+  .columns {grid-template-columns:1fr}
+  .bar {padding:20px 0}
+  h1 {display:none}
+  .metrics {padding:18px 20px}
+  .report summary {grid-template-columns:minmax(0,1fr) auto 14px; padding:14px; gap:5px 8px}
+  .report summary small {display:block; margin:0}
+  .report .tag {grid-area:1/2; justify-self:end}
+  .report time {grid-area:2/2; font-size:12px}
+  .report summary::after {grid-area:1/3/3/4}
+  .finding {grid-area:2/1}
+  .meta {padding:14px}
+}
+@media(max-width:580px) {
+  .bar {gap:8px}
+  #connection {margin-left:auto}
+  #refresh {order:3; flex-basis:100%; font-size:12px}
+  nav {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px}
+  button {padding:0 4px; font-size:12px}
+  #simulate {padding:0 14px}
+  .metric b {font-size:30px}
+  .metric:not(:first-child) {padding:10px 12px; gap:5px; flex-direction:column; font-size:12px}
+  .metric:not(:first-child) b {font-size:18px}
+  #sample {order:3; flex-basis:100%}
+  .row,article {padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="#b9ffc0" d="M0 9 16 2 32 9 16 16Z"/>
+      <path fill="#84fc94" d="M0 16 5 14 16 19 27 14 32 16 16 23Z"/>
+      <path fill="#56bd68" d="M0 23 5 21 16 26 27 21 32 23 16 30Z"/>
+    </svg>
+    <b>Stratum</b><h1>Supervisor console</h1>
+    <span id="refresh"></span><span id="connection" class="tag" role="status">Connecting</span>
+  </div>
+</header>
+<main>
+  <div id="problem" role="alert" hidden></div>
+  <div id="sos" role="alert" hidden></div>
+  <section class="metrics" id="summary" aria-label="Gateway totals">
+    <div id="stats" style="display:contents"><div>Loading…</div></div>
+    <span id="sample" hidden>Includes sample data</span>
+  </section>
+  <nav aria-label="Supervisor views">
+    <button aria-pressed="true" aria-controls="reports" onclick="selectView(this)">Reports</button>
+    <button aria-pressed="false" aria-controls="feed" onclick="selectView(this)">Messages</button>
+    <button aria-pressed="false" aria-controls="team" onclick="selectView(this)">Team</button>
+    <button aria-pressed="false" aria-controls="model" onclick="selectView(this)">System</button>
+  </nav>
+  <div id="reports">
+    <h2>Inspection register</h2>
+    <section class="scroll" id="defects" aria-label="Latest inspection reports">
+      <div class="empty">Loading reports…</div>
+    </section>
+  </div>
+  <div id="feed" hidden>
+    <h2>Team messages</h2>
+    <section id="messages" class="scroll" tabindex="0" aria-label="Team and supervisor messages"><div class="empty">Loading messages…</div></section>
+  </div>
+  <div id="team" class="columns" hidden>
+    <section aria-label="CONNECTED ANDROID DEVICES"><h2>Android devices</h2><div class="scroll" id="devices"><div class="empty">Checking devices…</div></div></section>
+    <section><h2>Field personnel</h2><div class="scroll" id="workers"><div class="empty">Loading personnel…</div></div></section>
+  </div>
+  <div id="model" hidden>
+    <h2>Model checkpoint</h2>
+    <div id="checkpoint" class="pad">Checking version…</div>
+    <details><summary>Test offline sync</summary>
+      <div class="pad">Sends a simulated report to the gateway and adds it to inspection totals.
+      <br><button id="simulate">Send test report</button><output id="result"></output></div>
+    </details>
+  </div>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+function esc(value) {
+  return String(value ?? '—').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+}
+const label = value => esc(String(value || '—').toLowerCase().replaceAll('_',' ').replace(/^./, c => c.toUpperCase()));
+const time = ms => ms ? new Date(ms).toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
+const empty = text => `<div class="empty">${text}</div>`;
+const sample = id => String(id).startsWith('WK-SAMPLE-');
+const sos = m => m.priority === 'CRITICAL_SOS' || m.message_type === 'EMERGENCY_SOS';
+const body = m => m.payload?.text || m.payload?.message || m.payload?.notes ||
+  (typeof m.payload === 'string' ? m.payload : label(m.message_type));
+function status(value) {
+  const tone = {CRITICAL:'urgent', HIGH:'high', PENDING:'high', SOUND:'live', LIVE:'live',
+    SYNCED:'synced', RECENT_SYNC:'synced', MEDIUM:'synced'}[value] || '';
+  return `<span class="tag ${tone}">${label(value)}</span>`;
+}
+let view = 'reports';
+let lastStats;
+function selectView(button) {
+  view = button.getAttribute('aria-controls');
+  for (const tab of document.querySelectorAll('nav button')) {
+    const active = tab === button;
+    tab.setAttribute('aria-pressed',active);
+    el(tab.getAttribute('aria-controls')).hidden = !active;
+  }
+  el('summary').hidden = view === 'model';
+  if (lastStats) {
+    const markup = stats(lastStats);
+    el('stats').innerHTML = markup;
+    previous.set('stats',markup);
+  }
+}
+function stats(data) {
+  lastStats = data;
+  const counts = {
+    reports: [['Inspection reports',data.total_defects], ['Critical',data.critical_defects]],
+    feed: [['Gateway messages',data.total_messages]],
+    team: [['Devices online',data.connected_devices+' / '+data.registered_devices],
+      ['Workers online',data.live_workers+' / '+data.total_workers]],
+    model: []
+  };
+  return counts[view].map(([key,value]) =>
+    `<div class="metric">${key}<b class="${key === 'Critical' && value > 0 ? 'alert' : ''}">${esc(value)}</b></div>`).join('');
+}
+function defects(list) {
+  if (!list.length) return empty('No inspection reports received.');
+  return list.map(d => `<details class="report" data-report="${esc(d.report_id)}">
+    <summary>
+      <span>${esc(d.machine_id)}${sample(d.inspector_id) ? '<small>Sample</small>' : ''}</span>
+      <span class="finding">${label(d.defect_category)}</span>
+      <time>${time(d.timestamp_epoch_ms)}</time>
+      ${status(d.severity)}
+    </summary>
+    <div class="pad meta">
+      <span>Confidence · ${d.confidence == null ? '—' : (Number(d.confidence)*100).toFixed(1)+'%'}</span>
+      <span>${esc(d.location_tag)}</span><span>${esc(d.inspector_id)}</span>
+      ${status(d.sync_status)}
+    </div></details>`).join('');
+}
+function devices(data) {
+  return data.devices.map(d => `<div class="row">
+    <div><b>${esc(d.worker_name)}</b><small>${esc(d.worker_id)} · ${esc(d.device_name || d.device_id)}</small>
+      <small>Adapter v${esc(d.adapter_version)}</small></div>${status(d.status)}</div>`).join('') ||
+    empty('No devices registered. Connect to this gateway from Sync in the Stratum app.');
+}
+function workers(list) {
+  return list.map(w => `<div class="row">
+    <div><b>${esc(w.name)}</b><small>${esc(w.role)} · ${esc(w.worker_id)}</small>
+    <small>${w.last_lat != null && w.last_lon != null ?
+        Number(w.last_lat).toFixed(4)+', '+Number(w.last_lon).toFixed(4) : 'GPS unavailable'}</small></div>
+    ${status(w.status)}</div>`).join('') || empty('No registered workers.');
+}
+function checkpoint(data) {
+  const cp = data.checkpoint;
+  if (!data.has_checkpoint || !cp) return 'No checkpoint uploaded.';
+  return `<b>Version ${esc(cp.version)}</b> · ${esc(cp.size_bytes)} bytes
+    <small>ID · ${esc(cp.checkpoint_id)}</small><small>Source · ${esc(cp.source_worker_id)}</small>
+    <small>SHA-256</small><code>${esc(cp.sha256)}</code>`;
+}
+function messages(list) {
+  const latest = list.find(sos);
+  banner('sos', latest ? `Latest SOS · ${latest.sender_name} · ${time(latest.timestamp_epoch_ms)} — ${body(latest)}` : '');
+  if (!list.length) return empty('No team or supervisor messages received.');
+  return list.map(m => {
+    const attachment = m.attachment_id || m.payload?._attachment?.attachment_id;
+    const audio = (m.message_type === 'VOICE_NOTE' || m.payload?.isVoiceNote) &&
+      attachment && m.recipient_id === 'GROUP_RIG_ALL'
+      ? `<audio controls preload="none" src="/api/attachments/${encodeURIComponent(attachment)}"></audio>` : '';
+    return `<article data-message="${esc(m.id)}" class="${sos(m) ? 'urgent' : ''}">
+      <div class="pair"><b>${esc(m.sender_name)}</b>
+      <small>${label(m.message_type)} · ${m.recipient_id === 'GROUP_RIG_ALL' ? 'Team' : 'Supervisor'} · ${time(m.timestamp_epoch_ms)}</small></div>
+      <div class="body">${esc(body(m))}</div>${audio}</article>`;
+  }).join('');
+}
+function banner(id, value) {
+  const node = el(id);
+  if (node.textContent !== value) node.textContent = value;
+  node.hidden = !value;
+}
+const sources = [
+  ['stats','dashboard/stats',stats,'totals'], ['defects','defects',defects,'inspection register'],
+  ['devices','devices',devices,'devices'], ['workers','workers',workers,'personnel'],
+  ['checkpoint','checkpoints/latest',checkpoint,'checkpoint'], ['messages','messages',messages,'messages']
+];
+const previous = new Map();
+let refreshing = false;
+async function refreshAll() {
+  if (refreshing) return;
+  refreshing = true;
+  const failed = [];
+  await Promise.all(sources.map(async ([id,path,render,name]) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch('/api/'+path, {cache:'no-store', signal:controller.signal});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (id === 'stats') el('refresh').textContent = data.server_time;
+      if (id === 'defects') el('sample').hidden = !data.some(d => sample(d.inspector_id));
+      const markup = render(data);
+      if (previous.get(id) === markup) return;
+      const target = el(id);
+      if (id === 'messages') {
+        // Keep active voice playback and the user's position across polling updates.
+        const next = document.createElement('div');
+        next.innerHTML = markup;
+        const existing = new Map(Array.from(target.children, node => [node.dataset.message, node]));
+        let cursor = target.firstElementChild;
+        for (const row of Array.from(next.children)) {
+          const current = existing.get(row.dataset.message);
+          if (current && current.isEqualNode(row)) {
+            if (current !== cursor) target.insertBefore(current, cursor);
+            cursor = current.nextElementSibling;
+          } else {
+            target.insertBefore(row, cursor);
+            if (current) current.remove();
+            cursor = row.nextElementSibling;
+          }
+          existing.delete(row.dataset.message);
+        }
+        existing.forEach(row => row.remove());
+      } else if (id === 'defects') {
+        const open = new Set(Array.from(target.querySelectorAll('details[open]'), d => d.dataset.report));
+        target.innerHTML = markup;
+        for (const report of target.querySelectorAll('details')) report.open = open.has(report.dataset.report);
+      } else target.innerHTML = markup;
+      previous.set(id,markup);
+    } catch {
+      failed.push(name);
+      if (!previous.has(id)) el(id).innerHTML = empty('Unable to load '+name+'.');
+    } finally { clearTimeout(timer); }
+  }));
+  const offline = failed.length === sources.length;
+  const connection = el('connection');
+  const state = offline ? 'Disconnected' : failed.length ? 'Partial data' : 'Gateway online';
+  if (connection.textContent !== state) connection.textContent = state;
+  connection.className = 'tag ' + (offline ? 'urgent' : failed.length ? 'high' : 'live');
+  banner('problem', failed.length ? (offline ? 'Gateway unreachable.' : 'Unable to refresh '+failed.join(', ')+'.') +
+    ' Showing last available data. Retrying automatically.' : '');
+  refreshing = false;
+}
+async function simulateWorkerSync() {
+  const sampleReport = {
+      batch_size: 1,
+      messages: [{
+          version: "1.0",
+          message_id: "sim-" + Date.now(),
+          sender_id: "WK-SAMPLE-01",
+          sender_name: "Simulated Test Worker",
+          recipient_id: "GROUP_RIG_ALL",
+          timestamp_epoch_ms: Date.now(),
+          message_type: "DEFECT_REPORT",
+          priority: "HIGH",
+          payload: {
+              machineId: "SEPARATOR-V09",
+              defectClass: "STRUCTURAL_CRACK",
+              confidence: 0.935,
+              severity: "HIGH",
+              locationTag: "Simulated Test Batch",
+              notes: "SIMULATED TEST BATCH — verifying DTN sync pipeline."
+          },
+          gps: null,
+          content_hash: "hash-" + Date.now()
+      }]
+  };
+  el('simulate').disabled = true;
+  el('result').textContent = 'Sending…';
+  try {
+    const response = await fetch('/api/sync/push', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(sampleReport)
+    });
+    if (!response.ok || (await response.json()).acknowledgments?.[0]?.status !== 'ACCEPTED') throw new Error();
+    el('result').textContent = 'Test report accepted.';
+    refreshAll();
+  } catch {
+    el('result').textContent = 'Delivery unconfirmed. Check the gateway.';
+  } finally {
+    el('simulate').disabled = false;
+  }
+}
+el('simulate').addEventListener('click', simulateWorkerSync);
+setInterval(refreshAll, 3000);
+refreshAll();
+</script>
+</body>
+</html>
