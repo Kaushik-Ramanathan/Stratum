@@ -27,11 +27,7 @@ class SessionRepository(private val sessionDao: SessionDao) {
         session
     }
 
-    suspend fun endSession(sessionId: String) = withContext(Dispatchers.IO) {
-        sessionDao.getSessionById(sessionId)?.let {
-            sessionDao.update(it.copy(endTime = System.currentTimeMillis()))
-        }
-    }
+    suspend fun endSession(sessionId: String) = sessionDao.deleteSession(sessionId)
 
     suspend fun incrementCounts(
         sessionId: String,

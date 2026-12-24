@@ -1,77 +1,50 @@
 package com.stratum.ui.camera
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.view.ViewGroup
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageCapture
-import androidx.camera.core.ImageCaptureException
-import androidx.camera.core.ImageProxy
-import androidx.camera.core.Preview
+import android.graphics.RectF
+import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.stratum.ui.components.BoundingBoxOverlay
-import com.stratum.ui.components.StratumBottomNav
-import com.stratum.ui.components.StratumBrandLogo
-import com.stratum.ui.components.NavTab
-import com.stratum.ui.components.SaliencyOverlay
+import com.google.accompanist.permissions.*
+import com.stratum.chat.ChatManager
+import com.stratum.data.model.Detection
+import com.stratum.ml.InspectionResult
+import com.stratum.ui.components.*
 import com.stratum.ui.correction.CorrectionOverlay
 import com.stratum.ui.theme.*
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.isGranted
-import com.google.accompanist.permissions.rememberPermissionState
 
-/**
- * Stitch Live HUD Inspection Screen — Strict Visual Reproduction of live_hud_inspection_minimal_swiss
- */
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
-fun CameraScreen(
-    onBack: () -> Unit,
-    onOpenCorrections: () -> Unit = {},
-    onNavigateToChat: () -> Unit = {},
-    onNavigateToHome: () -> Unit = onBack,
-    onNavigateToTraining: () -> Unit = {},
-    onNavigateToSync: () -> Unit = {},
-    cameraViewModel: CameraViewModel = viewModel()
-) {
+fun CameraScreen(onBack: () -> Unit, cameraViewModel: CameraViewModel = viewModel()) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     val uiState by cameraViewModel.uiState.collectAsState()
     val syncManager = remember { com.stratum.sync.SyncManager.getInstance(context) }
     val locationTracker = remember { com.stratum.location.LocationTracker.getInstance(context) }
     val connectivityState by syncManager.connectivityState.collectAsState()
     val pendingQueueCount by syncManager.pendingQueueCount.collectAsState()
     val locationSnapshot by locationTracker.locationState.collectAsState()
-    val isGatewayConnected = connectivityState == com.stratum.transport.ConnectivityState.CONNECTED
 
     // Read real device battery level (null if unavailable — never hardcoded)
     val batteryPercent by produceState<Int?>(initialValue = null, key1 = context) {
@@ -86,674 +59,268 @@ fun CameraScreen(
     val cameraPermission = rememberPermissionState(android.Manifest.permission.CAMERA)
 
     var showCorrectionOverlay by remember { mutableStateOf(false) }
-    var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
-    var cameraControl by remember { mutableStateOf<androidx.camera.core.CameraControl?>(null) }
-    var cameraInfo by remember { mutableStateOf<androidx.camera.core.CameraInfo?>(null) }
-    var isTorchOn by remember { mutableStateOf(false) }
-
-    DisposableEffect(Unit) {
-        onDispose {
-            if (isTorchOn) {
-                cameraControl?.enableTorch(false)
-            }
-        }
-    }
-
     LaunchedEffect(Unit) {
         if (!cameraPermission.status.isGranted) {
             cameraPermission.launchPermissionRequest()
         }
     }
+    val bitmap = uiState.capturedBitmap
+    val finding = uiState.selectedDetection ?: uiState.detections.firstOrNull()
+    var manual by remember { mutableStateOf(false) }
+    var capturing by remember { mutableStateOf(false) }
+    var submittedId by rememberSaveable { mutableStateOf<String?>(null) }
 
-    Scaffold(
-        containerColor = StitchBlack,
-        topBar = {
-            // Swiss Minimalist Header
-            Surface(
-                color = StitchBlack,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-            ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(
-                                onClick = onBack,
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Icon(Icons.Outlined.ArrowBack, contentDescription = "Back", tint = StitchWhite, modifier = Modifier.size(20.dp))
-                            }
-                            Spacer(Modifier.width(6.dp))
-                            StratumBrandLogo(modifier = Modifier.size(24.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = "STRATUM",
-                                color = StitchWhite,
-                                fontFamily = AppTokens.FontSans,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Black,
-                                letterSpacing = 2.5.sp
-                            )
-                        }
-
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            // Chat shortcut
-                            IconButton(
-                                onClick = onNavigateToChat,
-                                modifier = Modifier.size(32.dp)
-                            ) {
-                                Icon(Icons.Outlined.Chat, contentDescription = "Field Chat", tint = StitchTextMuted, modifier = Modifier.size(18.dp))
-                            }
-
-                            // Live Local Wi-Fi Gateway / Offline Telemetry Badge
-                            Surface(
-                                color = StitchPanel,
-                                border = BorderStroke(1.dp, if (isGatewayConnected) StitchEmerald.copy(alpha = 0.5f) else StitchBorderLight),
-                                shape = RoundedCornerShape(AppTokens.RadiusBadge),
-                                modifier = Modifier.clickable { onNavigateToSync() }
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(5.dp)
-                                            .clip(CircleShape)
-                                            .background(if (isGatewayConnected) StitchEmerald else StitchTextMuted)
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = if (isGatewayConnected) "WI-FI" else "OFFLINE",
-                                        color = if (isGatewayConnected) StitchEmerald else StitchTextMuted,
-                                        fontFamily = AppTokens.FontMono,
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        letterSpacing = 1.sp
-                                    )
-                                    Text(
-                                        text = " / ",
-                                        color = StitchTextDim,
-                                        fontFamily = AppTokens.FontMono,
-                                        fontSize = 10.sp
-                                    )
-                                    val statusRight = buildString {
-                                        if (batteryPercent != null) append("${batteryPercent}%")
-                                        if (pendingQueueCount > 0) {
-                                            if (isNotEmpty()) append(" · ")
-                                            append("${pendingQueueCount}Q")
-                                        }
-                                        if (isEmpty()) append("AI")
-                                    }
-                                    Text(
-                                        text = statusRight,
-                                        color = StitchWhite,
-                                        fontFamily = AppTokens.FontMono,
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        letterSpacing = 0.5.sp
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    // Bottom hairline border
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(1.dp)
-                            .background(StitchBorder)
-                    )
-                }
-            }
-        },
-        bottomBar = {
-            StratumBottomNav(
-                currentTab = NavTab.INSPECT,
-                onTabSelected = { tab ->
-                    when (tab) {
-                        NavTab.HOME -> onNavigateToHome()
-                        NavTab.INSPECT -> { /* already here */ }
-                        NavTab.LOGS -> onOpenCorrections()
-                        NavTab.CHAT -> onNavigateToChat()
-                        NavTab.ADAPT -> onNavigateToTraining()
-                        NavTab.MESH -> onNavigateToSync()
-                    }
-                }
-            )
+    LaunchedEffect(uiState.isProcessing, bitmap) {
+        if (manual && bitmap != null && !uiState.isProcessing && !uiState.processingError) {
+            showCorrectionOverlay = true
         }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .background(StitchBlack)
-                .padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            // Viewfinder Frame (3:4 ratio)
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .border(BorderStroke(1.dp, StitchBorderLight))
-                    .background(Color(0xFF0A0A0A)),
-                contentAlignment = Alignment.Center
-            ) {
-                if (cameraPermission.status.isGranted) {
-                    // Live Camera Preview
-                    AndroidView(
-                        factory = { ctx ->
-                            PreviewView(ctx).apply {
-                                layoutParams = ViewGroup.LayoutParams(
-                                    ViewGroup.LayoutParams.MATCH_PARENT,
-                                    ViewGroup.LayoutParams.MATCH_PARENT
-                                )
-                                scaleType = PreviewView.ScaleType.FILL_CENTER
+    }
 
-                                val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
-                                cameraProviderFuture.addListener({
-                                    val cameraProvider = cameraProviderFuture.get()
-
-                                    val preview = Preview.Builder().build().also {
-                                        it.setSurfaceProvider(surfaceProvider)
-                                    }
-
-                                    val capture = ImageCapture.Builder()
-                                        .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-                                        .build()
-                                    imageCapture = capture
-
-                                    try {
-                                        cameraProvider.unbindAll()
-                                        val camera = cameraProvider.bindToLifecycle(
-                                            lifecycleOwner,
-                                            CameraSelector.DEFAULT_BACK_CAMERA,
-                                            preview,
-                                            capture
-                                        )
-                                        cameraControl = camera.cameraControl
-                                        cameraInfo = camera.cameraInfo
-                                    } catch (e: Exception) {
-                                        e.printStackTrace()
-                                    }
-                                }, ContextCompat.getMainExecutor(ctx))
-                            }
-                        },
-                        modifier = Modifier.fillMaxSize()
-                    )
-
-                    // Captured Frame overlay if frozen
-                    uiState.capturedBitmap?.let { bitmap ->
-                        Image(
-                            bitmap = bitmap.asImageBitmap(),
-                            contentDescription = "Captured inspection frame",
-                            contentScale = ContentScale.FillBounds,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-
-                    // Saliency Heatmap Layer
-                    if (uiState.saliencyEnabled) {
-                        SaliencyOverlay(
-                            saliencyBitmap = uiState.saliencyBitmap,
-                            alpha = 0.6f,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-
-                    // Center Hairline Crosshairs (Stitch exact)
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .align(Alignment.Center),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        // Center circle
-                        Box(
-                            modifier = Modifier
-                                .size(16.dp)
-                                .border(BorderStroke(1.dp, StitchWhite.copy(alpha = 0.4f)), CircleShape)
-                        )
-                        // Horizontal hairline
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(0.75.dp)
-                                .background(StitchWhite.copy(alpha = 0.5f))
-                        )
-                        // Vertical hairline
-                        Box(
-                            modifier = Modifier
-                                .width(0.75.dp)
-                                .fillMaxHeight()
-                                .background(StitchWhite.copy(alpha = 0.5f))
-                        )
-                    }
-
-                    // AI Detection Bounding Boxes
-                    if (uiState.detections.isNotEmpty()) {
-                        val imgW = uiState.capturedBitmap?.width ?: 640
-                        val imgH = uiState.capturedBitmap?.height ?: 480
-
-                        BoundingBoxOverlay(
-                            detections = uiState.detections,
-                            imageWidth = imgW,
-                            imageHeight = imgH,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-
-                    // Top HUD Controls inside Viewfinder
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .align(Alignment.TopCenter)
-                            .padding(10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        // Sensor label
-                        Surface(
-                            color = StitchBlack.copy(alpha = 0.85f),
-                            border = BorderStroke(1.dp, StitchBorderBright)
-                        ) {
-                            Text(
-                                text = "SENSOR // OPTICAL-01",
-                                color = StitchTextMuted,
-                                fontFamily = AppTokens.FontMono,
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Medium,
-                                letterSpacing = 1.sp,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                            )
-                        }
-
-                        // Saliency Heatmap Toggle Button
-                        Surface(
-                            color = StitchBlack.copy(alpha = 0.9f),
-                            border = BorderStroke(1.dp, if (uiState.saliencyEnabled) StitchWhite else StitchBorderBright),
-                            modifier = Modifier.clickable {
-                                cameraViewModel.toggleSaliency()
-                            }
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(4.dp)
-                                        .clip(CircleShape)
-                                        .background(if (uiState.saliencyEnabled) StitchWhite else Color.Transparent)
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = if (uiState.saliencyEnabled) "SALIENCY HEATMAP [ON]" else "SALIENCY HEATMAP [OFF]",
-                                    color = if (uiState.saliencyEnabled) StitchWhite else StitchTextMuted,
-                                    fontFamily = AppTokens.FontMono,
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    letterSpacing = 1.sp
-                                )
-                            }
-                        }
-                    }
-
-                } else {
-                    // Camera permission needed
-                    Column(
-                        modifier = Modifier.padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Icon(Icons.Outlined.CameraAlt, null, tint = StitchTextMuted, modifier = Modifier.size(48.dp))
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            "Camera access is required for inspection",
-                            color = StitchTextMuted,
-                            fontFamily = AppTokens.FontMono,
-                            fontSize = 11.sp
-                        )
-                        Spacer(Modifier.height(16.dp))
-                        Button(
-                            onClick = { cameraPermission.launchPermissionRequest() },
-                            colors = ButtonDefaults.buttonColors(containerColor = StitchWhite, contentColor = StitchBlack),
-                            shape = AppTokens.ShapeButton
-                        ) {
-                            Text("GRANT PERMISSION", fontFamily = AppTokens.FontMono, fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                        }
-                    }
+    var info by remember { mutableStateOf(false) }
+    if (info) AlertDialog(onDismissRequest = { info = false },
+        title = { Text("Inspection details") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Gap)) {
+                GatewayStatus(connectivityState)
+                Detail("$pendingQueueCount queued")
+                batteryPercent?.let { Detail("Battery $it%") }
+                Detail(if (uiState.isDemoMode) "Demo mode" else "On-device inference")
+                Detail(locationSnapshot.formattedLabel("GPS unavailable"))
+                if (bitmap != null && !uiState.isProcessing && !uiState.processingError)
+                    Detail("Analysis time · ${uiState.inferenceTimeMs} ms")
+                finding?.let {
+                    Detail("Default asset profile · ${it.machineId}")
+                    if (it.severityRationale.isNotBlank()) Text(it.severityRationale.removePrefix("REQUIRES_INSPECTION: "),
+                        style = MaterialTheme.typography.bodyMedium)
                 }
             }
+        }, confirmButton = { TextButton(onClick = { info = false }) { Text("Done") } })
 
-            Spacer(Modifier.height(10.dp))
-
-            // Bottom Defect Overlay Panel (Stitch High-Contrast Layout)
-            Surface(
-                color = StitchSurface,
-                border = BorderStroke(1.dp, StitchBorderLight),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    if (uiState.detections.isNotEmpty() || uiState.capturedBitmap != null) {
-                        val topDefect = uiState.selectedDetection ?: uiState.detections.firstOrNull()
-                        val locationPrefix = uiState.currentSession?.locationName?.takeIf { it.isNotBlank() }
-                            ?: locationSnapshot.formattedCoords()?.let { "GPS $it" }
-                            ?: "Field Inspection"
-                        val defectTitle = if (topDefect != null) {
-                            "$locationPrefix · ${topDefect.className} · ${(topDefect.confidence * 100).toInt()}% conf"
+    Column(Modifier.fillMaxSize().navigationBarsPadding()) {
+        WorkspaceHeader(if (bitmap == null) "Inspect" else "Inspection result", onBack,
+            if (uiState.isDemoMode) "Demo mode" else null) {
+            RoundTool(Icons.Outlined.Info, "Inspection details") { info = true }
+        }
+        when {
+            bitmap == null && !cameraPermission.status.isGranted -> {
+                EmptyState("Camera access required", "Allow Stratum to photograph the equipment surface.")
+                Primary("Allow camera", Modifier.padding(horizontal = Gutter).fillMaxWidth()) {
+                    cameraPermission.launchPermissionRequest()
+                }
+                TextButton(onClick = {
+                    val uri = android.net.Uri.parse("package:${context.packageName}")
+                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri))
+                }, modifier = Modifier.padding(horizontal = Gap)) { Text("Open app settings") }
+            }
+            bitmap == null -> LiveCamera(capturing) { capture, draw ->
+                capturing = true
+                manual = draw
+                captureImage(context, capture, cameraViewModel) { success ->
+                    capturing = false
+                    if (!success) manual = false
+                }
+            }
+            uiState.isProcessing -> {
+                InspectionFrame(bitmap, Modifier.fillMaxWidth().weight(1f))
+                Loading("Analyzing…")
+            }
+            uiState.processingError -> {
+                Notice("Analysis failed. Retake the image or try again.", Tone.Urgent)
+                InspectionFrame(bitmap, Modifier.fillMaxWidth().weight(1f))
+                Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(Gap)) {
+                    Secondary("Retake", Modifier.weight(1f)) { cameraViewModel.clearDetections() }
+                    Primary("Retry", Modifier.weight(1f)) { cameraViewModel.processFrame(bitmap) }
+                }
+            }
+            else -> {
+                PhotoReview(if (finding?.requiresInspection == true) 192.dp else 162.dp) { photoHeight ->
+                    InspectionFrame(bitmap, Modifier.fillMaxWidth().height(photoHeight)) {
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = uiState.saliencyEnabled, modifier = Modifier.matchParentSize(),
+                            enter = fadeIn(tween(Motion.Quick)), exit = fadeOut(tween(Motion.Quick))
+                        ) { SaliencyOverlay(uiState.saliencyBitmap) }
+                        BoundingBoxOverlay(uiState.detections, bitmap.width, bitmap.height)
+                    }
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { cameraViewModel.clearDetections() }) {
+                            Icon(Icons.Outlined.Refresh, null)
+                            Text(" Retake")
+                        }
+                        Spacer(Modifier.weight(1f))
+                        if (uiState.saliencyBitmap != null) {
+                            Row(Modifier.heightIn(min = Touch).clickable { cameraViewModel.toggleSaliency() },
+                                verticalAlignment = Alignment.CenterVertically) {
+                                Text("Heatmap", style = MaterialTheme.typography.labelLarge)
+                                Switch(uiState.saliencyEnabled, null, Modifier.padding(start = 8.dp))
+                            }
+                        }
+                    }
+                    Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().inspectionPanel().padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (uiState.result === InspectionResult.OutsideDomain) {
+                            Text("Random object detected", style = MaterialTheme.typography.headlineSmall)
+                            Detail("No assessment. Retake a close-up of the inspection surface.")
+                        } else if (finding == null) {
+                            Text("No defect flagged", style = MaterialTheme.typography.headlineSmall)
+                            Text("Check the image and mark any missed defect.", color = Steel)
                         } else {
-                            "$locationPrefix · Frame Captured · Ready for Review"
+                            FindingSummary(finding)
                         }
-
-                        // Defect Summary & Meta
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "DEFECT CLASSIFICATION${if (uiState.inferenceTimeMs > 0) " · ${uiState.inferenceTimeMs}MS" else ""}",
-                                    color = StitchTextMuted,
-                                    fontFamily = AppTokens.FontMono,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    letterSpacing = 1.5.sp
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    text = defectTitle,
-                                    color = StitchWhite,
-                                    fontFamily = AppTokens.FontSans,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    lineHeight = 18.sp
-                                )
-                            }
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Surface(
-                                    color = StitchPanelElevated,
-                                    border = BorderStroke(1.dp, StitchBorderBright),
-                                    shape = RoundedCornerShape(AppTokens.RadiusBadge)
-                                ) {
-                                    Text(
-                                        text = topDefect?.severityLevel ?: "READY",
-                                        color = StitchWhite,
-                                        fontFamily = AppTokens.FontMono,
-                                        fontSize = 9.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 1.sp,
-                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                                    )
-                                }
-                                IconButton(
-                                    onClick = { cameraViewModel.clearDetections() },
-                                    modifier = Modifier.size(28.dp)
-                                ) {
-                                    Icon(
-                                        Icons.Outlined.Close,
-                                        contentDescription = "New capture",
-                                        tint = StitchTextMuted,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                }
-                            }
-                        }
-
-                        // Balanced, Uniform Swiss Dual Buttons
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            // VERIFY DEFECT -> queues structured DEFECT_REPORT for Wi-Fi gateway & Supervisor Dashboard
-                            Button(
-                                onClick = {
-                                    topDefect?.let {
-                                        com.stratum.chat.ChatManager.getInstance(context).sendDefectReport(
-                                            machineId = it.machineId,
-                                            defectClass = it.canonicalCategory.ifBlank { it.className },
-                                            confidence = it.confidence,
-                                            severity = it.severityLevel,
-                                            notes = it.severityRationale.ifBlank { "Verified by field inspector via on-device AI." },
-                                            locationTag = locationSnapshot.formattedLabel("GPS unavailable")
-                                        )
-                                    }
-                                    android.widget.Toast.makeText(
-                                        context,
-                                        if (isGatewayConnected) "DEFECT REPORT SENT TO GATEWAY" else "VERIFIED & QUEUED OFFLINE",
-                                        android.widget.Toast.LENGTH_SHORT
-                                    ).show()
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(44.dp),
-                                shape = AppTokens.ShapeButton,
-                                border = BorderStroke(1.dp, StitchWhite),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = StitchBlack,
-                                    contentColor = StitchWhite
-                                ),
-                                contentPadding = PaddingValues(horizontal = 8.dp)
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center
-                                ) {
-                                    Icon(Icons.Outlined.Check, null, modifier = Modifier.size(16.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = "VERIFY DEFECT",
-                                        fontFamily = AppTokens.FontMono,
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 1.sp
-                                    )
-                                }
-                            }
-
-                            // CORRECT (FP/FN)
-                            Button(
-                                onClick = { showCorrectionOverlay = true },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(44.dp),
-                                shape = AppTokens.ShapeButton,
-                                border = BorderStroke(1.dp, StitchBorderBright),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = StitchPanelElevated,
-                                    contentColor = StitchWhite
-                                ),
-                                contentPadding = PaddingValues(horizontal = 8.dp)
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center
-                                ) {
-                                    Icon(Icons.Outlined.Tune, null, modifier = Modifier.size(16.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = "CORRECT (FP/FN)",
-                                        fontFamily = AppTokens.FontMono,
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 1.sp
-                                    )
-                                }
-                            }
-                        }
-
-                    } else {
-                        // Idle Camera Controls (Torch, Inspect Shutter, Draw Box)
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceAround,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            // Torch Button
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Surface(
-                                    color = StitchPanel,
-                                    border = BorderStroke(1.dp, if (isTorchOn) StitchWhite else StitchBorderBright),
-                                    shape = AppTokens.ShapeButton,
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .clickable {
-                                            val hasFlash = cameraInfo?.hasFlashUnit() ?: false
-                                            if (hasFlash) {
-                                                val nextTorch = !isTorchOn
-                                                cameraControl?.enableTorch(nextTorch)
-                                                isTorchOn = nextTorch
-                                            } else {
-                                                android.widget.Toast.makeText(context, "Flash unavailable", android.widget.Toast.LENGTH_SHORT).show()
-                                            }
-                                        }
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            if (isTorchOn) Icons.Outlined.FlashOn else Icons.Outlined.FlashOff,
-                                            contentDescription = "Torch",
-                                            tint = if (isTorchOn) StitchWhite else StitchTextMuted,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                }
-                                Spacer(Modifier.height(4.dp))
-                                Text("TORCH", fontFamily = AppTokens.FontMono, fontSize = 9.sp, color = StitchTextMuted)
-                            }
-
-                            // Primary Shutter: Inspect Button
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Surface(
-                                    color = StitchBlack,
-                                    border = BorderStroke(2.5.dp, StitchWhite),
-                                    shape = CircleShape,
-                                    modifier = Modifier
-                                        .size(60.dp)
-                                        .clickable(enabled = !uiState.isProcessing) {
-                                            captureImage(context, imageCapture, cameraViewModel)
-                                        }
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        if (uiState.isProcessing) {
-                                            CircularProgressIndicator(
-                                                modifier = Modifier.size(24.dp),
-                                                color = StitchWhite,
-                                                strokeWidth = 2.dp
-                                            )
-                                        } else {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(46.dp)
-                                                    .clip(CircleShape)
-                                                    .background(StitchWhite)
-                                            )
-                                        }
-                                    }
-                                }
-                                Spacer(Modifier.height(4.dp))
-                                Text("INSPECT", fontFamily = AppTokens.FontMono, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = StitchWhite)
-                            }
-
-                            // Draw Box Button
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Surface(
-                                    color = StitchPanel,
-                                    border = BorderStroke(1.dp, StitchBorderBright),
-                                    shape = AppTokens.ShapeButton,
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .clickable {
-                                            if (uiState.capturedBitmap == null) {
-                                                captureImage(context, imageCapture, cameraViewModel)
-                                            }
-                                            showCorrectionOverlay = true
-                                        }
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            Icons.Outlined.CropFree,
-                                            contentDescription = "Draw defect",
-                                            tint = StitchWhite,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                }
-                                Spacer(Modifier.height(4.dp))
-                                Text("DRAW BOX", fontFamily = AppTokens.FontMono, fontSize = 9.sp, color = StitchTextMuted)
-                            }
+                    }
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = Gap),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Secondary(when {
+                        uiState.result === InspectionResult.OutsideDomain -> "Mark manually"
+                        finding == null -> "Mark missed defect"
+                        else -> "Correct"
+                    },
+                        Modifier.weight(1f).heightIn(min = 52.dp), Icons.Outlined.Edit) {
+                        manual = finding == null
+                        showCorrectionOverlay = true
+                    }
+                    if (finding != null) {
+                        val sent = submittedId == finding.id
+                        Primary(if (sent) "Submitted" else "Verify & send", Modifier.weight(1.35f), enabled = !sent) {
+                            ChatManager.getInstance(context).sendDefectReport(
+                                machineId = finding.machineId,
+                                defectClass = finding.canonicalCategory.ifBlank { finding.className },
+                                confidence = finding.confidence,
+                                severity = finding.severityLevel,
+                                notes = finding.severityRationale.ifBlank { "Verified by field inspector via on-device AI." },
+                                locationTag = locationSnapshot.formattedLabel("GPS unavailable")
+                            )
+                            submittedId = finding.id
                         }
                     }
                 }
             }
         }
-
-        // Full Correction Overlay Dialog
-        if (showCorrectionOverlay && (uiState.detections.isNotEmpty() || uiState.capturedBitmap != null)) {
-            val targetDetection = uiState.selectedDetection
-                ?: uiState.detections.firstOrNull()
-                ?: com.stratum.data.model.Detection(
-                    id = java.util.UUID.randomUUID().toString(),
-                    boundingBox = android.graphics.RectF(100f, 100f, 300f, 300f),
-                    className = "No Defect",
-                    classIndex = 3,
-                    confidence = 0.5f,
-                    featureVector = FloatArray(960) { 0f },
-                    spatialFeatures = FloatArray(7 * 7 * 960) { 0f }
-                )
-
-            CorrectionOverlay(
-                detection = targetDetection,
-                capturedBitmap = uiState.capturedBitmap,
-                initialDrawingMode = uiState.detections.isEmpty(),
-                onDismiss = { showCorrectionOverlay = false },
-                onCorrectionSaved = {
-                    showCorrectionOverlay = false
-                    // Re-run inference with the newly adapted model on the current frame
-                    val currentFrame = uiState.capturedBitmap
-                    if (currentFrame != null) {
-                        cameraViewModel.processFrame(currentFrame)
-                    } else {
-                        cameraViewModel.clearDetections()
-                    }
-                }
-            )
+    }
+    if (showCorrectionOverlay && bitmap != null && !uiState.isProcessing) {
+        val target = remember(finding, bitmap) {
+            finding ?: Detection(boundingBox = RectF(), className = "No Defect", classIndex = 3, confidence = 0f)
         }
+        CorrectionOverlay(target, bitmap, manual || finding == null, onDismiss = {
+            manual = false
+            showCorrectionOverlay = false
+        }, onCorrectionSaved = {
+            manual = false
+            showCorrectionOverlay = false
+            cameraViewModel.processFrame(bitmap)
+        })
+    }
+}
+
+@Composable
+private fun FindingSummary(finding: Detection) {
+    val severity = finding.severityLevel
+    val tone = when (severity) {
+        "CRITICAL" -> Tone.Urgent
+        "HIGH", "REQUIRES_INSPECTION" -> Tone.Warning
+        "MEDIUM" -> Tone.Warning
+        else -> Tone.Plain
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(finding.canonicalCategory.ifBlank { finding.className }.replace('_', ' ').lowercase()
+            .replaceFirstChar { it.uppercase() }, Modifier.weight(1f).padding(end = 6.dp),
+            style = MaterialTheme.typography.titleLarge)
+        Status(if (finding.requiresInspection) "Review" else
+            "${severity.lowercase().replaceFirstChar { it.uppercase() }} severity", tone)
+    }
+    Detail("%.1f%% confidence  ·  Risk %d/100".format(finding.confidence * 100, (finding.riskScore * 100).toInt()))
+    if (finding.requiresInspection) Text("Manual review required", color = Caution)
+}
+
+@Composable
+private fun ColumnScope.LiveCamera(capturing: Boolean, onCapture: (ImageCapture, Boolean) -> Unit) {
+    val context = LocalContext.current
+    val owner = LocalLifecycleOwner.current
+    val view = remember {
+        PreviewView(context).apply {
+            scaleType = PreviewView.ScaleType.FILL_CENTER
+            implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+        }
+    }
+    var camera by remember { mutableStateOf<Camera?>(null) }
+    var torch by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    val capture = remember { ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build() }
+    DisposableEffect(owner, attempt) {
+        failed = false
+        val future = ProcessCameraProvider.getInstance(context)
+        var disposed = false
+        val preview = Preview.Builder().build().also { it.setSurfaceProvider(view.surfaceProvider) }
+        var provider: ProcessCameraProvider? = null
+        future.addListener({
+            if (!disposed) {
+                try {
+                    val service = future.get()
+                    provider = service
+                    camera = service.bindToLifecycle(owner, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
+                } catch (error: Exception) {
+                    android.util.Log.e("CameraScreen", "Camera unavailable", error)
+                    failed = true
+                }
+            }
+        }, ContextCompat.getMainExecutor(context))
+        onDispose {
+            disposed = true
+            camera?.cameraControl?.enableTorch(false)
+            provider?.unbind(preview, capture)
+        }
+    }
+    Box(Modifier.weight(1f).fillMaxWidth().background(Viewfinder), contentAlignment = Alignment.Center) {
+        AndroidView(factory = { view }, modifier = Modifier.fillMaxSize().clipToBounds())
+        if (failed) {
+            Column(Modifier.background(Panel).padding(Gutter)) {
+                Text("Unable to open the rear camera", color = Danger)
+                TextButton(onClick = { attempt++ }) { Text("Retry") }
+            }
+        } else if (camera == null || capturing) {
+            CircularProgressIndicator(color = Action)
+        } else {
+            Icon(Icons.Outlined.Add, null, Modifier.size(28.dp), tint = Color.White)
+        }
+    }
+    val ready = camera != null && !capturing
+    Row(Modifier.fillMaxWidth().background(Viewfinder).padding(vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
+        CameraControl(if (torch) "Torch on" else "Torch", if (torch) Icons.Outlined.FlashOn else Icons.Outlined.FlashOff,
+            enabled = ready && camera?.cameraInfo?.hasFlashUnit() == true) {
+            torch = !torch
+            camera?.cameraControl?.enableTorch(torch)
+        }
+        val touches = remember { MutableInteractionSource() }
+        Surface(onClick = { onCapture(capture, false) }, enabled = ready, shape = CircleShape,
+            interactionSource = touches, modifier = Modifier.size(76.dp).pressScale(touches), color = Action, border = BorderStroke(5.dp, Selection)) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(Icons.Outlined.PhotoCamera, "Capture and inspect", Modifier.size(30.dp), tint = Workspace)
+            }
+        }
+        CameraControl("Draw box", Icons.Outlined.CropFree, ready) { onCapture(capture, true) }
+    }
+}
+
+@Composable
+private fun CameraControl(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
+    enabled: Boolean, click: () -> Unit) {
+    Column(Modifier.width(92.dp).clickable(enabled = enabled, onClick = click).padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        val tint = if (enabled) Ink else ControlEdge
+        Icon(icon, null, tint = tint)
+        Text(label, Modifier.padding(top = 6.dp), color = tint, style = MaterialTheme.typography.labelMedium)
     }
 }
 
 private fun captureImage(
     context: Context,
-    imageCapture: ImageCapture?,
-    cameraViewModel: CameraViewModel
+    imageCapture: ImageCapture,
+    cameraViewModel: CameraViewModel,
+    onFinished: (Boolean) -> Unit
 ) {
-    if (imageCapture == null) {
-        android.widget.Toast.makeText(
-            context,
-            "Camera not ready yet — wait for preview to initialize",
-            android.widget.Toast.LENGTH_SHORT
-        ).show()
-        return
-    }
 
     imageCapture.takePicture(
         ContextCompat.getMainExecutor(context),
@@ -761,8 +328,9 @@ private fun captureImage(
             override fun onCaptureSuccess(imageProxy: ImageProxy) {
                 val bitmap = cameraViewModel.imageProxyToBitmap(imageProxy)
                 imageProxy.close()
+                onFinished(bitmap != null)
                 if (bitmap != null) {
-                    cameraViewModel.captureAndProcess(bitmap)
+                    cameraViewModel.processFrame(bitmap)
                 } else {
                     android.widget.Toast.makeText(
                         context,
@@ -773,6 +341,7 @@ private fun captureImage(
             }
 
             override fun onError(exception: ImageCaptureException) {
+                onFinished(false)
                 android.widget.Toast.makeText(
                     context,
                     "Camera capture failed: ${exception.message ?: "unknown error"}",

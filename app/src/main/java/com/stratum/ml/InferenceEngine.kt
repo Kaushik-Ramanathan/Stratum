@@ -60,6 +60,9 @@ class InferenceEngine(private val context: Context) {
 
     private var interpreter: Interpreter? = null
     private var backboneInterpreter: Interpreter? = null
+    private val inspectionDomain by lazy {
+        context.assets.open(InspectionDomain.FILE).use { InspectionDomain.load(it.readBytes()) }
+    }
     private var isEndToEndClassifier = false
     private var gpuDelegate: GpuDelegate? = null
     private var adapter: ModelAdapter = ModelAdapter()
@@ -156,7 +159,17 @@ class InferenceEngine(private val context: Context) {
      * Evaluates defect class, confidence, bounding box, configurable threshold,
      * REQUIRES_INSPECTION fallback for uncertain predictions, and explainable severity.
      */
-    fun runInference(bitmap: Bitmap, machineId: String = "PUMP-SEAWATER-04"): List<Detection> {
+    @Synchronized
+    fun runInference(bitmap: Bitmap, machineId: String = "PUMP-SEAWATER-04"): InspectionResult {
+        // The five-way softmax must choose a label even for unrelated objects.
+        // Use real features only. A missing model must surface as an analysis error.
+        val extractor = checkNotNull(getOrCreateBackboneInterpreter()) { "Inspection model unavailable" }
+        val features = extractRealFeatures(bitmap, extractor).first
+        if (!inspectionDomain.accepts(features)) return InspectionResult.OutsideDomain
+        return InspectionResult.Assessed(classify(bitmap, machineId))
+    }
+
+    private fun classify(bitmap: Bitmap, machineId: String): List<Detection> {
         val startTime = System.currentTimeMillis()
 
         var detectedLabel = "Sound Equipment"
@@ -212,7 +225,7 @@ class InferenceEngine(private val context: Context) {
                         rewind()
                     }
                 }
-                scaled.recycle()
+                if (scaled !== bitmap) scaled.recycle()
 
                 val outputProbs = Array(1) { FloatArray(5) }
                 Log.i(TAG, "⚡ Running TFLite forward pass on 224x224 input (dtype=$inDataType)...")
@@ -398,7 +411,7 @@ class InferenceEngine(private val context: Context) {
                 vertGrad += Math.abs(gy)
             }
         }
-        scaled.recycle()
+        if (scaled !== bitmap) scaled.recycle()
 
         // Defect Metric Calculations
         val rustRatio = totalRustPixels.toFloat() / totalPixels
@@ -460,6 +473,7 @@ class InferenceEngine(private val context: Context) {
      * feature extraction remains dimension-compatible even when the 5-class
      * end-to-end classifier is active.
      */
+    @Synchronized
     fun extractFeatures(bitmap: Bitmap): Pair<FloatArray, FloatArray> {
         val featureInterpreter = getOrCreateBackboneInterpreter()
         if (featureInterpreter != null) {

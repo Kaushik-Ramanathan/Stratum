@@ -350,6 +350,9 @@ class WifiNetworkManager private constructor(context: Context) {
                     security = if (isOpen) WifiSecurity.OPEN else WifiSecurity.WPA_WPA2
                 )
             }
+        } catch (_: SecurityException) {
+            // The OS can revoke Wi-Fi access between the check and the read.
+            return
         } catch (_: Throwable) {
             // Ignored on restricted devices
         }

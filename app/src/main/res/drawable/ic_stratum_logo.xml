@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Brand Background Canvas (#F6F4F0) -->
-    <path
-        android:fillColor="#F6F4F0"
-        android:pathData="M0,0h108v108h-108z" />
-    <!-- Precision Hexagon Outline (#222222) -->
-    <path
-        android:fillColor="#222222"
-        android:pathData="M 54.0,33.16 L 71.39,43.74 L 71.39,64.26 L 54.0,74.84 L 36.61,64.26 L 36.61,43.74 Z M 38.88,45.14 L 38.88,62.86 L 54.0,72.04 L 69.12,62.86 L 69.12,45.14 L 54.0,35.96 Z" />
+    android:width="32dp" android:height="32dp"
+    android:viewportWidth="32" android:viewportHeight="32">
+    <group android:translateX="0" android:translateY="0" android:scaleX="1" android:scaleY="1">
+        <path android:fillColor="#FFFFFF" android:pathData="M1,9L16,2L31,9L16,16Z" />
+        <path android:fillColor="#84FC94" android:pathData="M1,16L6,13.7L16,18.4L26,13.7L31,16L16,23Z" />
+        <path android:fillColor="#47BC68" android:pathData="M1,23L6,20.7L16,25.4L26,20.7L31,23L16,30Z" />
+    </group>
 </vector>

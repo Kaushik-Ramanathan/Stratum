@@ -2,5 +2,6 @@
 gradlew text eol=lf
 *.bat text eol=crlf
 *.tflite binary
+*.bin binary
 *.jpg binary
 *.png binary

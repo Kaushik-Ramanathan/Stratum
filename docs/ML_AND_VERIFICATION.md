@@ -28,6 +28,14 @@ d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256
 
 These measurements are from a limited, curated dataset. The v2 model remains deployed; v3 is a research candidate. The benchmark results do not establish performance on independent industrial sites.
 
+## Rejecting unrelated photos
+
+The camera first compares the pooled 960-channel output of `backbone.tflite` with a 32-dimensional inspection subspace. This is a separate check from the five-class classifier measured above. A low match produces “Random object detected” and no defect, clearance, risk score or automatic alert. The inspector can retake the photo or mark a missed defect manually.
+
+`python scripts/fit_inspection_domain.py` regenerates `app/src/main/assets/inspection_domain.bin` from local copies of the 676 training images, 37 audited exclusions in `data/audit_excluded_images/OUT_OF_DOMAIN*` and 84 validation images. The script uses contrastive PCA on unit-length embeddings and sets the cutoff at the fifth percentile of validation projection energy. The asset stores the cutoff and projection axes only.
+
+The filter passed 82 of 84 held-out inspection images on the host. It rejected two surface damage examples. It can also accept unrelated objects that resemble inspection surfaces. This check estimates similarity to the training data and cannot certify the subject of a photo or the condition of equipment.
+
 ## Platform verification
 
 With the gateway running in a separate terminal, run:

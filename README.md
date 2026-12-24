@@ -9,7 +9,7 @@
 
 Stratum combines on-device computer vision, inspection reporting and delay-tolerant messaging in environments where cellular service and cloud access may be unavailable, such as offshore facilities, ship compartments and industrial plants.
 
-The Android app runs a five-class TensorFlow Lite image classifier locally, stores inspection records in an encrypted database and queues messages until it can reconnect to a local FastAPI gateway. A browser-based supervisor console brings together device presence, inspection reports and shared messages without requiring an internet connection.
+The Android app checks whether a photo resembles a supported inspection surface before running a five-class TensorFlow Lite classifier. It stores inspection records in an encrypted database and queues messages until it can reconnect to a local FastAPI gateway. A browser-based supervisor console brings together device presence, inspection reports and shared messages without requiring an internet connection.
 
 ## Features
 
@@ -25,7 +25,7 @@ The Android app runs a five-class TensorFlow Lite image classifier locally, stor
 
 ## Model evaluation
 
-The shipped asset is the quantized MobileNetV3-Large v2 classifier. Results below come from the repository's recorded clean benchmark of 84 test images, following an audit of the original dataset. The benchmark images are maintained locally; the public source tree contains evaluation reports and model artifacts.
+The table reports the quantized MobileNetV3-Large v2 classifier's performance on 84 audited test images. These measurements cover the classifier alone. The public repository contains evaluation reports and model artifacts. Benchmark images are maintained locally.
 
 | Metric | Recorded result |
 | --- | --- |
@@ -34,7 +34,9 @@ The shipped asset is the quantized MobileNetV3-Large v2 classifier. Results belo
 | Model size | 3.28 MiB |
 | Mean host CPU inference latency | 37.63 ms |
 
-The classifier covers corrosion/rust, structural cracks, weld defects, surface damage and sound equipment. Predictions below 0.65 confidence are routed for inspection. The benchmark is small and host CPU timings differ from mobile-device performance. The results should be interpreted as prototype evaluation evidence; field validation remains necessary.
+The classifier covers corrosion/rust, structural cracks, weld defects, surface damage and sound equipment. The default confidence threshold for manual review is 0.65. The benchmark is small and host CPU timings differ from mobile-device performance. Field validation remains necessary.
+
+The camera's separate [photo filter](docs/ML_AND_VERIFICATION.md#rejecting-unrelated-photos) accepted 82 of the 84 inspection images and rejected two surface damage examples. If Stratum displays **Random object detected**, it has made no equipment assessment. Retake the photo or mark the finding manually.
 
 [Full model comparison](data/final_release_model_comparison.json) · [Dataset audit](final_dataset_quality_audit.md) · [Model evaluation](final_model_evaluation_report.md)
 
@@ -107,6 +109,8 @@ On Windows, run `.\gradlew.bat assembleDebug`.
 4. Reconnect through the Sync screen and observe delivery on the gateway console.
 5. Connect a second phone to try private chat, broadcast messages and voice notes.
 
+**Save a report before ending a session.** On Home, expand a session to share a PDF or CSV. Confirming **End session** permanently deletes the local session and its corrections. Previously exported reports remain available.
+
 See the [Windows hotspot and multi-device guide](WINDOWS_WIFI_SETUP.md) for network setup and troubleshooting.
 
 ## Testing
@@ -125,7 +129,7 @@ For additional platform verification and model evaluation, see the [ML and verif
 ## Repository layout
 
 ```text
-app/       Android application, embedded models and JVM tests
+app/       Android application, embedded models, JVM and on-device tests
 server/    FastAPI gateway, supervisor console and integration tests
 scripts/   Dataset preparation, model training and evaluation utilities
 data/      Model artifacts and evaluation reports

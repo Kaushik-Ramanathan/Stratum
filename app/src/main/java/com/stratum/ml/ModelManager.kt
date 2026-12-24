@@ -379,12 +379,9 @@ class ModelManager private constructor() {
     }
 
     /** Run inference on a camera frame bitmap */
-    fun runInference(bitmap: Bitmap): List<Detection> {
-        return if (::inferenceEngine.isInitialized) {
-            inferenceEngine.runInference(bitmap)
-        } else {
-            emptyList()
-        }
+    fun runInference(bitmap: Bitmap): InspectionResult {
+        check(::inferenceEngine.isInitialized) { "Inspection model not ready" }
+        return inferenceEngine.runInference(bitmap)
     }
 
     /** Get or update the configurable confidence threshold for REQUIRES_INSPECTION fallback */

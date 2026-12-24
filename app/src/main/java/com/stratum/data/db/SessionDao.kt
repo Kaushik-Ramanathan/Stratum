@@ -3,7 +3,7 @@ package com.stratum.data.db
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import androidx.room.Update
+import androidx.room.Transaction
 import com.stratum.data.model.SessionEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -12,8 +12,17 @@ interface SessionDao {
     @Insert
     suspend fun insert(session: SessionEntity)
 
-    @Update
-    suspend fun update(session: SessionEntity)
+    @Query("DELETE FROM sessions WHERE id = :id")
+    suspend fun deleteSessionRow(id: String): Int
+
+    @Query("DELETE FROM corrections WHERE sessionId = :id")
+    suspend fun deleteSessionCorrections(id: String)
+
+    // Some corrections belong to model initialization and have no user session.
+    @Transaction
+    suspend fun deleteSession(id: String) {
+        if (deleteSessionRow(id) != 0) deleteSessionCorrections(id)
+    }
 
     @Query("SELECT * FROM sessions ORDER BY startTime DESC")
     fun getAllSessions(): Flow<List<SessionEntity>>

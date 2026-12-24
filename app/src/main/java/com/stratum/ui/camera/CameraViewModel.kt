@@ -14,6 +14,7 @@ import com.stratum.data.db.StratumDatabase
 import com.stratum.data.model.Detection
 import com.stratum.data.model.SessionEntity
 import com.stratum.location.LocationTracker
+import com.stratum.ml.InspectionResult
 import com.stratum.ml.ModelManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,8 +24,9 @@ import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
 
 data class CameraUiState(
-    val detections: List<Detection> = emptyList(),
+    val result: InspectionResult? = null,
     val isProcessing: Boolean = false,
+    val processingError: Boolean = false,
     val currentSession: SessionEntity? = null,
     val saliencyEnabled: Boolean = false,
     val adapterVersion: Int = 0,
@@ -34,7 +36,9 @@ data class CameraUiState(
     val totalDetections: Int = 0,
     val isDemoMode: Boolean = true,
     val selectedDetection: Detection? = null
-)
+) {
+    val detections: List<Detection> get() = result?.detections.orEmpty()
+}
 
 class CameraViewModel : ViewModel() {
     companion object {
@@ -84,57 +88,69 @@ class CameraViewModel : ViewModel() {
     fun processFrame(bitmap: Bitmap) {
         if (_uiState.value.isProcessing) return
 
+        _uiState.update {
+            it.copy(isProcessing = true, processingError = false, selectedDetection = null,
+                capturedBitmap = bitmap, result = null, saliencyBitmap = null)
+        }
         viewModelScope.launch(Dispatchers.Default) {
-            _uiState.update { it.copy(isProcessing = true) }
-
-            val startTime = System.currentTimeMillis()
-            val detections = modelManager.runInference(bitmap)
-            val inferenceTime = System.currentTimeMillis() - startTime
-
-            // Always generate saliency heatmap for the primary detection if available
-            val saliencyBmp: Bitmap? = if (detections.isNotEmpty()) {
-                modelManager.generateSaliency(
-                    bitmap, detections.first(), bitmap.width, bitmap.height
-                )
-            } else {
-                null
+            try {
+                analyze(bitmap)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.e(TAG, "Frame analysis failed", error)
+                _uiState.update { it.copy(isProcessing = false, processingError = true) }
             }
-
-            // Trigger local hazard alerts if severe defect found
-            com.stratum.alert.AlertManager.getInstance(app).checkAndAlert(detections)
-
-            // Persist real image & detection counters to active Room session
-            val updatedSession = runCatching {
-                val session = ensureActiveSession()
-                db.sessionDao().updateCounts(
-                    sessionId = session.id,
-                    images = 1,
-                    detections = detections.size,
-                    corrections = 0
-                )
-                db.sessionDao().getSessionById(session.id) ?: session
-            }.getOrNull()
-
-            _uiState.update { state ->
-                state.copy(
-                    detections = detections,
-                    isProcessing = false,
-                    currentSession = updatedSession ?: state.currentSession,
-                    inferenceTimeMs = inferenceTime,
-                    capturedBitmap = bitmap,
-                    saliencyBitmap = saliencyBmp,
-                    totalDetections = state.totalDetections + detections.size,
-                    adapterVersion = modelManager.adapterVersion
-                )
-            }
-
-            Log.d(TAG, "Processed frame: ${detections.size} detections in ${inferenceTime}ms")
         }
     }
 
-    fun captureAndProcess(bitmap: Bitmap) {
-        _uiState.update { it.copy(capturedBitmap = bitmap) }
-        processFrame(bitmap)
+    private suspend fun analyze(bitmap: Bitmap) {
+
+        val startTime = System.currentTimeMillis()
+        val result = modelManager.runInference(bitmap)
+        val detections = result.detections
+        val inferenceTime = System.currentTimeMillis() - startTime
+
+        // Always generate saliency heatmap for the primary detection if available
+        val saliencyBmp: Bitmap? = if (detections.isNotEmpty()) {
+            modelManager.generateSaliency(
+                bitmap, detections.first(), bitmap.width, bitmap.height
+            )
+        } else {
+            null
+        }
+
+        // Trigger local hazard alerts if severe defect found
+        if (detections.isNotEmpty()) {
+            com.stratum.alert.AlertManager.getInstance(app).checkAndAlert(detections)
+        }
+
+        // Persist real image & detection counters to active Room session
+        val updatedSession = runCatching {
+            val session = ensureActiveSession()
+            db.sessionDao().updateCounts(
+                sessionId = session.id,
+                images = 1,
+                detections = detections.size,
+                corrections = 0
+            )
+            db.sessionDao().getSessionById(session.id) ?: session
+        }.getOrNull()
+
+        _uiState.update { state ->
+            state.copy(
+                result = result,
+                isProcessing = false,
+                currentSession = updatedSession ?: state.currentSession,
+                inferenceTimeMs = inferenceTime,
+                capturedBitmap = bitmap,
+                saliencyBitmap = saliencyBmp,
+                totalDetections = state.totalDetections + detections.size,
+                adapterVersion = modelManager.adapterVersion
+            )
+        }
+
+        Log.d(TAG, "Processed frame: ${detections.size} detections in ${inferenceTime}ms")
     }
 
     fun toggleSaliency() {
@@ -150,7 +166,8 @@ class CameraViewModel : ViewModel() {
 
     fun clearDetections() {
         _uiState.update { it.copy(
-            detections = emptyList(),
+            processingError = false,
+            result = null,
             saliencyBitmap = null,
             selectedDetection = null,
             capturedBitmap = null

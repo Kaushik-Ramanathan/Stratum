@@ -179,7 +179,7 @@ class ChatManager private constructor(private val context: Context) {
         if (isAlert) {
             NotificationHelper.showEmergencyNotification(
                 context = context,
-                title = "🚨 BROADCAST MESSAGE",
+                title = "Stratum · Team broadcast",
                 message = text,
                 isDanger = true
             )
@@ -242,7 +242,17 @@ class ChatManager private constructor(private val context: Context) {
 
         val senderDisplay = currentWorkerDisplayName()
         val reportId = "REP-${UUID.randomUUID().toString().take(8).uppercase()}"
-        val reportSummary = "📋 INSPECTION REPORT [$machineId]: $defectClass (${(confidence * 100).toInt()}% conf) | Severity: $severity. $notes"
+        val finding = defectClass.replace('_', ' ').lowercase().replaceFirstChar { it.uppercase() }
+        val level = severity.replace('_', ' ').lowercase().replaceFirstChar { it.uppercase() }
+        val reference = "$finding · $reportId"
+        val reportSummary = buildString {
+            appendLine("$machineId · $level severity")
+            append("$finding · ${"%.1f".format(confidence * 100)}% confidence")
+            // Keep the full rationale in the structured report. Avoid repeating its inputs in chat.
+            if (notes.startsWith("Risk Score: ") && notes.endsWith("]") && " [Defect:" in notes) {
+                append(" · Risk ${notes.removePrefix("Risk Score: ").substringBefore(" [Defect:")}")
+            } else if (notes.isNotBlank()) append("\n$notes")
+        }
         val isCritical = severity.equals("CRITICAL", ignoreCase = true)
         val isHigh = severity.equals("HIGH", ignoreCase = true)
 
@@ -252,7 +262,7 @@ class ChatManager private constructor(private val context: Context) {
             text = reportSummary,
             isMine = true,
             isAlert = isCritical,
-            defectReference = "$defectClass ($severity)",
+            defectReference = reference,
             deliveryStatus = initialStatus,
             gpsCoordinates = resolvedLocation,
             priority = if (isCritical || isHigh) "HIGH" else "NORMAL",
@@ -274,7 +284,7 @@ class ChatManager private constructor(private val context: Context) {
             put("locationTag", resolvedLocation)
             put("notes", notes)
             put("imageUri", imageUri ?: "")
-            put("defectReference", "$defectClass ($severity)")
+            put("defectReference", reference)
             put("timestamp", msg.timestamp)
         }
 
@@ -343,13 +353,13 @@ class ChatManager private constructor(private val context: Context) {
         val alertMsg = ChatMessage(
             id = alertId,
             senderId = if (isRemote) senderWorker else app.workerId,
-            senderName = if (isRemote) "AI Safety Broadcast ($senderWorker)" else "AI Safety Broadcast (You)",
-            text = "⚠️ CRITICAL SAFETY BROADCAST: ${defectClass.uppercase()} detected (${(confidence * 100).toInt()}% confidence) by $senderWorker.",
+            senderName = if (isRemote) "Safety alert · $senderWorker" else "Safety alert · You",
+            text = "Safety alert · $defectClass flagged at ${"%.1f".format(confidence * 100)}% confidence by $senderWorker.",
             timestamp = System.currentTimeMillis(),
             isMine = !isRemote,
             isAlert = true,
             sessionId = sessionId,
-            defectReference = defectRef ?: "$defectClass (${(confidence * 100).toInt()}%)",
+            defectReference = defectRef ?: "$defectClass · ${alertId.take(8)}",
             deliveryStatus = initialStatus,
             priority = "HIGH"
         )
@@ -367,9 +377,9 @@ class ChatManager private constructor(private val context: Context) {
                 envelope.messageType == "DEFECT_REPORT" -> {
                     val m = json.optString("machineId", "Equipment")
                     val d = json.optString("defectClass", "Defect")
-                    val s = json.optString("severity", "MEDIUM")
+                    val s = json.optString("severity", "Severity unavailable")
                     val n = json.optString("notes", "")
-                    "📋 INSPECTION REPORT [$m]: $d | Severity: $s. $n".trim()
+                    "$m · $s\n${d.replace('_', ' ')}\n$n".trim()
                 }
                 else -> json.optString("message", json.optString("notes", ""))
             }
@@ -385,7 +395,7 @@ class ChatManager private constructor(private val context: Context) {
                 sessionId = json.optString("sessionId", "").takeIf { it.isNotEmpty() },
                 defectReference = json.optString("defectReference", "").takeIf { it.isNotEmpty() },
                 isVoiceNote = isVoice,
-                voiceDurationSec = json.optInt("voiceDurationSec", if (isVoice) 3 else 0),
+                voiceDurationSec = json.optInt("voiceDurationSec", 0),
                 audioFilePath = downloadedAudioPath,
                 isWorkerInDanger = envelope.messageType == "EMERGENCY_SOS",
                 distance = if (isPrivate) "DIRECT · WI-FI" else "WI-FI GW",
@@ -397,7 +407,7 @@ class ChatManager private constructor(private val context: Context) {
             if (appendUniqueMessage(msg) && (msg.isAlert || msg.isWorkerInDanger)) {
                 NotificationHelper.showEmergencyNotification(
                     context = context,
-                    title = if (msg.isWorkerInDanger) "🚨 EMERGENCY // WORKER IN DANGER (${msg.senderName})" else "🚨 BROADCAST (${msg.senderName})",
+                    title = if (msg.isWorkerInDanger) "Emergency SOS · ${msg.senderName}" else "Team broadcast · ${msg.senderName}",
                     message = msg.text,
                     isDanger = msg.isWorkerInDanger
                 )
@@ -430,7 +440,7 @@ class ChatManager private constructor(private val context: Context) {
             if (appendUniqueMessage(msg) && (msg.isAlert || msg.isWorkerInDanger)) {
                 NotificationHelper.showEmergencyNotification(
                     context = context,
-                    title = if (msg.isWorkerInDanger) "🚨 EMERGENCY // WORKER IN DANGER (${msg.senderName})" else "🚨 BROADCAST (${msg.senderName})",
+                    title = if (msg.isWorkerInDanger) "Emergency SOS · ${msg.senderName}" else "Team broadcast · ${msg.senderName}",
                     message = msg.text,
                     isDanger = msg.isWorkerInDanger
                 )

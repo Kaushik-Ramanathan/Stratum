@@ -177,7 +177,7 @@ class AlertManager private constructor(private val context: Context) {
 
         android.widget.Toast.makeText(
             context,
-            "🚨 Emergency SOS canceled — False alarm",
+            "Emergency SOS canceled",
             android.widget.Toast.LENGTH_SHORT
         ).show()
     }
@@ -218,8 +218,8 @@ class AlertManager private constructor(private val context: Context) {
         locationTracker.refreshLocation()
         val loc = locationTracker.currentSnapshot()
         val alert = HazardAlert(
-            title = "⚠️ CRITICAL DEFECT DETECTED",
-            message = "${criticalDetection.className.uppercase()} detected with ${(criticalDetection.confidence * 100).toInt()}% confidence! Immediate inspection required.",
+            title = "Stratum · Safety alert",
+            message = "${criticalDetection.className} flagged at ${"%.1f".format(criticalDetection.confidence * 100)}% confidence. Inspect immediately.",
             severity = AlertSeverity.CRITICAL_HAZARD,
             detection = criticalDetection,
             defectClass = criticalDetection.className,
@@ -267,7 +267,7 @@ class AlertManager private constructor(private val context: Context) {
         val loc = locationTracker.currentSnapshot()
         val effectiveLocation = location.trim().ifBlank { loc.formattedLabel("GPS unavailable") }
         val alert = HazardAlert(
-            title = "🚨 EMERGENCY // WORKER IN DANGER",
+            title = "Emergency SOS · Worker in danger",
             message = "DISTRESS SIGNAL: $workerName reported IN DANGER at $effectiveLocation! $notes",
             severity = AlertSeverity.CRITICAL_HAZARD,
             defectClass = "WORKER IN DANGER",
@@ -431,9 +431,9 @@ class AlertManager private constructor(private val context: Context) {
                 defectClass.contains("DANGER", ignoreCase = true)
 
             val remoteTitle = if (isWorkerInDanger) {
-                "🚨 EMERGENCY // WORKER IN DANGER ($senderWorkerId)"
+                "Emergency SOS · $senderWorkerId"
             } else {
-                "🚨 CRITICAL GATEWAY ALERT (From $senderWorkerId)"
+                "Safety alert · $senderWorkerId"
             }
 
             val remoteMessage = if (isWorkerInDanger) {

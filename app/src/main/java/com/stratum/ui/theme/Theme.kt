@@ -1,110 +1,73 @@
 package com.stratum.ui.theme
 
 import android.app.Activity
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.Typography
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 
-private val DarkColorScheme = darkColorScheme(
-    primary = SuccessGreen,
-    onPrimary = Color(0xFF0F172A),
-    primaryContainer = Color(0xFF065F46),
-    onPrimaryContainer = Color(0xFFD1FAE5),
-    secondary = WarningAmber,
-    onSecondary = Color(0xFF0F172A),
-    secondaryContainer = Color(0xFF78350F),
-    onSecondaryContainer = Color(0xFFFEF3C7),
-    tertiary = SuccessGreen,
-    error = DangerRed,
-    background = NeutralBg,
-    surface = NeutralCard,
-    surfaceVariant = Color(0xFF1E293B),
-    onBackground = NeutralText,
-    onSurface = NeutralText,
-    onSurfaceVariant = NeutralMuted
+private val scheme = darkColorScheme(
+    primary = Action, onPrimary = Workspace, primaryContainer = Selection, onPrimaryContainer = Action,
+    secondary = Signal, onSecondary = Workspace, secondaryContainer = Workspace, onSecondaryContainer = Ink,
+    tertiary = Violet, onTertiary = Workspace,
+    background = Workspace, onBackground = Ink, surface = Panel, onSurface = Ink,
+    surfaceVariant = Panel, onSurfaceVariant = Steel, surfaceTint = Panel,
+    outline = ControlEdge, outlineVariant = Line, error = Danger, onError = Workspace,
+    errorContainer = DangerFill, onErrorContainer = Danger
 )
 
-private val LightColorScheme = DarkColorScheme // Outdoor contrast requires unified high-contrast dark theme
+private fun type(size: Int, height: Int, weight: FontWeight = FontWeight.Normal) =
+    TextStyle(fontSize = size.sp, lineHeight = height.sp, fontWeight = weight, fontFeatureSettings = "tnum")
 
-// Stratum Typography: One typeface family, two weights only (Normal & Medium).
-// Minimum body text size: 15sp. Minimum any-text size: 12sp.
-private val AppTypography = Typography(
-    headlineLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 24.sp
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 20.sp
-    ),
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 18.sp
-    ),
-    titleMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 16.sp
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 15.sp // Strict min 15sp body text rule
-    ),
-    labelLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 15.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp // Strict min 12sp any-text rule
+private val typography = Typography(
+    headlineMedium = type(28, 34, FontWeight.Bold).copy(letterSpacing = (-0.65).sp),
+    headlineSmall = type(22, 28, FontWeight.Bold).copy(letterSpacing = (-0.55).sp),
+    titleLarge = type(19, 25, FontWeight.Bold),
+    titleMedium = type(16, 22, FontWeight.SemiBold),
+    titleSmall = type(14, 20, FontWeight.SemiBold),
+    bodyLarge = type(16, 23),
+    bodyMedium = type(15, 21),
+    bodySmall = type(13, 18),
+    labelLarge = type(15, 20, FontWeight.SemiBold),
+    labelMedium = type(13, 18, FontWeight.SemiBold),
+    labelSmall = type(12, 16, FontWeight.Medium).copy(
+        fontFamily = FontFamily.Monospace, letterSpacing = 0.6.sp
     )
 )
 
 @Composable
-fun StratumTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit
-) {
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-
+fun StratumTheme(content: @Composable () -> Unit) {
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            window.statusBarColor = android.graphics.Color.BLACK
-            window.navigationBarColor = android.graphics.Color.BLACK
-            val insetsController = WindowCompat.getInsetsController(window, view)
-            insetsController.isAppearanceLightStatusBars = false
-            insetsController.isAppearanceLightNavigationBars = false
+            window.statusBarColor = androidx.compose.ui.graphics.Color.Transparent.toArgb()
+            window.navigationBarColor = Workspace.toArgb()
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = false
+                isAppearanceLightNavigationBars = false
+            }
         }
     }
-
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = AppTypography,
-        content = content
+        colorScheme = scheme,
+        typography = typography,
+        shapes = Shapes(
+            extraSmall = RoundedCornerShape(9.dp),
+            small = RoundedCornerShape(14.dp),
+            medium = RoundedCornerShape(16.dp),
+            large = RoundedCornerShape(20.dp),
+            extraLarge = RoundedCornerShape(24.dp)
+        ),
+        content = { CompositionLocalProvider(LocalContentColor provides Ink, content = content) }
     )
 }

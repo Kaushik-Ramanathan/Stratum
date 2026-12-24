@@ -30,6 +30,9 @@ interface CorrectionDao {
     @Query("SELECT COUNT(*) FROM corrections WHERE usedInTraining = 0")
     suspend fun getUnusedCorrectionCount(): Int
 
+    @Query("SELECT COUNT(*) FROM corrections WHERE usedInTraining = 0")
+    fun observeUnusedCount(): Flow<Int>
+
     @Query("UPDATE corrections SET usedInTraining = 1 WHERE usedInTraining = 0")
     suspend fun markCorrectionsAsUsed()
 
