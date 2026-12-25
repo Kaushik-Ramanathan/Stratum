@@ -80,6 +80,8 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$cameraVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraVersion")
     implementation("androidx.camera:camera-view:$cameraVersion")
+    // Use CameraX's existing EXIF runtime for gallery orientation on Android 8.
+    implementation("androidx.exifinterface:exifinterface:1.3.2")
 
     // --- TensorFlow Lite ---
     implementation("org.tensorflow:tensorflow-lite:2.16.1")

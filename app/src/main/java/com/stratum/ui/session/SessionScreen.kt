@@ -4,7 +4,11 @@ import android.widget.Toast
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import com.stratum.navigation.Routes
+import com.stratum.transport.ConnectivityState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -13,10 +17,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -36,7 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 @Composable
-fun SessionScreen(onInspect: () -> Unit) {
+fun SessionScreen(onInspect: () -> Unit, onSync: () -> Unit, team: @Composable () -> Unit) {
     val context = LocalContext.current
     val app = StratumApp.instance
     val db = remember { StratumDatabase.getInstance(app, app.deviceId) }
@@ -96,45 +96,84 @@ fun SessionScreen(onInspect: () -> Unit) {
         }
     }
 
-    val records = sessions
-    val active = records?.firstOrNull { it.endTime == null }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = Gutter, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        item {
-            InspectionBanner(active, onInspect)
-            Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Sessions", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                TextButton(onClick = ::newSession, contentPadding = PaddingValues(horizontal = 4.dp)) {
-                    Icon(Icons.Outlined.Add, null, Modifier.size(18.dp))
-                    Text(" New session", style = MaterialTheme.typography.labelMedium)
+    val list = rememberLazyListState()
+    OnTabReselected(Routes.HOME) { list.animateScrollToItem(0) }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    val records = remember(sessions, query) {
+        if (query.isBlank()) sessions else sessions?.filter { row ->
+            listOfNotNull(row.workerId, row.id, row.locationName, row.notes,
+                dateFormat.format(Date(row.startTime)), if (row.endTime == null) "Active" else "Closed",
+                if (row.exported) "Exported" else null).any { it.contains(query.trim(), ignoreCase = true) }
+        }
+    }
+    val pending by syncManager.pendingQueueCount.collectAsState()
+    val network by syncManager.connectivityState.collectAsState()
+    val connection = when (network) {
+        ConnectivityState.CONNECTED -> "Connected"
+        ConnectivityState.LIMITED_CONNECTIVITY -> "Limited"
+        ConnectivityState.OFFLINE -> "Offline"
+    }
+    val newButton: @Composable () -> Unit = {
+        TextButton(onClick = ::newSession, enabled = canEdit) {
+            Icon(Icons.Outlined.Add, null, Modifier.size(17.dp))
+            Text(" New session", style = MaterialTheme.typography.labelMedium)
+        }
+    }
+    LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = list, flingBehavior = smoothFling(),
+        contentPadding = PaddingValues(start = Gutter, top = 4.dp, end = Gutter, bottom = Gap),
+        verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item("heading") {
+            PageHeading("Stratum", "Field Inspection") {
+                RoundTool(if (searching) Icons.Outlined.Close else Icons.Outlined.Search,
+                    if (searching) "Close search" else "Search sessions") {
+                    searching = !searching
+                    query = ""
                 }
+            }
+            Spacer(Modifier.height(21.dp))
+            if (searching) {
+                val focus = remember { FocusRequester() }
+                Entry("Search sessions", query, Modifier.focusRequester(focus)) { query = it }
+                LaunchedEffect(Unit) { focus.requestFocus() }
+            } else {
+                team()
+                Spacer(Modifier.height(21.dp))
+                InspectionBanner(onInspect)
             }
             if (isExporting) Loading("Preparing report…")
             if (isDeleting) Loading("Deleting session…")
         }
         when {
             records == null -> item { Loading("Loading sessions…") }
-            records.isEmpty() -> item {
-                EmptyState("No sessions yet", "Your first photo starts a session.")
+            records.isEmpty() -> item("empty") {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Detail(if (query.isBlank()) "No sessions yet" else "No matching sessions", Modifier.weight(1f))
+                    if (!searching) newButton()
+                }
             }
             else -> items(records, key = { it.id }) { session ->
                 val open = session.id == selectedId
-                Column(Modifier.fillMaxWidth().darkRow(open)) {
+                Column(Modifier.fillMaxWidth().scrollEntry(list, session.id).darkRow(open)) {
+                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 4.dp)
+                        .heightIn(min = Touch), verticalAlignment = Alignment.CenterVertically) {
+                        Detail(when {
+                            session.endTime == null -> "Active Session"
+                            session.exported -> "Exported Session"
+                            else -> "Closed Session"
+                        }, Modifier.weight(1f))
+                        if (records.first().id == session.id && !searching) newButton()
+                    }
                     Row(Modifier.fillMaxWidth().clickable(onClickLabel = if (open) "Hide details" else "Session actions") {
                         selectedId = if (open) null else session.id
-                    }.padding(horizontal = 14.dp, vertical = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        RowSymbol(Icons.Outlined.FolderOpen, if (session.endTime == null) Action else Signal)
-                        Column(Modifier.weight(1f).padding(horizontal = 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(dateFormat.format(Date(session.startTime)), style = MaterialTheme.typography.titleSmall)
+                    }.padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(dateFormat.format(Date(session.startTime)), style = MaterialTheme.typography.titleMedium)
                             Detail("${countLabel(session.imageCount, "image")}  ·  ${countLabel(session.detectionCount, "finding")}")
                         }
-                        if (session.endTime == null) Detail("Active", color = Success)
-                        else if (session.exported) Detail("Exported")
-                        ExpandArrow(open, Modifier.padding(start = 4.dp))
+                        ExpandArrow(open)
                     }
-                    Reveal(open) {
+                    Reveal(open, onRevealed = { list.revealActions(session.id) }) {
                         Column(Modifier.fillMaxWidth().padding(horizontal = Gutter).padding(bottom = Gap),
                             verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Detail("${session.workerId}  ·  ${session.id.take(8)}  ·  ${countLabel(session.correctionCount, "correction")}")
@@ -158,6 +197,13 @@ fun SessionScreen(onInspect: () -> Unit) {
                         }
                     }
                 }
+            }
+        }
+        if (!searching) item("gateway") {
+            Column(Modifier.fillMaxWidth().scrollEntry(list, "gateway").inspectionPanel()
+                .clickable(onClick = onSync).padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Local Gateway", style = MaterialTheme.typography.titleMedium)
+                Detail(if (pending > 0) "$pending queued  ·  $connection" else "$connection  ·  Nothing queued")
             }
         }
     }
@@ -187,75 +233,23 @@ fun SessionScreen(onInspect: () -> Unit) {
 }
 
 @Composable
-private fun InspectionBanner(active: SessionEntity?, inspect: () -> Unit) {
+private fun InspectionBanner(inspect: () -> Unit) {
     val touches = remember { MutableInteractionSource() }
-    Row(Modifier.fillMaxWidth().pressScale(touches).inspectionPanel()
-        .drawWithCache {
-            val light = Brush.radialGradient(
-                listOf(Signal.copy(alpha = .16f), Color.Transparent),
-                center = Offset(size.width * .82f, size.height * .46f), radius = size.height * .72f
-            )
-            val pitch = 13.dp.toPx()
-            val grid = Path().apply {
-                var x = size.width - pitch
-                while (x > size.width * .6f) {
-                    var y = pitch
-                    while (y < size.height - pitch / 2) {
-                        moveTo(x, y)
-                        lineTo(x + 1.dp.toPx(), y)
-                        y += pitch
-                    }
-                    x -= pitch
-                }
-            }
-            onDrawBehind {
-                drawRect(light)
-                drawPath(grid, Signal.copy(alpha = .22f), style = Stroke(1.dp.toPx()))
-            }
-        }
+    Column(Modifier.fillMaxWidth().heightIn(min = 154.dp).pressScale(touches).inspectionPanel()
         .clickable(interactionSource = touches, indication = LocalIndication.current,
             onClickLabel = "Open camera", onClick = inspect)
-        .padding(start = 20.dp, top = 22.dp, end = 12.dp, bottom = 22.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(if (active == null) "ON THIS DEVICE" else "CURRENT SESSION",
-                style = MaterialTheme.typography.labelSmall, color = Signal)
-            Text(if (active == null) "New inspection" else countLabel(active.imageCount, "image"),
-                Modifier.padding(top = 5.dp), color = Ink,
-                style = MaterialTheme.typography.headlineMedium.copy(fontSize = 25.sp))
-            Spacer(Modifier.height(24.dp))
-            Row(Modifier.background(Action, CircleShape).heightIn(min = Touch).padding(horizontal = 18.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                Text(if (active == null) "Open camera" else "Continue", style = MaterialTheme.typography.labelLarge, color = Workspace)
-                Icon(Icons.Outlined.NorthEast, null, Modifier.size(18.dp), tint = Workspace)
+        .padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Text("Start Inspection", style = MaterialTheme.typography.titleLarge)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.background(Selection, CircleShape).padding(horizontal = 10.dp, vertical = 7.dp),
+                horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(15.dp), tint = Signal)
+                Text("Quick Scan", color = Signal, style = MaterialTheme.typography.labelSmall)
             }
-        }
-        ScanMark(Modifier.fillMaxWidth(.29f).aspectRatio(1f))
-    }
-}
-
-// A viewfinder around Stratum's three inspection layers.
-@Composable
-private fun ScanMark(modifier: Modifier) {
-    Canvas(modifier) {
-        val u = size.minDimension / 100f
-        val edges = listOf(Action, Signal, Violet)
-        for (i in 2 downTo 0) {
-            val edge = edges[i]
-            val y = (32 + i * 15) * u
-            val layer = Path().apply {
-                moveTo(12*u, y); lineTo(50*u, y-17*u); lineTo(88*u, y)
-                lineTo(50*u, y+17*u); close()
+            Spacer(Modifier.weight(1f))
+            Box(Modifier.size(36.dp).background(Raised, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Icons.Outlined.PhotoCamera, null, Modifier.size(19.dp))
             }
-            drawPath(layer, Brush.linearGradient(
-                listOf(edge, edge.copy(alpha = .22f).compositeOver(Field), Field),
-                Offset(32*u, y-14*u), Offset(56*u, y+24*u)))
-            drawPath(layer, edge, style = Stroke(1.35f*u))
-        }
-        for (x in listOf(1,-1)) for (y in listOf(1,-1)) {
-            val corner = Offset((50 + x*43)*u, (48 + y*40)*u)
-            drawLine(Signal, corner, corner - Offset(13*u*x, 0f), 1.7f*u)
-            drawLine(Signal, corner, corner - Offset(0f, 13*u*y), 1.7f*u)
         }
     }
 }

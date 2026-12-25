@@ -7,6 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.clip
+import com.stratum.navigation.Routes
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -20,7 +22,9 @@ import com.stratum.ui.theme.*
 fun ColumnScope.PhotoReview(controlsHeight: Dp, content: @Composable ColumnScope.(Dp) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
         val photoHeight = (maxHeight - controlsHeight).coerceIn(180.dp, 580.dp)
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+        val scroll = rememberScrollState()
+        OnTabReselected(Routes.CAMERA) { scroll.animateScrollTo(0) }
+        Column(Modifier.fillMaxWidth().smoothScroll(scroll)) {
             content(photoHeight)
         }
     }
@@ -29,7 +33,7 @@ fun ColumnScope.PhotoReview(controlsHeight: Dp, content: @Composable ColumnScope
 /** Give the photo, heatmap and touch layer exactly the same bounds. */
 @Composable
 fun InspectionFrame(bitmap: Bitmap, modifier: Modifier, overlay: @Composable BoxScope.() -> Unit = {}) {
-    Box(modifier.background(Viewfinder), contentAlignment = Alignment.Center) {
+    Box(modifier.padding(horizontal = Gutter).clip(CardShape).background(Viewfinder).border(1.dp, Line, CardShape), contentAlignment = Alignment.Center) {
         Box(Modifier.aspectRatio(bitmap.width.toFloat() / bitmap.height)) {
             Image(bitmap.asImageBitmap(), "Inspection photo", Modifier.fillMaxSize())
             overlay()

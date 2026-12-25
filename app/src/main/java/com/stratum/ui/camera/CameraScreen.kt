@@ -1,6 +1,25 @@
 package com.stratum.ui.camera
 
 import android.content.Context
+import android.content.ActivityNotFoundException
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
+import android.graphics.Matrix
+import androidx.exifinterface.media.ExifInterface
+import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.graphics.RectF
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -76,11 +95,36 @@ fun CameraScreen(onBack: () -> Unit, cameraViewModel: CameraViewModel = viewMode
         }
     }
 
+    val scope = rememberCoroutineScope()
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) scope.launch {
+            capturing = true
+            try {
+                val image = withContext(Dispatchers.IO) { loadInspectionImage(context, uri) }
+                manual = false
+                cameraViewModel.processFrame(image)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                Toast.makeText(context, "Couldn’t open that image. Try another photo.", Toast.LENGTH_LONG).show()
+            } finally {
+                capturing = false
+            }
+        }
+    }
+    val openGallery: () -> Unit = {
+        try {
+            picker.launch("image/*")
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, "No image picker is available.", Toast.LENGTH_LONG).show()
+        }
+    }
+
     var info by remember { mutableStateOf(false) }
     if (info) AlertDialog(onDismissRequest = { info = false },
         title = { Text("Inspection details") },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Gap)) {
+            Column(Modifier.smoothScroll(), verticalArrangement = Arrangement.spacedBy(Gap)) {
                 GatewayStatus(connectivityState)
                 Detail("$pendingQueueCount queued")
                 batteryPercent?.let { Detail("Battery $it%") }
@@ -96,23 +140,31 @@ fun CameraScreen(onBack: () -> Unit, cameraViewModel: CameraViewModel = viewMode
             }
         }, confirmButton = { TextButton(onClick = { info = false }) { Text("Done") } })
 
-    Column(Modifier.fillMaxSize().navigationBarsPadding()) {
-        WorkspaceHeader(if (bitmap == null) "Inspect" else "Inspection result", onBack,
-            if (uiState.isDemoMode) "Demo mode" else null) {
-            RoundTool(Icons.Outlined.Info, "Inspection details") { info = true }
+    val subtitle = when {
+        uiState.isDemoMode -> "Demo mode"
+        uiState.currentSession != null -> "Session " + uiState.currentSession!!.id.take(8)
+        else -> "Quick Scan"
+    }
+    Column(Modifier.fillMaxSize()) {
+        if (bitmap != null || !cameraPermission.status.isGranted) {
+            InspectionHeader(if (bitmap == null) "Inspect" else "Inspection result", subtitle, onBack, { info = true })
         }
         when {
             bitmap == null && !cameraPermission.status.isGranted -> {
-                EmptyState("Camera access required", "Allow Stratum to photograph the equipment surface.")
-                Primary("Allow camera", Modifier.padding(horizontal = Gutter).fillMaxWidth()) {
-                    cameraPermission.launchPermissionRequest()
+                Column(Modifier.smoothScroll()) {
+                    EmptyState("Camera access required", "Allow Stratum to photograph the equipment surface.")
+                    Primary("Allow camera", Modifier.padding(horizontal = Gutter).fillMaxWidth()) {
+                        cameraPermission.launchPermissionRequest()
+                    }
+                    TextButton(onClick = {
+                        val uri = android.net.Uri.parse("package:${context.packageName}")
+                        context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri))
+                    }, modifier = Modifier.padding(horizontal = Gap)) { Text("Open app settings") }
+                    Secondary("Gallery", Modifier.padding(horizontal = Gutter).fillMaxWidth(),
+                        Icons.Outlined.PhotoLibrary, enabled = !capturing, onClick = openGallery)
                 }
-                TextButton(onClick = {
-                    val uri = android.net.Uri.parse("package:${context.packageName}")
-                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri))
-                }, modifier = Modifier.padding(horizontal = Gap)) { Text("Open app settings") }
             }
-            bitmap == null -> LiveCamera(capturing) { capture, draw ->
+            bitmap == null -> LiveCamera(capturing, subtitle, onBack, { info = true }, openGallery) { capture, draw ->
                 capturing = true
                 manual = draw
                 captureImage(context, capture, cameraViewModel) { success ->
@@ -134,12 +186,28 @@ fun CameraScreen(onBack: () -> Unit, cameraViewModel: CameraViewModel = viewMode
             }
             else -> {
                 PhotoReview(if (finding?.requiresInspection == true) 192.dp else 162.dp) { photoHeight ->
-                    InspectionFrame(bitmap, Modifier.fillMaxWidth().height(photoHeight)) {
-                        androidx.compose.animation.AnimatedVisibility(
-                            visible = uiState.saliencyEnabled, modifier = Modifier.matchParentSize(),
-                            enter = fadeIn(tween(Motion.Quick)), exit = fadeOut(tween(Motion.Quick))
-                        ) { SaliencyOverlay(uiState.saliencyBitmap) }
-                        BoundingBoxOverlay(uiState.detections, bitmap.width, bitmap.height)
+                    Box(Modifier.fillMaxWidth().height(photoHeight)) {
+                        InspectionFrame(bitmap, Modifier.fillMaxSize()) {
+                            androidx.compose.animation.AnimatedVisibility(
+                                visible = uiState.saliencyEnabled, modifier = Modifier.matchParentSize(),
+                                enter = fadeIn(tween(Motion.Quick)), exit = fadeOut(tween(Motion.Quick))
+                            ) { SaliencyOverlay(uiState.saliencyBitmap) }
+                            BoundingBoxOverlay(uiState.detections, bitmap.width, bitmap.height)
+                        }
+                        if (finding != null) {
+                            Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 30.dp, vertical = 12.dp)
+                                .background(Workspace.copy(alpha = .84f), CircleShape)
+                                .border(1.dp, Steel.copy(alpha = .35f), CircleShape)
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Box(Modifier.size(7.dp).background(if (finding.requiresInspection) Caution else Action, CircleShape))
+                                Text(finding.canonicalCategory.ifBlank { finding.className },
+                                    Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.labelSmall)
+                                Text("·  %.1f%%".format(finding.confidence * 100), style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
                     }
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                         verticalAlignment = Alignment.CenterVertically) {
@@ -229,12 +297,38 @@ private fun FindingSummary(finding: Detection) {
         Status(if (finding.requiresInspection) "Review" else
             "${severity.lowercase().replaceFirstChar { it.uppercase() }} severity", tone)
     }
-    Detail("%.1f%% confidence  ·  Risk %d/100".format(finding.confidence * 100, (finding.riskScore * 100).toInt()))
+    Detail("Risk %d/100".format((finding.riskScore * 100).toInt()))
     if (finding.requiresInspection) Text("Manual review required", color = Caution)
 }
 
 @Composable
-private fun ColumnScope.LiveCamera(capturing: Boolean, onCapture: (ImageCapture, Boolean) -> Unit) {
+private fun InspectionHeader(
+    title: String, subtitle: String, back: () -> Unit, info: () -> Unit,
+    extra: @Composable RowScope.() -> Unit = {}
+) {
+    Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 88.dp).padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center) {
+        Box(Modifier.align(Alignment.CenterStart)) {
+            ToolIcon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", back, MutedInk)
+        }
+        Column(Modifier.padding(horizontal = 84.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(title, style = MaterialTheme.typography.titleLarge,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Detail(subtitle)
+        }
+        Row(Modifier.align(Alignment.CenterEnd)) {
+            extra()
+            ToolIcon(Icons.Outlined.Info, "Inspection details", info, MutedInk)
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.LiveCamera(
+    capturing: Boolean, subtitle: String, back: () -> Unit, info: () -> Unit, gallery: () -> Unit,
+    onCapture: (ImageCapture, Boolean) -> Unit
+) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val view = remember {
@@ -272,7 +366,15 @@ private fun ColumnScope.LiveCamera(capturing: Boolean, onCapture: (ImageCapture,
             provider?.unbind(preview, capture)
         }
     }
-    Box(Modifier.weight(1f).fillMaxWidth().background(Viewfinder), contentAlignment = Alignment.Center) {
+    val ready = camera != null && !failed && !capturing
+    InspectionHeader("Inspect", subtitle, back, info) {
+        IconButton(enabled = ready, onClick = { onCapture(capture, true) }) {
+            Icon(Icons.Outlined.CropFree, "Capture and draw box", tint = if (ready) MutedInk else ControlEdge)
+        }
+    }
+    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = Gutter)
+        .clip(CardShape).background(Viewfinder).border(1.dp, ControlEdge, CardShape),
+        contentAlignment = Alignment.Center) {
         AndroidView(factory = { view }, modifier = Modifier.fillMaxSize().clipToBounds())
         if (failed) {
             Column(Modifier.background(Panel).padding(Gutter)) {
@@ -282,37 +384,76 @@ private fun ColumnScope.LiveCamera(capturing: Boolean, onCapture: (ImageCapture,
         } else if (camera == null || capturing) {
             CircularProgressIndicator(color = Action)
         } else {
-            Icon(Icons.Outlined.Add, null, Modifier.size(28.dp), tint = Color.White)
+            Canvas(Modifier.size(32.dp)) {
+                for (direction in listOf(Offset(1f, 0f), Offset(-1f, 0f), Offset(0f, 1f), Offset(0f, -1f))) {
+                    val start = center + direction * 5.dp.toPx()
+                    val end = center + direction * 15.dp.toPx()
+                    drawLine(Color.Black.copy(alpha = .32f), start, end, 2.5.dp.toPx())
+                    drawLine(Action, start, end, 1.5.dp.toPx())
+                }
+            }
         }
     }
-    val ready = camera != null && !capturing
-    Row(Modifier.fillMaxWidth().background(Viewfinder).padding(vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
-        CameraControl(if (torch) "Torch on" else "Torch", if (torch) Icons.Outlined.FlashOn else Icons.Outlined.FlashOff,
-            enabled = ready && camera?.cameraInfo?.hasFlashUnit() == true) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 22.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        CameraControl(if (torch) "Torch on" else "Torch", Modifier.weight(1f),
+            enabled = ready && camera?.cameraInfo?.hasFlashUnit() == true,
+            icon = if (torch) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff) {
             torch = !torch
             camera?.cameraControl?.enableTorch(torch)
         }
         val touches = remember { MutableInteractionSource() }
-        Surface(onClick = { onCapture(capture, false) }, enabled = ready, shape = CircleShape,
-            interactionSource = touches, modifier = Modifier.size(76.dp).pressScale(touches), color = Action, border = BorderStroke(5.dp, Selection)) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.PhotoCamera, "Capture and inspect", Modifier.size(30.dp), tint = Workspace)
-            }
+        val tint = if (ready) Action else ControlEdge
+        Box(Modifier.size(74.dp).pressScale(touches).clip(CircleShape).border(2.dp, tint, CircleShape)
+            .clickable(interactionSource = touches, indication = LocalIndication.current, enabled = ready,
+                role = androidx.compose.ui.semantics.Role.Button) { onCapture(capture, false) }
+            .padding(6.dp).background(tint, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.Camera, "Capture and inspect", Modifier.size(31.dp), tint = Workspace)
         }
-        CameraControl("Draw box", Icons.Outlined.CropFree, ready) { onCapture(capture, true) }
+        CameraControl("Gallery", Modifier.weight(1f), !capturing, click = gallery)
     }
 }
 
 @Composable
-private fun CameraControl(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
-    enabled: Boolean, click: () -> Unit) {
-    Column(Modifier.width(92.dp).clickable(enabled = enabled, onClick = click).padding(vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        val tint = if (enabled) Ink else ControlEdge
-        Icon(icon, null, tint = tint)
-        Text(label, Modifier.padding(top = 6.dp), color = tint, style = MaterialTheme.typography.labelMedium)
+private fun CameraControl(label: String, modifier: Modifier, enabled: Boolean,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null, click: () -> Unit) {
+    OutlinedButton(onClick = click, enabled = enabled, modifier = modifier.heightIn(min = Touch),
+        shape = CircleShape, border = BorderStroke(1.dp, Line), contentPadding = PaddingValues(5.dp),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = Dock, contentColor = Ink,
+            disabledContentColor = Steel, disabledContainerColor = Field)) {
+        if (icon != null) {
+            Icon(icon, null, Modifier.size(17.dp))
+            Spacer(Modifier.width(5.dp))
+        }
+        Text(label, style = MaterialTheme.typography.labelLarge)
     }
+}
+
+// Decode into software memory for pixel access, bounding the size before allocation.
+private fun loadInspectionImage(context: Context, uri: Uri): Bitmap {
+    val resolver = context.contentResolver
+    val limit = 2048
+    if (Build.VERSION.SDK_INT >= 28) {
+        return ImageDecoder.decodeBitmap(ImageDecoder.createSource(resolver, uri)) { decoder, info, _ ->
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            val scale = limit.toFloat() / maxOf(info.size.width, info.size.height)
+            if (scale < 1f) decoder.setTargetSize(
+                (info.size.width * scale).toInt().coerceAtLeast(1), (info.size.height * scale).toInt().coerceAtLeast(1))
+        }
+    }
+    val options = BitmapFactory.Options().apply { inJustDecodeBounds = true; inSampleSize = 1 }
+    resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+    while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > limit) {
+        options.inSampleSize *= 2
+    }
+    options.inJustDecodeBounds = false
+    val image = checkNotNull(resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) })
+    val exif = resolver.openInputStream(uri)?.use { ExifInterface(it) } ?: return image
+    val transform = Matrix().apply {
+        if (exif.isFlipped) setScale(-1f, 1f)
+        postRotate(exif.rotationDegrees.toFloat())
+    }
+    return Bitmap.createBitmap(image, 0, 0, image.width, image.height, transform, true)
 }
 
 private fun captureImage(

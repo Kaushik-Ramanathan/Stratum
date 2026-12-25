@@ -3,6 +3,7 @@ package com.stratum.ui.training
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -107,6 +108,7 @@ fun TrainingScreen(onBack: () -> Unit) {
         }
     }
 
+    val list = rememberLazyListState()
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {
         WorkspaceHeader("Model adapter", onBack, "Experimental · v$adapterVersion") {
             Icon(if (isGatewayConnected) Icons.Outlined.Wifi else Icons.Outlined.WifiOff,
@@ -114,7 +116,7 @@ fun TrainingScreen(onBack: () -> Unit) {
         }
         if (!loaded) {
             Loading("Reading checkpoints…")
-        } else LazyColumn {
+        } else LazyColumn(state = list, flingBehavior = smoothFling()) {
             item {
                 Column(Modifier.padding(horizontal = Gutter).fillMaxWidth().inspectionPanel().padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(Gap)) {
@@ -134,7 +136,7 @@ fun TrainingScreen(onBack: () -> Unit) {
                 if (checkpoints.isNotEmpty()) SectionTitle("Checkpoints")
             }
             items(checkpoints, key = { it.id }) { cp ->
-                Row(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 4.dp).darkRow().padding(16.dp),
+                Row(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 6.dp).scrollEntry(list, cp.id).darkRow().padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(end = Gap)) {
                         Text("Version ${cp.version}", style = MaterialTheme.typography.titleMedium)

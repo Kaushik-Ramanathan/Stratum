@@ -4,6 +4,9 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.stratum.navigation.Routes
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -42,59 +45,77 @@ fun CorrectionHistoryScreen(onAdapt: () -> Unit) {
 
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     val filters = listOf("ALL" to "All", "PENDING" to "Pending", "FP" to "False alarms", "FN" to "Missed / adjusted")
-    Column(Modifier.fillMaxSize()) {
-        WorkspaceHeader("Corrections") {
-            TextButton(onClick = onAdapt) {
-                Icon(Icons.Outlined.Tune, null, Modifier.size(18.dp))
-                Text(" Adapter")
+    val list = rememberLazyListState()
+    OnTabReselected(Routes.CORRECTION_HISTORY) { list.animateScrollToItem(0) }
+    LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = list, flingBehavior = smoothFling(),
+        contentPadding = PaddingValues(horizontal = Gutter, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item("heading") {
+            PageHeading("Corrections", "Human Feedback") {
+                RoundTool(Icons.Outlined.Settings, "Model adapter", onAdapt)
             }
+            Spacer(Modifier.height(8.dp))
         }
-        if (corrections.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState())
-            .padding(horizontal = Gutter, vertical = Gap), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            filters.forEach { (key, label) ->
-                Choice(if (key == "PENDING" && unusedCount > 0) "$label · $unusedCount" else label,
-                    selectedFilter == key, Modifier.widthIn(min = 58.dp)) { selectedFilter = key }
+        if (corrections.isNotEmpty()) item("filters") {
+            Row(Modifier.horizontalScroll(rememberScrollState(), flingBehavior = smoothFling()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                filters.forEach { (key, label) ->
+                    Choice(if (key == "PENDING" && unusedCount > 0) "$label · $unusedCount" else label,
+                        selectedFilter == key, Modifier.widthIn(min = 58.dp)) {
+                        selectedFilter = key
+                        openId = null
+                        scope.launch { list.animateScrollToItem(0) }
+                    }
+                }
             }
         }
         when {
-            loaded == null -> Loading("Loading corrections…")
-            corrections.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            loaded == null -> item { Loading("Loading corrections…") }
+            corrections.isEmpty() -> item {
                 BlankSlate(Icons.Outlined.EditNote, "No corrections yet", "Edits to inspection results appear here.")
             }
-            filteredCorrections.isEmpty() -> EmptyState("No matches", "Choose another filter.")
-            else -> LazyColumn(contentPadding = PaddingValues(horizontal = Gutter, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(filteredCorrections, key = { it.id }) { correction ->
-                    val open = openId == correction.id
-                    Column(Modifier.fillMaxWidth().darkRow(open)) {
-                        Row(Modifier.fillMaxWidth().clickable { openId = if (open) null else correction.id }
-                            .padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                            RowSymbol(Icons.Outlined.EditNote)
-                            Column(Modifier.weight(1f).padding(horizontal = Gap)) {
-                                Text(correction.correctedClass ?: correction.originalClass,
-                                    style = MaterialTheme.typography.titleMedium)
-                                Detail(dateFormat.format(Date(correction.timestamp)))
-                            }
-                            if (!correction.usedInTraining) Detail("Pending", color = Caution)
-                            ExpandArrow(open)
+            filteredCorrections.isEmpty() -> item { EmptyState("No matches", "Choose another filter.") }
+            else -> items(filteredCorrections, key = { it.id }) { correction ->
+                val open = openId == correction.id
+                Column(Modifier.fillMaxWidth().scrollEntry(list, correction.id).darkRow(open)) {
+                    Column(Modifier.fillMaxWidth().clickable {
+                        openId = if (open) null else correction.id
+                    }
+                        .padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Detail("Log #${correction.id.take(6)}  ·  ")
+                            Detail(if (correction.usedInTraining) "Trained" else "Logged", color = Signal)
                         }
-                        Reveal(open) {
-                            Row(Modifier.padding(start = 16.dp, end = 4.dp, bottom = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(when (correction.correctionType) {
-                                        "FP" -> "False positive"
-                                        "FN" -> "Missed defect"
-                                        "RECLASSIFY" -> "Reclassified"
-                                        else -> "Bounds adjusted"
-                                    }, style = MaterialTheme.typography.titleSmall)
-                                    Detail("Session ${correction.sessionId.take(8)}")
-                                    if (correction.latitude != null && correction.longitude != null)
-                                        Detail("GPS %.4f, %.4f".format(Locale.US, correction.latitude, correction.longitude))
-                                    if (correction.usedInTraining) Detail("Used for training", color = Success)
-                                }
-                                ToolIcon(Icons.Outlined.DeleteOutline, "Delete correction", { deleting = correction }, Danger)
+                        Row(verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            val original = correction.originalClass.removePrefix("REQUIRES_INSPECTION (").removeSuffix(")")
+                            val corrected = correction.correctedClass
+                            Text(original, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
+                            if (corrected != null && original != corrected) {
+                                Icon(Icons.AutoMirrored.Outlined.ArrowForward, "changed to",
+                                    Modifier.size(18.dp), tint = Action)
+                                Text(corrected, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
                             }
+                        }
+                        Detail("Corrected by " + if (correction.workerId == app.workerId) "you" else correction.workerId)
+                    }
+                    Reveal(open, onRevealed = { list.revealActions(correction.id) }) {
+                        Row(Modifier.padding(start = 16.dp, end = 4.dp, bottom = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Detail(dateFormat.format(Date(correction.timestamp)))
+                                Text(when (correction.correctionType) {
+                                    "FP" -> "False positive"
+                                    "FN" -> "Missed defect"
+                                    "RECLASSIFY" -> "Reclassified"
+                                    else -> "Bounds adjusted"
+                                }, style = MaterialTheme.typography.titleSmall)
+                                Detail("Session ${correction.sessionId.take(8)}")
+                                if (correction.latitude != null && correction.longitude != null)
+                                    Detail("GPS %.4f, %.4f".format(Locale.US, correction.latitude, correction.longitude))
+                                if (correction.usedInTraining) Detail("Used for training", color = Success)
+                            }
+                            ToolIcon(Icons.Outlined.DeleteOutline, "Delete correction", { deleting = correction }, Danger)
                         }
                     }
                 }

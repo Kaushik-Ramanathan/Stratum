@@ -17,14 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -32,12 +25,10 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.stratum.transport.ConnectivityState
 
-val Gutter = 22.dp
+val Gutter = 18.dp
 val Gap = 12.dp
 val Touch = 48.dp
 
@@ -91,7 +82,7 @@ fun Primary(
     val touches = remember { MutableInteractionSource() }
     Button(
         onClick, modifier.pressScale(touches).heightIn(min = 52.dp), enabled = enabled && !busy,
-        interactionSource = touches, shape = CircleShape, contentPadding = PaddingValues(12.dp, 10.dp),
+        interactionSource = touches, shape = MaterialTheme.shapes.small, contentPadding = PaddingValues(12.dp, 10.dp),
         colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Workspace,
             disabledContainerColor = Line, disabledContentColor = Steel)
     ) {
@@ -110,8 +101,8 @@ fun Secondary(
     val touches = remember { MutableInteractionSource() }
     OutlinedButton(
         onClick, modifier.pressScale(touches).heightIn(min = Touch), enabled = enabled,
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = color, containerColor = Panel),
-        interactionSource = touches, shape = CircleShape, contentPadding = PaddingValues(8.dp, 10.dp),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = color, containerColor = Raised),
+        interactionSource = touches, shape = MaterialTheme.shapes.small, contentPadding = PaddingValues(8.dp, 10.dp),
         border = BorderStroke(1.dp, Line)
     ) {
         if (icon != null) {
@@ -240,7 +231,7 @@ fun Loading(label: String) {
 
 @Composable
 fun Choice(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val shape = CircleShape
+    val shape = MaterialTheme.shapes.small
     val fill by animateColorAsState(if (selected) Action else Panel, tween(Motion.Quick), label = "Choice fill")
     val text by animateColorAsState(if (selected) Workspace else Ink, tween(Motion.Quick), label = "Choice text")
     Box(modifier.heightIn(min = Touch).background(fill, shape)
@@ -259,59 +250,21 @@ fun ConfirmAction(title: String, detail: String, action: String, onDismiss: () -
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } })
 }
 
-// The light falls behind the content so controls always have a solid, high-contrast surface.
-fun Modifier.ambientSurface() = background(Workspace).drawWithCache {
-    val top = Brush.radialGradient(
-        0f to Color(0xFF292052), .55f to Color(0xFF0A1120), 1f to Workspace,
-        center = Offset(size.width, -20.dp.toPx()), radius = 238.dp.toPx()
-    )
-    val reflection = Brush.radialGradient(
-        listOf(Signal.copy(alpha = .13f), Color.Transparent),
-        center = Offset(size.width * .56f, -12.dp.toPx()), radius = 151.dp.toPx()
-    )
-    onDrawBehind {
-        drawRect(top)
-        drawRect(reflection)
-    }
-}
+fun Modifier.ambientSurface() = background(Workspace)
 
-// Clip opposing corners on the main panel. Lists and controls keep their softer outlines.
-private object PanelShape : Shape {
-    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val w = size.width
-        val h = size.height
-        val r = minOf(with(density) { 17.dp.toPx() }, size.minDimension / 2)
-        return Outline.Generic(Path().apply {
-            moveTo(r, 0f)
-            lineTo(w - r, 0f)
-            lineTo(w, r)
-            lineTo(w, h - r)
-            quadraticBezierTo(w, h, w - r, h)
-            lineTo(r, h)
-            lineTo(0f, h - r)
-            lineTo(0f, r)
-            quadraticBezierTo(0f, 0f, r, 0f)
-            close()
-        })
-    }
-}
+val CardShape = RoundedCornerShape(23.dp)
 
-fun Modifier.inspectionPanel() = clip(PanelShape)
-    .background(Brush.linearGradient(listOf(Color(0xFF0B191B), Field, Color(0xFF0B0D18))))
-    .border(1.dp, Brush.linearGradient(
-        0f to Signal.copy(alpha = .55f), .35f to Line, .74f to Line, 1f to Violet.copy(alpha = .6f)
-    ), PanelShape)
+fun Modifier.inspectionPanel() = clip(CardShape).background(Panel).border(1.dp, Line, CardShape)
 
-fun Modifier.darkRow(expanded: Boolean = false) = clip(RoundedCornerShape(14.dp)).background(Field)
-    .border(1.dp, if (expanded) Signal.copy(alpha = .5f) else Line, RoundedCornerShape(14.dp))
+fun Modifier.darkRow(expanded: Boolean = false) = clip(CardShape).background(Panel)
+    .border(1.dp, if (expanded) ControlEdge else Line, CardShape)
 
 @Composable
 fun RoundTool(icon: ImageVector, label: String, action: () -> Unit) {
-    IconButton(action, Modifier.size(Touch)) {
-        Box(Modifier.size(38.dp).background(Ink.copy(alpha = .12f), CircleShape)
-            .border(1.dp, Ink.copy(alpha = .12f), CircleShape), contentAlignment = Alignment.Center) {
-            Icon(icon, label, Modifier.size(20.dp), tint = Ink)
-        }
+    val touches = remember { MutableInteractionSource() }
+    IconButton(action, Modifier.size(50.dp).pressScale(touches).background(Raised, CircleShape)
+        .border(1.dp, ControlEdge, CircleShape), interactionSource = touches) {
+        Icon(icon, label, Modifier.size(23.dp), tint = MutedInk)
     }
 }
 

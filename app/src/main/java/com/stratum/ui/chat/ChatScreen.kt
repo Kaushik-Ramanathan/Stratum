@@ -5,6 +5,11 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.graphics.SolidColor
+import com.stratum.navigation.Routes
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -30,7 +35,7 @@ import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalPermissionsApi::class, ExperimentalLayoutApi::class)
 @Composable
-fun ChatScreen(onInspect: () -> Unit) {
+fun ChatScreen(onBack: () -> Unit, onInspect: () -> Unit) {
     val context = LocalContext.current
     val chatManager = remember { ChatManager.getInstance(context) }
     val syncManager = remember { SyncManager.getInstance(context) }
@@ -100,106 +105,137 @@ fun ChatScreen(onInspect: () -> Unit) {
         }
     }
 
-    // Auto-scroll on new messages or when keyboard appears
-    LaunchedEffect(messages.size, isImeOpen) {
+    // Preserve a reader's position when older messages are visible.
+    OnTabReselected(Routes.CHAT) {
+        if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
+    }
+    LaunchedEffect(messages.lastOrNull()?.id, isImeOpen) {
         if (messages.isNotEmpty()) {
-            delay(100)
-            listState.animateScrollToItem(messages.size - 1)
+            val lastVisible = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index
+            if (lastVisible == null || lastVisible >= messages.lastIndex - 1 ||
+                messages.last().isMine || isImeOpen) {
+                delay(80)
+                listState.animateScrollToItem(messages.lastIndex)
+            }
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
-        WorkspaceHeader("Team chat", subtitle = when {
-            pendingQueueCount > 0 -> "$pendingQueueCount queued"
-            !isGatewayConnected -> "Offline"
-            else -> null
-        }) {
-            if (messages.isNotEmpty()) ToolIcon(Icons.Outlined.DeleteSweep, "Clear chat", { showDeleteAllDialog = true })
-            TextButton(colors = ButtonDefaults.textButtonColors(contentColor = Danger, containerColor = DangerFill),
-                onClick = {
-                    if (postNotificationPermission?.status?.isGranted == false) postNotificationPermission.launchPermissionRequest()
-                    showDangerBroadcastDialog = true
-                }) { Text("SOS") }
-        }
-
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState,
-            contentPadding = PaddingValues(vertical = Gap, horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(Gap, if (messages.isEmpty()) Alignment.CenterVertically else Alignment.Bottom)) {
-            if (messages.isEmpty()) item {
-                BlankSlate(Icons.Outlined.ChatBubbleOutline, "No messages yet", "Messages sync when you reconnect.")
+    BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
+        val compact = isImeOpen || maxHeight < 480.dp
+        Column(Modifier.fillMaxSize()) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = Gutter).padding(top = if (compact) 0.dp else 28.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                RoundTool(Icons.AutoMirrored.Outlined.ArrowBack, "Back", onBack)
+                Spacer(Modifier.weight(1f))
+                if (messages.isNotEmpty()) ToolIcon(Icons.Outlined.DeleteSweep, "Clear chat", { showDeleteAllDialog = true }, Steel)
+                TextButton(colors = ButtonDefaults.textButtonColors(contentColor = Danger, containerColor = DangerFill),
+                    modifier = Modifier.widthIn(min = 70.dp),
+                    onClick = {
+                        if (postNotificationPermission?.status?.isGranted == false) postNotificationPermission.launchPermissionRequest()
+                        showDangerBroadcastDialog = true
+                    }) { Text("SOS", style = MaterialTheme.typography.titleMedium) }
             }
-            items(messages, key = { it.id }) { msg ->
-                MessageRow(msg, timeFormat.format(Date(msg.timestamp)), playingMessageId == msg.id,
-                    onDelete = { deleting = msg }, onInspect = onInspect,
-                    onAcknowledge = {
-                        chatManager.acknowledgeAlert(msg.id)
-                        alertManager.dismissAlert()
-                    }, onPlay = { voicePlayer.play(msg.id, msg.audioFilePath, msg.voiceDurationSec) })
-            }
-        }
-        recordingError?.let { Notice(it, Tone.Urgent) { recordingError = null } }
-        HorizontalDivider(color = Line)
-        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { pickingRecipient = true }, enabled = !isRecording, modifier = Modifier.weight(1f)) {
-                    Text(selectedRecipientLabel, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Icon(Icons.Outlined.ExpandMore, null)
+            Reveal(!compact) {
+                Column(Modifier.padding(horizontal = Gutter).padding(top = 23.dp)) {
+                    Text("Team Chat", style = MaterialTheme.typography.displaySmall)
+                    Text(if (isGatewayConnected) "Local Network" else "Offline Mode",
+                        style = MaterialTheme.typography.headlineLarge)
                 }
-                if (!isRecording) ToolIcon(Icons.Outlined.AttachFile, "Attach defect", { pickingReference = true }, Steel)
             }
-            attachedDefect?.let { reference ->
-                Notice(reference, Tone.Info) { attachedDefect = null }
+            Row(Modifier.fillMaxWidth().padding(horizontal = Gutter), verticalAlignment = Alignment.CenterVertically) {
+                Text("$pendingQueueCount queued", color = Steel, style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = { pickingRecipient = true }, enabled = !isRecording,
+                    colors = ButtonDefaults.textButtonColors(contentColor = MutedInk)) {
+                    Text(selectedRecipientLabel, Modifier.widthIn(max = 158.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Icon(Icons.Outlined.ExpandMore, null, Modifier.size(19.dp))
+                }
             }
-            if (isRecording) {
-                Text("Recording  ·  %02d:%02d".format(recordingDuration / 60, recordingDuration % 60),
-                    color = Danger, style = MaterialTheme.typography.titleMedium)
-                if (liveTranscript.isNotBlank()) Text(liveTranscript, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(Gap)) {
-                    Secondary("Discard", Modifier.weight(1f)) {
-                        voiceRecorder.cancelRecording()
-                        isRecording = false
-                    }
-                    Primary("Send audio", Modifier.weight(1f)) {
-                        val (audioFile, duration, transcript) = voiceRecorder.stopRecording()
-                        isRecording = false
-                        val finalTranscript = if (transcript.isNotBlank()) transcript
-                        else if (liveTranscript.isNotBlank()) liveTranscript
-                        else "Voice memo (${duration}s)"
 
-                        chatManager.sendVoiceNote(
-                            durationSec = duration,
-                            transcript = finalTranscript,
-                            audioFilePath = audioFile?.absolutePath,
-                            defectReference = attachedDefect,
-                            recipientId = selectedRecipientId
-                        )
-                        attachedDefect = null
+            LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, flingBehavior = smoothFling(),
+                contentPadding = PaddingValues(vertical = Gap, horizontal = Gutter),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                if (messages.isEmpty()) item {
+                    BlankSlate(Icons.Outlined.ChatBubbleOutline, "No messages yet", "Messages sync when you reconnect.")
+                }
+                items(messages, key = { it.id }) { msg ->
+                    Box(Modifier.scrollEntry(listState, msg.id)) {
+                        MessageRow(msg, timeFormat.format(Date(msg.timestamp)), playingMessageId == msg.id,
+                            onDelete = { deleting = msg }, onInspect = onInspect,
+                            onAcknowledge = {
+                                chatManager.acknowledgeAlert(msg.id)
+                                alertManager.dismissAlert()
+                            }, onPlay = { voicePlayer.play(msg.id, msg.audioFilePath, msg.voiceDurationSec) })
                     }
                 }
-            } else {
-                Row(Modifier.padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    ToolIcon(Icons.Outlined.Mic, "Record voice note", {
-                        if (!recordAudioPermission.status.isGranted) recordAudioPermission.launchPermissionRequest()
-                        else {
-                            liveTranscript = ""
-                            if (voiceRecorder.startRecording() == null) recordingError = "Could not start recording. Check microphone access."
-                            else isRecording = true
+            }
+            recordingError?.let { Notice(it, Tone.Urgent) { recordingError = null } }
+            Column(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 6.dp)) {
+                attachedDefect?.let { reference ->
+                    Notice(reference, Tone.Info) { attachedDefect = null }
+                }
+                if (isRecording) {
+                    Text("Recording  ·  %02d:%02d".format(recordingDuration / 60, recordingDuration % 60),
+                        color = Danger, style = MaterialTheme.typography.titleMedium)
+                    if (liveTranscript.isNotBlank()) Text(liveTranscript, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(Gap)) {
+                        Secondary("Discard", Modifier.weight(1f)) {
+                            voiceRecorder.cancelRecording()
+                            isRecording = false
                         }
-                    }, Action)
-                    OutlinedTextField(inputText, { inputText = it }, modifier = Modifier.weight(1f),
-                        shape = MaterialTheme.shapes.large,
-                        colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Panel, unfocusedContainerColor = Panel,
-                            unfocusedBorderColor = Line),
-                        placeholder = { Text("Message") }, maxLines = 3)
-                    Spacer(Modifier.width(8.dp))
-                    FilledIconButton(onClick = {
-                        chatManager.sendMessage(text = inputText.ifBlank { "Inspection reference" },
-                            defectReference = attachedDefect, recipientId = selectedRecipientId)
-                        inputText = ""
-                        attachedDefect = null
-                    }, modifier = Modifier.size(Touch), shape = androidx.compose.foundation.shape.CircleShape,
-                        enabled = inputText.isNotBlank() || attachedDefect != null) {
-                        Icon(Icons.AutoMirrored.Outlined.Send, "Send message")
+                        Primary("Send audio", Modifier.weight(1f)) {
+                            val (audioFile, duration, transcript) = voiceRecorder.stopRecording()
+                            isRecording = false
+                            val finalTranscript = if (transcript.isNotBlank()) transcript
+                            else if (liveTranscript.isNotBlank()) liveTranscript
+                            else "Voice memo (${duration}s)"
+
+                            chatManager.sendVoiceNote(
+                                durationSec = duration,
+                                transcript = finalTranscript,
+                                audioFilePath = audioFile?.absolutePath,
+                                defectReference = attachedDefect,
+                                recipientId = selectedRecipientId
+                            )
+                            attachedDefect = null
+                        }
+                    }
+                } else {
+                    Row(Modifier.padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.weight(1f).heightIn(min = 52.dp).background(Panel, CardShape)
+                            .border(1.dp, Line, CardShape).padding(start = 16.dp, end = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            BasicTextField(value = inputText, onValueChange = { inputText = it },
+                                modifier = Modifier.weight(1f).heightIn(min = Touch),
+                                textStyle = MaterialTheme.typography.bodyMedium.copy(color = Ink),
+                                cursorBrush = SolidColor(Action), maxLines = 3,
+                                decorationBox = { field ->
+                                    Box(Modifier.padding(vertical = 10.dp), contentAlignment = Alignment.CenterStart) {
+                                        if (inputText.isEmpty()) Text("Message…", color = Steel)
+                                        field()
+                                    }
+                                })
+                            ToolIcon(Icons.Outlined.Mic, "Record voice note", {
+                                if (!recordAudioPermission.status.isGranted) recordAudioPermission.launchPermissionRequest()
+                                else {
+                                    liveTranscript = ""
+                                    if (voiceRecorder.startRecording() == null) recordingError = "Could not start recording. Check microphone access."
+                                    else isRecording = true
+                                }
+                            }, MutedInk)
+                            ToolIcon(Icons.Outlined.AttachFile, "Attach defect", { pickingReference = true }, MutedInk)
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        FilledIconButton(onClick = {
+                            chatManager.sendMessage(text = inputText.ifBlank { "Inspection reference" },
+                                defectReference = attachedDefect, recipientId = selectedRecipientId)
+                            inputText = ""
+                            attachedDefect = null
+                        }, modifier = Modifier.size(52.dp), shape = CircleShape,
+                            colors = IconButtonDefaults.filledIconButtonColors(disabledContainerColor = Line, disabledContentColor = MutedInk),
+                            enabled = inputText.isNotBlank() || attachedDefect != null) {
+                            Icon(Icons.AutoMirrored.Outlined.Send, "Send message")
+                        }
                     }
                 }
             }
@@ -263,7 +299,7 @@ fun ChatScreen(onInspect: () -> Unit) {
         AlertDialog(onDismissRequest = cancel, title = {
             Text("Broadcast SOS", style = MaterialTheme.typography.titleLarge, color = Danger)
         }, text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Gap)) {
+            Column(Modifier.smoothScroll(), verticalArrangement = Arrangement.spacedBy(Gap)) {
                 Text(if (isGatewayConnected) "Alert all devices through the gateway."
                     else "Gateway offline. The alert will queue until reconnection.", color = Danger)
                 Entry("Location or sector", distressLocation) { distressLocation = it }
@@ -297,7 +333,7 @@ fun ChatScreen(onInspect: () -> Unit) {
 private fun Picker(title: String, close: () -> Unit, options: LazyListScope.() -> Unit) {
     DialogWindow(close) {
         Text(title, style = MaterialTheme.typography.titleLarge)
-        LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(8.dp), content = options)
+        LazyColumn(Modifier.weight(1f, fill = false), flingBehavior = smoothFling(), verticalArrangement = Arrangement.spacedBy(8.dp), content = options)
         TextButton(onClick = close, modifier = Modifier.align(Alignment.End)) { Text("Cancel") }
     }
 }
@@ -318,30 +354,25 @@ private fun MessageRow(msg: ChatMessage, time: String, playing: Boolean, onDelet
     val urgent = msg.isAlert || msg.isWorkerInDanger
     val fill = when {
         urgent -> DangerFill
-        msg.isMine -> Selection
         else -> Panel
     }
     val sender = if (msg.isMine) "You" else msg.senderName
     val reference = msg.defectReference?.takeIf { it.isNotBlank() }
     val repeatedReference = reference != null && msg.text.contains(reference.substringBefore(" · "), ignoreCase = true)
-    Column(Modifier.fillMaxWidth().padding(start = if (msg.isMine && !urgent) 28.dp else 0.dp,
-        end = if (!msg.isMine && !urgent) 28.dp else 0.dp)
-        .background(fill, MaterialTheme.shapes.small).padding(start = 14.dp, end = 6.dp, bottom = Gap)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(sender + if (msg.isPrivate) "  ·  Private" else "",
-                    style = MaterialTheme.typography.titleSmall, color = if (urgent) Danger else Ink)
-                val delivery = msg.deliveryStatus.removePrefix("✓ ").removePrefix("⚠ ")
-                Detail(listOfNotNull(time, if (msg.isMine) delivery else msg.distance).joinToString("  ·  "))
-            }
-            var options by remember { mutableStateOf(false) }
-            Box {
-                ToolIcon(Icons.Outlined.MoreHoriz, "Message options", { options = true }, Steel)
-                DropdownMenu(options, { options = false }) {
-                    if (repeatedReference) Detail(reference.orEmpty(), Modifier.padding(16.dp))
-                    DropdownMenuItem(text = { Text("Delete message", color = Danger) },
-                        onClick = { options = false; onDelete() })
-                }
+    var options by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().background(fill, MaterialTheme.shapes.medium)
+        .border(1.dp, if (urgent) Danger.copy(alpha = .3f) else Line, MaterialTheme.shapes.medium)
+        .clickable(onClickLabel = "Message options") { options = true }
+        .padding(horizontal = 16.dp, vertical = 14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(sender + if (msg.isPrivate) "  ·  Private" else "", Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+                color = if (urgent) Danger else if (msg.isMine) Signal else Ink)
+            Detail(time)
+            DropdownMenu(options, { options = false }) {
+                if (repeatedReference) Detail(reference.orEmpty(), Modifier.padding(16.dp))
+                DropdownMenuItem(text = { Text("Delete message", color = Danger) },
+                    onClick = { options = false; onDelete() })
             }
         }
         if (msg.isVoiceNote) {
@@ -353,7 +384,9 @@ private fun MessageRow(msg: ChatMessage, time: String, playing: Boolean, onDelet
                 Text(if (playing) "Stop playback" else "Play voice note$duration")
             }
         }
-        Text(msg.text, Modifier.padding(end = 8.dp, top = 6.dp), style = MaterialTheme.typography.bodyMedium)
+        Text(msg.text, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium)
+        val delivery = if (msg.isMine) msg.deliveryStatus.removePrefix("✓ ").removePrefix("⚠ ") else msg.distance
+        if (!delivery.isNullOrBlank()) Detail(delivery, Modifier.padding(top = 6.dp))
         reference?.let {
             if (!repeatedReference) Detail(it, Modifier.padding(top = 8.dp))
             if (!msg.isMine && !urgent) TextButton(onClick = onInspect) { Text("Open inspection") }

@@ -11,6 +11,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.stratum.ui.theme.Motion
+import com.stratum.ui.theme.LocalTabReselection
+import kotlinx.coroutines.flow.MutableSharedFlow
 import com.stratum.ui.theme.Ink
 import com.stratum.ui.theme.ambientSurface
 import androidx.compose.ui.platform.LocalContext
@@ -49,7 +51,12 @@ fun AppNavigation(navController: NavHostController) {
     val staged by remember { StratumDatabase.getInstance(context).correctionDao().observeUnusedCount() }
         .collectAsState(initial = 0)
 
+    val repeats = remember { MutableSharedFlow<String>(extraBufferCapacity = 1) }
     fun navigateTab(tab: NavTab) {
+        if (tab == current) {
+            repeats.tryEmit(tab.route)
+            return
+        }
         navController.navigate(tab.route) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
@@ -62,36 +69,36 @@ fun AppNavigation(navController: NavHostController) {
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (current != null && !WindowInsets.isImeVisible) {
-                StratumBottomNav(current, pending, alert != null, staged, ::navigateTab) {
-                    navController.navigate(Routes.CAMERA) { launchSingleTop = true }
-                }
+                StratumBottomNav(current, pending, alert != null, staged, ::navigateTab)
             }
         }
     ) { padding ->
-        NavHost(navController, startDestination = Routes.HOME,
-            modifier = Modifier.padding(padding).consumeWindowInsets(padding).imePadding(),
-            enterTransition = {
-                val direction = slideDirection(initialState.destination.route, targetState.destination.route)
-                fadeIn(tween(Motion.Shift)) + slideInHorizontally(tween(Motion.Shift)) { direction * it / 14 }
-            },
-            exitTransition = {
-                val direction = slideDirection(initialState.destination.route, targetState.destination.route)
-                fadeOut(tween(Motion.Quick)) + slideOutHorizontally(tween(Motion.Shift)) { -direction * it / 18 }
+        CompositionLocalProvider(LocalTabReselection provides repeats) {
+            NavHost(navController, startDestination = Routes.HOME,
+                modifier = Modifier.padding(padding).consumeWindowInsets(padding).imePadding(),
+                enterTransition = {
+                    val direction = slideDirection(initialState.destination.route, targetState.destination.route)
+                    fadeIn(tween(Motion.Shift)) + slideInHorizontally(tween(Motion.Shift)) { direction * it / 14 }
+                },
+                exitTransition = {
+                    val direction = slideDirection(initialState.destination.route, targetState.destination.route)
+                    fadeOut(tween(Motion.Quick)) + slideOutHorizontally(tween(Motion.Shift)) { -direction * it / 18 }
+                }
+            ) {
+                composable(Routes.HOME) {
+                    HomeScreen(
+                        onInspect = { navigateTab(NavTab.CAMERA) },
+                        onSync = { navigateTab(NavTab.SYNC) }
+                    )
+                }
+                composable(Routes.CAMERA) { CameraScreen(back) }
+                composable(Routes.CORRECTION_HISTORY) {
+                    CorrectionHistoryScreen(onAdapt = { navController.navigate(Routes.TRAINING) })
+                }
+                composable(Routes.TRAINING) { TrainingScreen(back) }
+                composable(Routes.SYNC) { SyncScreen() }
+                composable(Routes.CHAT) { ChatScreen(onBack = back, onInspect = { navigateTab(NavTab.CAMERA) }) }
             }
-        ) {
-            composable(Routes.HOME) {
-                HomeScreen(
-                    onInspect = { navController.navigate(Routes.CAMERA) { launchSingleTop = true } },
-                    onSync = { navigateTab(NavTab.SYNC) }
-                )
-            }
-            composable(Routes.CAMERA) { CameraScreen(back) }
-            composable(Routes.CORRECTION_HISTORY) {
-                CorrectionHistoryScreen(onAdapt = { navController.navigate(Routes.TRAINING) })
-            }
-            composable(Routes.TRAINING) { TrainingScreen(back) }
-            composable(Routes.SYNC) { SyncScreen() }
-            composable(Routes.CHAT) { ChatScreen(onInspect = { navController.navigate(Routes.CAMERA) { launchSingleTop = true } }) }
         }
     }
 }

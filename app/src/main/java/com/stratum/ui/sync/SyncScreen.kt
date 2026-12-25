@@ -4,6 +4,10 @@ import android.Manifest
 import android.os.Build
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.animation.core.tween
+import com.stratum.navigation.Routes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.*
@@ -117,131 +121,141 @@ fun SyncScreen() {
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
-        WorkspaceHeader("Sync") {
-            if (isWifiConnected || isGatewayConnected)
-                RoundTool(Icons.Outlined.Settings, "Gateway settings") { showServerDialog = true }
+    val scroll = rememberScrollState()
+    OnTabReselected(Routes.SYNC) { scroll.animateScrollTo(0, tween(360)) }
+    var showNetworks by remember { mutableStateOf(false) }
+    var networkTop by remember { mutableIntStateOf(0) }
+    val address = gatewaySettings.host.ifBlank { connectedGatewayIp.orEmpty() }
+    val connection = when (connectivityState) {
+        ConnectivityState.CONNECTED -> "Connected"
+        ConnectivityState.OFFLINE -> "Offline"
+        ConnectivityState.LIMITED_CONNECTIVITY -> "Limited"
+    }
+
+    Column(Modifier.fillMaxSize().statusBarsPadding().smoothScroll(scroll).padding(vertical = 10.dp)) {
+        PageHeading("Local Sync", "Gateway", Modifier.padding(horizontal = Gutter)) {
+            RoundTool(Icons.Outlined.Settings, "Gateway settings") { showServerDialog = true }
         }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = Gutter).inspectionPanel().padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(Gap)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Local gateway", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                    GatewayStatus(connectivityState)
-                }
-                Text(if (pendingQueueCount == 0) "Nothing queued" else "$pendingQueueCount queued",
-                    style = MaterialTheme.typography.headlineMedium)
-                val address = gatewaySettings.host.ifBlank { connectedGatewayIp.orEmpty() }
-                var details by remember { mutableStateOf(false) }
-                Disclosure("Connection details", details, { details = !details }) {
-                    Detail(if (address.isBlank()) "Automatic gateway discovery" else "$address:${gatewaySettings.port}")
-                    Detail(countLabel(otherDevicesCount, "other device"))
-                    Detail(connectedSsid?.takeIf { it.isNotBlank() } ?: if (isWifiEnabled) "Network name unavailable" else "Wi-Fi off")
-                    connectedRssi?.let { Detail("Signal · $it dBm") }
-                    Detail(gatewaySettings.workerDisplayName.ifBlank { app.workerId })
-                }
-                if (isWifiConnected || isGatewayConnected) {
-                    val busy = isSyncingNow || syncStatus == SyncStatus.TRANSFERRING
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Primary(if (busy) "Syncing…" else "Sync now", Modifier.weight(1f),
-                            Icons.Outlined.Sync, busy = busy) {
-                            isSyncingNow = true
-                            scope.launch {
-                                val ok = syncManager.syncNow()
-                                isSyncingNow = false
-                                wifiManager.setInfoMessage(
-                                    message = if (ok) {
-                                        "Sync complete"
-                                    } else {
-                                        "Connected to Wi-Fi · No sync server found on this network"
-                                    },
-                                    isError = !ok
-                                )
-                            }
-                        }
-                        Secondary(if (isAppManagedConnection) "Disconnect" else "Change Wi-Fi",
-                            Modifier.weight(1f).heightIn(min = 52.dp)) { wifiManager.disconnect(context) }
+        Spacer(Modifier.height(30.dp))
+        Column(Modifier.fillMaxWidth().padding(horizontal = Gutter).inspectionPanel().padding(23.dp)) {
+            Text(if (pendingQueueCount == 0) "Nothing queued" else countLabel(pendingQueueCount, "Queued Item"),
+                style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.height(5.dp))
+            Text("$connection  ·  " + address.ifBlank { "Local gateway" }, color = Steel,
+                style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(24.dp))
+            val busy = isSyncingNow || syncStatus == SyncStatus.TRANSFERRING
+            Primary(if (busy) "Syncing…" else "Sync Now", Modifier.fillMaxWidth(), Icons.Outlined.Sync, busy = busy) {
+                isSyncingNow = true
+                scope.launch {
+                    try {
+                        val ok = syncManager.syncNow()
+                        wifiManager.setInfoMessage(
+                            message = when {
+                                ok -> "Sync complete"
+                                !isWifiConnected && !isGatewayConnected -> "Connect to the gateway’s Wi-Fi network."
+                                else -> "No sync server found on this network."
+                            }, isError = !ok
+                        )
+                    } finally {
+                        isSyncingNow = false
                     }
-                } else {
-                    Primary("Gateway settings", Modifier.fillMaxWidth()) { showServerDialog = true }
+                }
+            }
+            Spacer(Modifier.height(Gap))
+            Secondary(if (isAppManagedConnection) "Disconnect" else "Change Wi-Fi", Modifier.fillMaxWidth()) {
+                if (isAppManagedConnection || isWifiConnected) wifiManager.disconnect(context)
+                else wifiManager.openWifiPanel(context)
+            }
+        }
+        connectingSsid?.let { Loading("Connecting to $it…") }
+        feedbackMessage?.let { msg ->
+            Spacer(Modifier.height(Gap))
+            Notice(msg.text, if (msg.isError) Tone.Urgent else Tone.Info) { wifiManager.clearFeedback() }
+        }
+        Spacer(Modifier.height(16.dp))
+        Row(Modifier.fillMaxWidth().padding(horizontal = Gutter)
+            .onGloballyPositioned { networkTop = it.positionInParent().y.toInt() }
+            .darkRow(showNetworks).clickable {
+                showNetworks = !showNetworks
+            }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Wi-Fi Network", style = MaterialTheme.typography.titleMedium)
+                Detail(connectedSsid?.takeIf { it.isNotBlank() } ?: if (isWifiEnabled) "View available networks" else "Wi-Fi off")
+            }
+            ExpandArrow(showNetworks)
+        }
+        Reveal(showNetworks, onRevealed = {
+            if (!scroll.isScrollInProgress) scroll.animateScrollTo(networkTop, tween(350))
+        }) {
+            Column(Modifier.fillMaxWidth().padding(Gutter), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Detail(if (address.isBlank()) "Automatic gateway discovery" else "$address:${gatewaySettings.port}")
+                Detail(countLabel(otherDevicesCount, "other device"))
+                connectedRssi?.let { Detail("Signal · $it dBm") }
+                Detail(gatewaySettings.workerDisplayName.ifBlank { app.workerId })
+            }
+            when {
+                !isWifiEnabled -> Prerequisite("Enable Wi-Fi to find a local gateway.", "Enable Wi-Fi") {
+                    wifiManager.requestEnableWifi(context)
+                }
+                !hasLocationPermission -> Prerequisite("Android needs location access to scan nearby networks.", "Allow access") {
+                    scanPermissionState.launchMultiplePermissionRequest()
+                }
+                !isLocationEnabled -> Prerequisite("Turn on location services to scan for networks.", "Location settings") {
+                    wifiManager.openLocationSettings(context)
                 }
             }
 
-            connectingSsid?.let { Loading("Connecting to $it…") }
-            feedbackMessage?.let { msg ->
-                Notice(msg.text, if (msg.isError) Tone.Urgent else Tone.Info) { wifiManager.clearFeedback() }
+            if (partitioned.previousNetworks.isNotEmpty()) SectionTitle("Saved networks")
+            partitioned.previousNetworks.forEach { item ->
+                val ssid = item.saved.ssid
+                val status = when {
+                    item.isConnected -> "Connected"
+                    !item.inRange -> "Out of range"
+                    item.saved.hasSavedPassword || !item.effectiveSecurity.isSecured -> "Tap to reconnect"
+                    else -> "Password required"
+                }
+                NetworkRow(ssid, status, wifiSignalIcon(item.signalLevel, item.inRange),
+                    item.effectiveSecurity.isSecured, connectingSsid == ssid, onForget = { forgetDialogSsid = ssid }) {
+                    when {
+                        item.isConnected -> wifiManager.setInfoMessage("Already connected to $ssid")
+                        !isWifiEnabled -> wifiManager.requestEnableWifi(context)
+                        !item.inRange -> wifiManager.setInfoMessage("$ssid is out of range", isError = true)
+                        item.saved.hasSavedPassword || !item.effectiveSecurity.isSecured ||
+                            !item.effectiveSecurity.supportsDirectPassphrase ->
+                            wifiManager.connectToNetwork(ssid, item.effectiveSecurity, password = null)
+                        else -> passwordDialogTarget = ssid to item.effectiveSecurity
+                    }
+                }
             }
-            var showNetworks by remember { mutableStateOf(false) }
-            Row(Modifier.fillMaxWidth().clickable { showNetworks = !showNetworks }.padding(Gutter),
-                verticalAlignment = Alignment.CenterVertically) {
-                RowSymbol(Icons.Outlined.Wifi)
-                Text("Wi-Fi networks", Modifier.padding(start = Gap).weight(1f), style = MaterialTheme.typography.titleMedium)
-                ExpandArrow(showNetworks)
+
+            if (isWifiEnabled) {
+                SectionTitle("Nearby networks") {
+                    TextButton(enabled = !isScanning, onClick = ::scan) {
+                        Text(if (isScanning) "Scanning…" else "Scan")
+                    }
+                }
+                if (partitioned.nearbyNetworks.isEmpty() && hasLocationPermission && isLocationEnabled) {
+                    if (isScanning) Loading("Looking for networks…")
+                    else Detail("No networks found. Move closer and scan again.", Modifier.padding(horizontal = Gutter))
+                }
+                partitioned.nearbyNetworks.forEach { network ->
+                    NetworkRow(network.ssid, network.security.displayName, wifiSignalIcon(network.signalLevel, true),
+                        network.security.isSecured, connectingSsid == network.ssid) {
+                        if (!network.security.isSecured || !network.security.supportsDirectPassphrase) {
+                            wifiManager.connectToNetwork(
+                                ssid = network.ssid,
+                                security = network.security,
+                                password = null
+                            )
+                        } else {
+                            passwordDialogTarget = network.ssid to network.security
+                        }
+                    }
+                }
             }
-            Reveal(showNetworks) {
-                when {
-                    !isWifiEnabled -> Prerequisite("Enable Wi-Fi to find a local gateway.", "Enable Wi-Fi") {
-                        wifiManager.requestEnableWifi(context)
-                    }
-                    !hasLocationPermission -> Prerequisite("Android needs location access to scan nearby networks.", "Allow access") {
-                        scanPermissionState.launchMultiplePermissionRequest()
-                    }
-                    !isLocationEnabled -> Prerequisite("Turn on location services to scan for networks.", "Location settings") {
-                        wifiManager.openLocationSettings(context)
-                    }
-                }
-
-                if (partitioned.previousNetworks.isNotEmpty()) SectionTitle("Saved networks")
-                partitioned.previousNetworks.forEach { item ->
-                    val ssid = item.saved.ssid
-                    val status = when {
-                        item.isConnected -> "Connected"
-                        !item.inRange -> "Out of range"
-                        item.saved.hasSavedPassword || !item.effectiveSecurity.isSecured -> "Tap to reconnect"
-                        else -> "Password required"
-                    }
-                    NetworkRow(ssid, status, wifiSignalIcon(item.signalLevel, item.inRange),
-                        item.effectiveSecurity.isSecured, connectingSsid == ssid, onForget = { forgetDialogSsid = ssid }) {
-                        when {
-                            item.isConnected -> wifiManager.setInfoMessage("Already connected to $ssid")
-                            !isWifiEnabled -> wifiManager.requestEnableWifi(context)
-                            !item.inRange -> wifiManager.setInfoMessage("$ssid is out of range", isError = true)
-                            item.saved.hasSavedPassword || !item.effectiveSecurity.isSecured ||
-                                !item.effectiveSecurity.supportsDirectPassphrase ->
-                                wifiManager.connectToNetwork(ssid, item.effectiveSecurity, password = null)
-                            else -> passwordDialogTarget = ssid to item.effectiveSecurity
-                        }
-                    }
-                }
-
-                if (isWifiEnabled) {
-                    SectionTitle("Nearby networks") {
-                        TextButton(enabled = !isScanning, onClick = ::scan) {
-                            Text(if (isScanning) "Scanning…" else "Scan")
-                        }
-                    }
-                    if (partitioned.nearbyNetworks.isEmpty() && hasLocationPermission && isLocationEnabled) {
-                        if (isScanning) Loading("Looking for networks…")
-                        else Detail("No networks found. Move closer and scan again.", Modifier.padding(horizontal = Gutter))
-                    }
-                    partitioned.nearbyNetworks.forEach { network ->
-                        NetworkRow(network.ssid, network.security.displayName, wifiSignalIcon(network.signalLevel, true),
-                            network.security.isSecured, connectingSsid == network.ssid) {
-                            if (!network.security.isSecured || !network.security.supportsDirectPassphrase) {
-                                wifiManager.connectToNetwork(
-                                    ssid = network.ssid,
-                                    security = network.security,
-                                    password = null
-                                )
-                            } else {
-                                passwordDialogTarget = network.ssid to network.security
-                            }
-                        }
-                    }
-                }
-                Secondary("System Wi-Fi settings", Modifier.fillMaxWidth().padding(Gutter), Icons.AutoMirrored.Outlined.OpenInNew) {
-                    wifiManager.openWifiPanel(context)
-                }
+            Secondary("System Wi-Fi settings", Modifier.fillMaxWidth().padding(Gutter), Icons.AutoMirrored.Outlined.OpenInNew) {
+                wifiManager.openWifiPanel(context)
             }
         }
     }
@@ -253,7 +267,7 @@ fun SyncScreen() {
         AlertDialog(onDismissRequest = close,
             title = { Text(ssid, style = MaterialTheme.typography.titleLarge) },
             text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Gap)) {
+                Column(Modifier.smoothScroll(), verticalArrangement = Arrangement.spacedBy(Gap)) {
                     Detail(security.displayName)
                     Entry("Wi-Fi password", password, error = error, keyboard = KeyboardType.Password) {
                         password = it
@@ -351,7 +365,7 @@ private fun SyncServerSettingsDialog(
     var errorText by remember { mutableStateOf<String?>(null) }
     AlertDialog(onDismissRequest = onDismiss, title = { Text("Gateway settings", style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Gap)) {
+            Column(Modifier.smoothScroll(), verticalArrangement = Arrangement.spacedBy(Gap)) {
                 Entry("Host or local IP", hostInput) { hostInput = it; errorText = null }
                 Entry("Port", portInput, keyboard = KeyboardType.Number) {
                     portInput = it.filter(Char::isDigit).take(5)

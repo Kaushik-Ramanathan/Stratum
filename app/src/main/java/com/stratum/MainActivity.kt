@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
                             Text(if (alert.isRemote) "Safety alert · ${alert.senderWorkerId}" else "Safety alert",
                                 color = Danger, style = MaterialTheme.typography.titleMedium)
                             if (alert.isRemote && alert.defectClass.isNotBlank()) Detail(alert.defectClass, color = Danger)
-                            Text(alert.message, Modifier.heightIn(max = 112.dp).verticalScroll(rememberScrollState())
+                            Text(alert.message, Modifier.heightIn(max = 112.dp).smoothScroll()
                                 .padding(vertical = 6.dp), color = Ink, style = MaterialTheme.typography.bodyMedium)
                             Row(horizontalArrangement = Arrangement.spacedBy(Gap)) {
                                 Secondary("Chat", Modifier.weight(1f)) {
@@ -94,7 +94,7 @@ class MainActivity : ComponentActivity() {
                                 style = MaterialTheme.typography.headlineMedium)
                             LinearProgressIndicator(progress = { (sos.secondsRemaining / 5f).coerceIn(0f, 1f) },
                                 modifier = Modifier.fillMaxWidth(), color = Danger, trackColor = DangerFill)
-                            Text(sos.triggerReason, Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+                            Text(sos.triggerReason, Modifier.weight(1f, fill = false).smoothScroll(),
                                 color = Steel)
                             Primary("Cancel SOS", Modifier.fillMaxWidth(), Icons.Outlined.Close, color = Danger) {
                                 alerts.cancelSosCountdown()

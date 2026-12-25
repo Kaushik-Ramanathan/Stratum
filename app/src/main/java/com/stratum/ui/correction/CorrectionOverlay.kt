@@ -208,7 +208,7 @@ fun CorrectionOverlay(
             AlertDialog(onDismissRequest = { choosing = false },
                 title = { Text("Defect class", style = MaterialTheme.typography.titleLarge) },
                 text = {
-                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Column(Modifier.smoothScroll()) {
                         defectTypes.forEach { name ->
                             Row(Modifier.fillMaxWidth().heightIn(min = Touch).clickable {
                                 choosing = false
