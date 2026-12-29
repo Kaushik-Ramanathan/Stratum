@@ -1,0 +1,10 @@
+{
+  "manifest_sha256": "6cdacaa8d020026c4c2cc63107c37191b8376ee2ce5b3a93aa7c70be3e90199e",
+  "backbone_sha256": "d8f2648e5ffdd13fb100e360207d58aabc2ae349eb3239980e171982eb42d2e8",
+  "verifier_sha256": "bbb205e93a172fea835cfc01ee9e6d44a51e94dfda11f37181c80c91dc7746bf",
+  "train_count": 1553,
+  "folds": 4,
+  "cutoff": 0.4,
+  "validation_other_rejected": 383,
+  "validation_inspections_rejected": 9
+}

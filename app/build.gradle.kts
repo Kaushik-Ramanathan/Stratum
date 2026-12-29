@@ -55,6 +55,11 @@ android {
     }
 }
 
+// Local ML contract tests read the bundled assets directly.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets")
+}
+
 dependencies {
     // --- Compose ---
     implementation(platform("androidx.compose:compose-bom:2024.02.00"))

@@ -11,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.util.UUID
 
 /**
@@ -31,6 +32,7 @@ class ModelVerificationRegressionTest {
         )
         assertEquals(5, InferenceEngine.CANONICAL_TAXONOMY.size)
         assertEquals(expectedTaxonomy, InferenceEngine.CANONICAL_TAXONOMY)
+        assertEquals(expectedTaxonomy, File("src/main/assets/labels.txt").readLines())
         assertEquals(5, InferenceEngine.CLASS_LABELS.size)
     }
 

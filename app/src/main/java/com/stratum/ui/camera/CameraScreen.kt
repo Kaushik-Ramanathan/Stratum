@@ -125,6 +125,7 @@ fun CameraScreen(onBack: () -> Unit, cameraViewModel: CameraViewModel = viewMode
         title = { Text("Inspection details") },
         text = {
             Column(Modifier.smoothScroll(), verticalArrangement = Arrangement.spacedBy(Gap)) {
+                Detail("Fill the frame with one weld or surface. Check the result before acting.")
                 GatewayStatus(connectivityState)
                 Detail("$pendingQueueCount queued")
                 batteryPercent?.let { Detail("Battery $it%") }
@@ -229,6 +230,9 @@ fun CameraScreen(onBack: () -> Unit, cameraViewModel: CameraViewModel = viewMode
                         if (uiState.result === InspectionResult.OutsideDomain) {
                             Text("Random object detected", style = MaterialTheme.typography.headlineSmall)
                             Detail("No assessment. Retake a close-up of the inspection surface.")
+                        } else if (uiState.result === InspectionResult.Inconclusive) {
+                            Text("Check manually", color = Caution, style = MaterialTheme.typography.headlineSmall)
+                            Detail("Uncertain result. Retake a close-up of one area or mark a defect.")
                         } else if (finding == null) {
                             Text("No defect flagged", style = MaterialTheme.typography.headlineSmall)
                             Text("Check the image and mark any missed defect.", color = Steel)
@@ -241,6 +245,7 @@ fun CameraScreen(onBack: () -> Unit, cameraViewModel: CameraViewModel = viewMode
                     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Secondary(when {
                         uiState.result === InspectionResult.OutsideDomain -> "Mark manually"
+                        uiState.result === InspectionResult.Inconclusive -> "Mark defect"
                         finding == null -> "Mark missed defect"
                         else -> "Correct"
                     },

@@ -1,5 +1,7 @@
 # Stratum — Final Clean Model Evaluation & Production Readiness Report
 
+> **Historical report.** The v2 score below uses a reshuffled split with 65 of 84 test images also present in the original training set. See the [current evaluation](docs/ML_AND_VERIFICATION.md) for the replacement benchmark.
+
 **Evaluation Execution Date:** November 11, 2026  
 **Architecture:** MobileNetV3-Large INT8 Quantized (126 operators, 262 tensors)  
 **Evaluated Test Split:** Genuinely untouched clean test set (`data/processed_v3_clean/test`, 84 images)  

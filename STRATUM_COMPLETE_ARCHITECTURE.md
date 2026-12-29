@@ -3,7 +3,7 @@
 > **Repository Root:** `C:\Stratum`  
 > **Application ID:** `com.stratum` (`versionCode = 2`, `versionName = "1.0.0"`, Android API 26–34, Kotlin `1.9.22`, Jetpack Compose)  
 > **Gateway Backend:** FastAPI `3.1.0` + SQLite Local Wi-Fi Gateway & Offline Supervisor Web Console  
-> **On-Device ML:** Quantized MobileNetV3-Large v2 (5-class TFLite / LiteRT primary classifier) + Experimental Pure-Kotlin 4-Class On-Device Model Adapter (`ModelAdapter`, separate from primary inference)
+> **On-Device ML:** MobileNetV3-Large v4 (quantized feature extractor and a five-class TFLite head) + Experimental Pure-Kotlin 4-Class On-Device Model Adapter (`ModelAdapter`, separate from primary inference)
 
 ---
 
@@ -32,7 +32,7 @@
 
 In these environments, thick carbon-steel bulkheads and remote locations eliminate cellular/cloud connectivity, making cloud computer-vision APIs unusable. Stratum solves this across four core pillars:
 
-1. **100% On-Device AI Defect Detection & Explainability:** Captures live frames via CameraX, runs a quantized **MobileNetV3-Large (v2)** 5-class TFLite classifier locally (`37.63 ms` host CPU mean via native TFLite XNNPACK; zero cloud roundtrips), localizes defects with visual-signature bounding boxes, overlays thermal saliency heatmaps, and computes deterministic engineering risk scores via an **Explainable Severity Decision Engine**.
+1. **On-device inspection.** CameraX supplies images to a photo filter and the v4 MobileNetV3-Large classifier. Stratum uses the predicted tag for its severity recommendation. Saliency maps and heuristic bounding boxes support manual review.
 2. **Human-in-the-Loop Correction Logging & Experimental On-Device Adapter:** Field inspectors wearing PPE gloves can verify detections, reject false positives (`FP`), draw missed defects (`FN`), reclassify, or adjust bounds. Corrections persist to an encrypted local SQLite database linked to real inspection sessions and GPS fixes. An **experimental** 4-class pure-Kotlin MLP model adapter (`ModelAdapter`, running on `backbone.tflite` 960-dim embeddings) supports on-device training, persistent versioned checkpoints across app restarts, and verified rollback—explicitly labelled as separate from the frozen 5-class primary TFLite detector.
 3. **Simple Local Wi-Fi Sync & Delay-Tolerant Networking (DTN):**
    - **Device-Style Wi-Fi Picker (`SyncScreen`):** Lets inspectors connect just like standard phone Wi-Fi settings—scanning and selecting **Nearby Networks** (with signal strength, security indicators, and a clean password dialog) and viewing/reconnecting to **Previously Connected** networks (with encrypted credential storage and one-tap forget).
@@ -134,8 +134,8 @@ flowchart TD
 | :--- | :--- |
 | `app/` | Native Android application (`com.stratum`), Compose UI, ML assets, Room v2 / SQLCipher DB, Wi-Fi picker, DTN sync, JUnit tests |
 | `server/` | FastAPI Local Wi-Fi Gateway (`server/app.py`), pytest suite (`server/test_gateway.py`), SQLite DB (`server/stratum_rig_gateway.db`), and `gateway_storage/` |
-| `scripts/` | 24 Python scripts for dataset ingestion, EDA, dHash & visual quality audits, TFLite quantization, v2/v3 retraining, pure-NumPy TFLite graph evaluation (`tflite_numpy_runner.py`, `evaluate_final_models.py`), and E2E platform tests (all using project-relative paths) |
-| `data/` | Dataset snapshots (`processed/`, `processed_v2_improved/`, `processed_v3_clean/`, `audit_excluded_images/`), 9 versioned `.tflite` models in `data/models/`, and JSON audit/training reports |
+| `scripts/` | Dataset preparation, model training, evaluation and platform tests |
+| `data/` | The v4 split manifest, evaluation reports, prior models and ignored local image caches |
 | `docs/` | `Stratum_PRD.md`, `Stratum_RESEARCH_AND_SYSTEM_DESIGN.md`, `Stratum_AGENT_BUILD_SPEC.md` |
 | `tmp_stitch/` & `logo_preview/` | Google Stitch HTML/CSS UI design references (`DESIGN.md`, `code.html`, `screen.png`) and brand logo PNG iterations |
 | Root reports & build files | `STRATUM_COMPLETE_ARCHITECTURE.md`, `WINDOWS_WIFI_SETUP.md`, `README.md`, `final_dataset_quality_audit.{md,json}`, `final_model_evaluation_report.{md,json}`, `final_clean_dataset_report.json`, `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `gradlew` / `gradlew.bat` |
@@ -233,7 +233,7 @@ The Android ML layer combines **two co-existing inference/learning paradigms** p
    - **Priority 2:** Falls back to `app/src/main/assets/backbone.tflite` (`isEndToEndClassifier = false`).
    - **Priority 3:** Enters deterministic Demo Mode (`isDemoMode = true`).
 2. **Preprocessing & Forward Pass:**
-   - Scales bitmap to `224 × 224 × 3` RGB.
+   - Scales the bitmap to `224 × 224 × 3` RGB. The bundled backbone and `inspection_domain.bin` check image similarity first. Rejected frames return `OutsideDomain` without a tag. The inspection path requires a working backbone.
    - Dynamically checks `inTensor.dataType()` to support both **FLOAT32 `[0.0, 255.0]`** (matching MobileNetV3's in-graph `Rescaling` layer) and **INT8 / UINT8** quantized tensors using `scale` and `zeroPoint`.
    - Outputs 5-class Softmax probabilities matching `app/src/main/assets/labels.txt`:
      1. `CORROSION_RUST` ("Corrosion & Rust")
@@ -297,54 +297,16 @@ Outputs structured `SeverityRecommendation` with `rationale`, `protocolGuidance`
 
 ## 6. Dataset Evolution, Quality Audit & Model Lineage
 
-The acquisition pipeline references the following Hugging Face repositories. See [data sources and licensing](docs/ML_AND_VERIFICATION.md#data-sources) for provenance and license status:
-- `xanoutas/industrial-defects-detection` (cracks, rust/corrosion, dents, scratches, discoloration)
-- `khoaliamle/Corrosion_Rust` (MIT listed by publisher — rust vs. sound industrial surfaces)
-- `avinashhm/The-Welding-Defect-Dataset` (license unverified — bad/cracked/porous welds vs. good welds)
-- `LibreYOLO/corrosion-bi3q3` (CC BY 4.0 — Roboflow-100 corrosion, crack, surface slippage)
+### 6.1 Current model
 
-### 6.1 Dataset Progression
+Version 4 uses the frozen ImageNet MobileNetV3-Large feature extractor, global average pooling, a trained 128-unit ReLU layer and a five-way softmax. The exporter folds training-set centering and the confidence scale into the classifier. The separate 32-axis photo filter uses the same pooled feature space. The [training and verification guide](docs/ML_AND_VERIFICATION.md) describes the dataset sources, split, exact tags and evaluation protocol.
 
-| Version / Path | Images | Split (Train / Val / Test) | Audit Summary |
-| :--- | :---: | :---: | :--- |
-| Initial README baseline | 551 | 440 / 55 / 56 | Initial 3-source benchmark (`87.50%` FP32 & INT8 test acc) |
-| `data/processed` (v1) | 900 | 720 / 90 / 90 | Expanded 180/class with perceptual dHash deduplication (`Hamming > 4`) |
-| `data/processed_v2_improved` | 900 | Cleaned train/val, raw 90 test | Removed 11 horizontal-flip copies in `SURFACE_DAMAGE` & k-NN audited train/val |
-| `data/processed_v3_clean` | **844** | **676 / 84 / 84** | Full 900-image audit quarantined **56 compromised samples** to `data/audit_excluded_images/`: 15 PCBs, 11 horizontal-flip copies, 9 distant factory halls, 8 mislabels, 7 ceramic tiles, 3 automotive cars, 3 MVTec foams. Mathematically verified **0 direct & 0 mirror cross-split leakages**. |
+The app bundles `stratum_defect_detector.tflite`, `inspection_domain.bin`, `inspection_verifier.bin`, `backbone.tflite` and `labels.txt` together. The verifier checks mean, maximum and standard deviation across the 49 spatial positions per channel. An inconclusive frame requires human review and carries no automatic finding. See the [Android replay](data/inspection_review_evaluation.json).
 
-Clean class counts (`data/processed_v3_clean`): `CORROSION_RUST` 164 (132/16/16), `STRUCTURAL_CRACK` 174 (140/17/17), `WELD_DEFECT` 179 (143/18/18), `SURFACE_DAMAGE` 148 (118/15/15), `SOUND_EQUIPMENT` 179 (143/18/18).
+### 6.2 Previous benchmarks
 
-### 6.2 Training Methodology (v1 → v2 → v3 Clean)
+The [historical evaluation](final_model_evaluation_report.md) used a reshuffled 84-image test set. Of those images, 65 also occurred in the original training set. The historical score is unsuitable as a measure of generalization. The [v4 comparison](data/inspection_v4_evaluation.json) runs both models on the same 292 inspection images and 96 unrelated photos, with rejections and erroneous sound assessments recorded separately.
 
-- **v1 (`train_and_export_tflite.py`):** Keras `MobileNetV3Large` (`include_top=False`) + `GAP` → `Dropout(0.4)` → `Conv2D(128, 1×1, ReLU, L2=1e-4)` → `Dropout(0.3)` → `Conv2D(5, 1×1, L2=1e-4)` → `Softmax`. Phase A: 6 epochs head (`lr=1e-3`); Phase B: 12 epochs top 30 backbone layers (`lr=1e-4`, label smoothing `0.1`, EarlyStopping, ReduceLROnPlateau). Produces a 126-operator, 262-tensor TFLite graph.
-- **v2 & v3 Clean (`targeted_model_improvement.py`, `retrain_clean_model.py`):** Bypasses a Windows WDAC block on TensorFlow's `_pywrap_tfe.pyd` by loading the TFLite FlatBuffer schema directly (`FlatBufferTFLiteRunner`), reconstructing the exact 126-op graph as a PyTorch `MobileNetV3SplitGraph` (freezing trunk `Op #0..#93` → Tensor `#229` `[B, 7, 7, 160]`, fine-tuning `Op #94..#120` with AdamW, CosineAnnealingLR, Mixup `Beta(0.2,0.2)`, class-balanced Focal Loss `gamma=1.15`, label smoothing `0.05`, and L2-SP anchor regularization `4e-3`), and writing weights back into valid FP32 and Dynamic-Range INT8 TFLite FlatBuffers.
-
-### 6.3 Verified Model Artifacts & Performance Table
-
-SHA-256 checksums verified directly from disk:
-
-| File | Size | Format | Clean Test Acc (84 imgs) | Weighted F1 | Mean CPU Latency | SHA-256 (Prefix) | Status |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| `app/src/main/assets/backbone.tflite` | 3.14 MB | MobileNetV3-L FP16 (`7×7×960`) | — | — | — | `D8F2648E...` | **Bundled Feature Extractor** (used by `extractFeatures()` for experimental adapter) |
-| `app/src/main/assets/stratum_defect_detector.tflite` | 3.28 MB | Dynamic-Range INT8 (**v2**) | **98.81%** (83/84) | **98.81%** | **37.63 ms** (host CPU TFLite XNNPACK) | `D7534218...` | **SELECTED & DEPLOYED IN APK** (byte-identical to `v2_quantized`, 0 high-conf test errors) |
-| `data/models/stratum_mobilenetv3_quantized.tflite` | 3.28 MB | Dynamic-Range INT8 (v1) | 96.43% (81/84) | 96.30% | — | `2E9E1749...` | Baseline (`v1_backup` match) |
-| `data/models/stratum_mobilenetv3_v2_quantized.tflite` | 3.28 MB | Dynamic-Range INT8 (v2) | **98.81%** (83/84) | **98.81%** | 37.63 ms (host CPU) | `D7534218...` | **Selected final release model** (sole test error at 45.05% routed to `REQUIRES_INSPECTION`) |
-| `data/models/stratum_mobilenetv3_v3_clean_quantized.tflite` | 3.28 MB | Dynamic-Range INT8 (v3 clean) | 97.62% (82/84) | 97.58% | — | `017962F7...` | Alternative candidate (1 high-conf test error at 71.56% on `CORROSION_RUST_0013.jpg`) |
-| `data/models/stratum_mobilenetv3_fp16.tflite` | 5.97 MB | Float16 weights | — | — | — | `BA050D96...` | Audit comparison build |
-| `data/models/stratum_mobilenetv3_int8_full.tflite` | 3.48 MB | Full Static INT8 (150-img cal) | — | — | — | `6CE12AC8...` | Audit comparison build |
-| `data/models/*_fp32.tflite` (v1, v2, v3) | 11.85 MB | Float32 reference | — | — | ~8 ms | `13DE3B9F` / `F1606D99` / `F866116D` | Training reference builds |
-
-### 6.4 Selected Model (`v2_quantized`) Per-Class Clean Test Metrics (`data/processed_v3_clean/test`, 84 Images)
-
-| Class | Support | Precision | Recall | F1 Score | Misclassifications |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| `CORROSION_RUST` | 16 | 100.00% | 93.75% | **96.77%** | 1 (`CORROSION_RUST_0001.jpg` → `WELD_DEFECT` at 45.05%, caught by `< 0.65` `REQUIRES_INSPECTION`) |
-| `STRUCTURAL_CRACK` | 17 | 100.00% | 100.00% | **100.00%** | 0 |
-| `WELD_DEFECT` | 18 | 94.74% | 100.00% | **97.30%** | 0 |
-| `SURFACE_DAMAGE` | 15 | 100.00% | 100.00% | **100.00%** | 0 |
-| `SOUND_EQUIPMENT` | 18 | 100.00% | 100.00% | **100.00%** | 0 |
-
-*(Full side-by-side comparison of `v1_quantized`, `v2_quantized`, `v3_clean_quantized`, and the deployed APK asset is recorded in `data/final_release_model_comparison.json` via `scripts/evaluate_final_models.py`. Caveat: `v2_quantized` was trained prior to v3's 36-image non-test quarantine, though exact cross-split overlap against the 84 clean test images is mathematically `0`. On-device Android latency requires a physical phone benchmark and is not extrapolated from host x86 CPU timing.)*
 
 ---
 
@@ -624,8 +586,8 @@ python -m pytest server/test_gateway.py -p no:hypothesispytest -v
 # 3. Run the 8-test Automated Platform Verification Suite (while server is running)
 python scripts/test_stratum_platform.py
 
-# 4. Run the Clean Dataset Model Evaluation Comparison (v1 vs v2 vs v3 vs deployed asset)
-python scripts/evaluate_final_models.py
+# 4. Compare the original and current classifiers on the prepared v4 holdout
+python scripts/evaluate_inspection.py
 
 # 5. Run all Android JVM Unit Tests (48 tests)
 .\gradlew.bat testDebugUnitTest

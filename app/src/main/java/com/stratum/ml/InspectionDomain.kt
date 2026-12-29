@@ -10,6 +10,11 @@ sealed interface InspectionResult {
 
     data class Assessed(override val detections: List<Detection>) : InspectionResult
 
+    /** An ambiguous inspection is never a clearance, finding, or automatic alert. */
+    object Inconclusive : InspectionResult {
+        override val detections = emptyList<Detection>()
+    }
+
     object OutsideDomain : InspectionResult {
         override val detections = emptyList<Detection>()
     }

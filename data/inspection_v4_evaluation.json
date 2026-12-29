@@ -1,0 +1,391 @@
+{
+  "labels": [
+    "CORROSION_RUST",
+    "STRUCTURAL_CRACK",
+    "WELD_DEFECT",
+    "SURFACE_DAMAGE",
+    "SOUND_EQUIPMENT",
+    "OTHER"
+  ],
+  "manifest_sha256": "6cdacaa8d020026c4c2cc63107c37191b8376ee2ce5b3a93aa7c70be3e90199e",
+  "train": [
+    236,
+    258,
+    145,
+    206,
+    324,
+    384
+  ],
+  "test": [
+    59,
+    65,
+    36,
+    51,
+    81,
+    96
+  ],
+  "v2": {
+    "model_sha256": "d7534218546c3368f4cf3bbc1e2ef6ad9a92bc20849be2fa06141e12a9948256",
+    "filter_sha256": "35c954bec9051366cc6e5344194c24b0da74cb1b1649445d986940e2adeeb0d7",
+    "raw": {
+      "correct_tags": 129,
+      "inspection_accuracy": 0.441781,
+      "macro_f1": 0.392079,
+      "defects_called_sound": 105,
+      "sound_called_defect": 38,
+      "inspections_rejected": 0,
+      "other_rejected": 0,
+      "confusion_rows_actual": [
+        [
+          53,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          65,
+          0
+        ],
+        [
+          3,
+          0,
+          28,
+          0,
+          5,
+          0
+        ],
+        [
+          4,
+          1,
+          12,
+          5,
+          29,
+          0
+        ],
+        [
+          1,
+          0,
+          25,
+          12,
+          43,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "host_pipeline": {
+      "correct_tags": 117,
+      "inspection_accuracy": 0.400685,
+      "macro_f1": 0.364696,
+      "defects_called_sound": 94,
+      "sound_called_defect": 36,
+      "inspections_rejected": 27,
+      "other_rejected": 87,
+      "confusion_rows_actual": [
+        [
+          51,
+          0,
+          0,
+          0,
+          6,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          64,
+          0
+        ],
+        [
+          3,
+          0,
+          27,
+          0,
+          2,
+          4
+        ],
+        [
+          5,
+          0,
+          9,
+          3,
+          22,
+          12
+        ],
+        [
+          1,
+          0,
+          23,
+          12,
+          36,
+          9
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          4,
+          87
+        ]
+      ]
+    },
+    "android_pipeline": {
+      "correct_tags": 119,
+      "inspection_accuracy": 0.407534,
+      "macro_f1": 0.37021,
+      "defects_called_sound": 97,
+      "sound_called_defect": 34,
+      "inspections_rejected": 25,
+      "other_rejected": 87,
+      "confusion_rows_actual": [
+        [
+          51,
+          0,
+          0,
+          0,
+          6,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          65,
+          0
+        ],
+        [
+          3,
+          0,
+          28,
+          0,
+          4,
+          1
+        ],
+        [
+          6,
+          0,
+          8,
+          3,
+          22,
+          12
+        ],
+        [
+          0,
+          0,
+          24,
+          10,
+          37,
+          10
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          4,
+          87
+        ]
+      ]
+    },
+    "host_android_disagreements": 13
+  },
+  "v4": {
+    "model_sha256": "18edb0a378fb97ffe8fb02d51a7caa5212ac19c3e06ec82a7a63620221cfbd1a",
+    "filter_sha256": "a1e5f92ee4b2a9af91ba7058fa10d2bd8502c958fe4b62ad7329599fc174e111",
+    "raw": {
+      "correct_tags": 275,
+      "inspection_accuracy": 0.941781,
+      "macro_f1": 0.936055,
+      "defects_called_sound": 2,
+      "sound_called_defect": 10,
+      "inspections_rejected": 0,
+      "other_rejected": 0,
+      "confusion_rows_actual": [
+        [
+          57,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          65,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          34,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          48,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          5,
+          71,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "host_pipeline": {
+      "correct_tags": 271,
+      "inspection_accuracy": 0.928082,
+      "macro_f1": 0.920721,
+      "defects_called_sound": 2,
+      "sound_called_defect": 12,
+      "inspections_rejected": 2,
+      "other_rejected": 93,
+      "confusion_rows_actual": [
+        [
+          56,
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          65,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          34,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          48,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          6,
+          68,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          93
+        ]
+      ]
+    },
+    "android_pipeline": {
+      "correct_tags": 272,
+      "inspection_accuracy": 0.931507,
+      "macro_f1": 0.924869,
+      "defects_called_sound": 2,
+      "sound_called_defect": 12,
+      "inspections_rejected": 2,
+      "other_rejected": 93,
+      "confusion_rows_actual": [
+        [
+          56,
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          65,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          34,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          49,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          6,
+          68,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          93
+        ]
+      ]
+    },
+    "host_android_disagreements": 1
+  }
+}

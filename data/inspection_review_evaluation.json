@@ -1,0 +1,154 @@
+{
+  "labels": [
+    "CORROSION_RUST",
+    "STRUCTURAL_CRACK",
+    "WELD_DEFECT",
+    "SURFACE_DAMAGE",
+    "SOUND_EQUIPMENT",
+    "OTHER",
+    "REVIEW"
+  ],
+  "manifest_sha256": "6cdacaa8d020026c4c2cc63107c37191b8376ee2ce5b3a93aa7c70be3e90199e",
+  "challenge_sha256": "e8ac72173c83da72db5fd6c38034019deaf91b5777bc87f14957dc5e19adce71",
+  "classifier_sha256": "18edb0a378fb97ffe8fb02d51a7caa5212ac19c3e06ec82a7a63620221cfbd1a",
+  "filter_sha256": "a1e5f92ee4b2a9af91ba7058fa10d2bd8502c958fe4b62ad7329599fc174e111",
+  "verifier_sha256": "bbb205e93a172fea835cfc01ee9e6d44a51e94dfda11f37181c80c91dc7746bf",
+  "android": {
+    "inspections": 292,
+    "correct_tags": 247,
+    "tagged": 258,
+    "accuracy_all": 0.84589,
+    "accuracy_tagged": 0.957364,
+    "defects_called_sound": 0,
+    "sound_called_defect": 7,
+    "inspections_for_review": 31,
+    "inspections_rejected": 3,
+    "unrelated_rejected": 95,
+    "unrelated_total": 96,
+    "confusion_rows_actual": [
+      [
+        56,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        65,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        33,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        45,
+        0,
+        0,
+        5
+      ],
+      [
+        0,
+        0,
+        5,
+        2,
+        48,
+        1,
+        25
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        95,
+        0
+      ]
+    ]
+  },
+  "challenge": {
+    "inspections": 111,
+    "correct_tags": 62,
+    "tagged": 83,
+    "accuracy_all": 0.558559,
+    "accuracy_tagged": 0.746988,
+    "defects_called_sound": 0,
+    "sound_called_defect": 17,
+    "inspections_for_review": 15,
+    "inspections_rejected": 13,
+    "unrelated_rejected": 50,
+    "unrelated_total": 50,
+    "confusion_rows_actual": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        13,
+        0,
+        0,
+        5,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        14,
+        0,
+        23,
+        8,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        50,
+        0
+      ]
+    ]
+  }
+}

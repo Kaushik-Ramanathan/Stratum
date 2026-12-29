@@ -25,20 +25,20 @@ The Android app checks whether a photo resembles a supported inspection surface 
 
 ## Model evaluation
 
-The table reports the quantized MobileNetV3-Large v2 classifier's performance on 84 audited test images. These measurements cover the classifier alone. The public repository contains evaluation reports and model artifacts. Benchmark images are maintained locally.
+Stratum uses a five-tag MobileNetV3-Large classifier and a spatial verifier. The training pipeline split 1,941 photos into 1,553 training and 388 test images. The verifier can ask for a closer photo or manual review when the predictions disagree.
 
-| Metric | Recorded result |
-| --- | --- |
-| Test accuracy | 98.81% (83/84) |
-| Weighted F1 | 98.81% |
-| Model size | 3.28 MiB |
-| Mean host CPU inference latency | 37.63 ms |
+| Android 14 emulator replay | Original v2 | Retrained v4 | v4 with verifier |
+| --- | ---: | ---: | ---: |
+| Correct tags across all 292 inspection images | 119 | 272 | 247 |
+| Defects classified as sound | 97/211 | 2/211 | 0/211 |
+| Sound images classified as defective | 34/81 | 12/81 | 7/81 |
+| Unrelated photos rejected | 87/96 | 93/96 | 95/96 |
 
-The classifier covers corrosion/rust, structural cracks, weld defects, surface damage and sound equipment. The default confidence threshold for manual review is 0.65. The benchmark is small and host CPU timings differ from mobile-device performance. Field validation remains necessary.
+The current app assigned 258 tags, of which 247 were correct (95.74%). It requested manual review on 31 inspections and rejected three. Counting every inspection, 84.59% received the right tag. Both previously missed defects went to manual review.
 
-The camera's separate [photo filter](docs/ML_AND_VERIFICATION.md#rejecting-unrelated-photos) accepted 82 of the 84 inspection images and rejected two surface damage examples. If Stratum displays **Random object detected**, it has made no equipment assessment. Retake the photo or mark the finding manually.
+A separate, harder set of 111 inspections yielded 62 correct tags with 28 reviews or rejections. Wide shots containing multiple welds remain difficult. Use close-ups of one area. These development results do not establish field accuracy or certify equipment condition.
 
-[Full model comparison](data/final_release_model_comparison.json) · [Dataset audit](final_dataset_quality_audit.md) · [Model evaluation](final_model_evaluation_report.md)
+[Training and limitations](docs/ML_AND_VERIFICATION.md) · [Current Android results](data/inspection_review_evaluation.json) · [Earlier comparison](data/inspection_v4_evaluation.json) · [Split manifest](data/inspection_v4.csv)
 
 ## Architecture
 

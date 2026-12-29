@@ -3,5 +3,7 @@ gradlew text eol=lf
 *.bat text eol=crlf
 *.tflite binary
 *.bin binary
+data/inspection_v4.csv text eol=lf
+data/inspection_challenge.csv text eol=lf
 *.jpg binary
 *.png binary

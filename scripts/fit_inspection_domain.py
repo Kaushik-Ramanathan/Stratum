@@ -1,4 +1,4 @@
-"""Fit the offline inspection filter using the bundled backbone and local audit splits."""
+"""Historical v2 filter experiment. For the current model use train_inspection.py."""
 from pathlib import Path
 import struct
 
@@ -53,7 +53,9 @@ def fit(known, other, validation):
     axes = vectors[:, -RANK:].T.astype("<f4")
     energy = np.sum((validation @ axes.T) ** 2, axis=1)
     threshold = np.percentile(energy, 5)
-    with (ASSETS / "inspection_domain.bin").open("wb") as output:
+    folder = ROOT / "build/inspection-v2"
+    folder.mkdir(exist_ok=True, parents=True)
+    with (folder / "inspection_domain.bin").open("wb") as output:
         output.write(struct.pack("<4sf", b"SID1", threshold))
         output.write(axes.tobytes())
     print(f"Exported {RANK} axes, minimum projected energy {threshold:.6f}")

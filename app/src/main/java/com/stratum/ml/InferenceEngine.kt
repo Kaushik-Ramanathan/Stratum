@@ -63,6 +63,9 @@ class InferenceEngine(private val context: Context) {
     private val inspectionDomain by lazy {
         context.assets.open(InspectionDomain.FILE).use { InspectionDomain.load(it.readBytes()) }
     }
+    private val verifier by lazy {
+        context.assets.open(InspectionVerifier.FILE).use { InspectionVerifier.load(it.readBytes()) }
+    }
     private var isEndToEndClassifier = false
     private var gpuDelegate: GpuDelegate? = null
     private var adapter: ModelAdapter = ModelAdapter()
@@ -164,123 +167,82 @@ class InferenceEngine(private val context: Context) {
         // The five-way softmax must choose a label even for unrelated objects.
         // Use real features only. A missing model must surface as an analysis error.
         val extractor = checkNotNull(getOrCreateBackboneInterpreter()) { "Inspection model unavailable" }
-        val features = extractRealFeatures(bitmap, extractor).first
+        val (features, spatial) = extractRealFeatures(bitmap, extractor)
         if (!inspectionDomain.accepts(features)) return InspectionResult.OutsideDomain
-        return InspectionResult.Assessed(classify(bitmap, machineId))
+        val evidence = verifier.checkFrame(features, spatial)
+        if (evidence.outside) return InspectionResult.OutsideDomain
+        if (!isEndToEndClassifier) return InspectionResult.Inconclusive
+        val probs = classify(bitmap)
+        when (evidence.decide(probs)) {
+            InspectionVerifier.Decision.OUTSIDE -> return InspectionResult.OutsideDomain
+            InspectionVerifier.Decision.REVIEW -> return InspectionResult.Inconclusive
+            InspectionVerifier.Decision.SOUND -> return InspectionResult.Assessed(emptyList())
+            InspectionVerifier.Decision.DEFECT -> Unit
+        }
+        val index = probs.indices.maxBy { probs[it] }
+        val finding = makeFinding(bitmap, machineId, index, probs[index])
+        return InspectionResult.Assessed(listOf(finding))
     }
 
-    private fun classify(bitmap: Bitmap, machineId: String): List<Detection> {
-        val startTime = System.currentTimeMillis()
+    // Let CameraViewModel surface inference failures instead of turning a heuristic
+    // or an empty list into an apparently successful inspection.
+    private fun classify(bitmap: Bitmap): FloatArray {
+        val activeInterpreter = checkNotNull(interpreter) { "Classifier unavailable" }
+        val scaled = Bitmap.createScaledBitmap(bitmap, INPUT_SIZE, INPUT_SIZE, true)
+        val pixels = IntArray(INPUT_SIZE * INPUT_SIZE)
+        scaled.getPixels(pixels, 0, INPUT_SIZE, 0, 0, INPUT_SIZE, INPUT_SIZE)
 
-        var detectedLabel = "Sound Equipment"
-        var canonicalCategory = "SOUND_EQUIPMENT"
-        var confidence = 0.50f
-        var isSound = true
-        var runnerUpLabel = "Sound Equipment"
-        var runnerUpProb = 0.0f
-
-        if (isEndToEndClassifier && interpreter != null) {
-            try {
-                val activeInterpreter = interpreter!!
-                val scaled = Bitmap.createScaledBitmap(bitmap, INPUT_SIZE, INPUT_SIZE, true)
-                val pixels = IntArray(INPUT_SIZE * INPUT_SIZE)
-                scaled.getPixels(pixels, 0, INPUT_SIZE, 0, 0, INPUT_SIZE, INPUT_SIZE)
-
-                // Inspect input tensor type to support both FLOAT32 [0,255] and INT8/UINT8 quantized inputs
-                val inTensor = activeInterpreter.getInputTensor(0)
-                val inDataType = inTensor.dataType()
-                val inputBuffer: ByteBuffer = if (inDataType == org.tensorflow.lite.DataType.INT8 || inDataType == org.tensorflow.lite.DataType.UINT8) {
-                    val qParams = inTensor.quantizationParams()
-                    val scale = if (qParams.scale > 0f) qParams.scale else 1.0f
-                    val zp = qParams.zeroPoint
-                    val isSigned = (inDataType == org.tensorflow.lite.DataType.INT8)
-                    ByteBuffer.allocateDirect(1 * INPUT_SIZE * INPUT_SIZE * 3).apply {
-                        order(ByteOrder.nativeOrder())
-                        rewind()
-                        for (p in pixels) {
-                            val r = (p shr 16 and 0xFF).toFloat()
-                            val g = (p shr 8 and 0xFF).toFloat()
-                            val b = (p and 0xFF).toFloat()
-                            for (c in floatArrayOf(r, g, b)) {
-                                val q = kotlin.math.round(c / scale + zp).toInt()
-                                val clamped = if (isSigned) q.coerceIn(-128, 127) else q.coerceIn(0, 255)
-                                put(clamped.toByte())
-                            }
-                        }
-                        rewind()
-                    }
-                } else {
-                    // Standard FLOAT32 [0.0, 255.0] RGB input (matches MobileNetV3 in-graph Rescaling layer)
-                    ByteBuffer.allocateDirect(1 * INPUT_SIZE * INPUT_SIZE * 3 * 4).apply {
-                        order(ByteOrder.nativeOrder())
-                        rewind()
-                        for (p in pixels) {
-                            val r = (p shr 16 and 0xFF).toFloat()
-                            val g = (p shr 8 and 0xFF).toFloat()
-                            val b = (p and 0xFF).toFloat()
-                            putFloat(r)
-                            putFloat(g)
-                            putFloat(b)
-                        }
-                        rewind()
+        // Inspect input tensor type to support both FLOAT32 [0,255] and INT8/UINT8 quantized inputs
+        val inTensor = activeInterpreter.getInputTensor(0)
+        val inDataType = inTensor.dataType()
+        val inputBuffer: ByteBuffer = if (inDataType == org.tensorflow.lite.DataType.INT8 || inDataType == org.tensorflow.lite.DataType.UINT8) {
+            val qParams = inTensor.quantizationParams()
+            val scale = if (qParams.scale > 0f) qParams.scale else 1.0f
+            val zp = qParams.zeroPoint
+            val isSigned = (inDataType == org.tensorflow.lite.DataType.INT8)
+            ByteBuffer.allocateDirect(1 * INPUT_SIZE * INPUT_SIZE * 3).apply {
+                order(ByteOrder.nativeOrder())
+                rewind()
+                for (p in pixels) {
+                    val r = (p shr 16 and 0xFF).toFloat()
+                    val g = (p shr 8 and 0xFF).toFloat()
+                    val b = (p and 0xFF).toFloat()
+                    for (c in floatArrayOf(r, g, b)) {
+                        val q = kotlin.math.round(c / scale + zp).toInt()
+                        val clamped = if (isSigned) q.coerceIn(-128, 127) else q.coerceIn(0, 255)
+                        put(clamped.toByte())
                     }
                 }
-                if (scaled !== bitmap) scaled.recycle()
-
-                val outputProbs = Array(1) { FloatArray(5) }
-                Log.i(TAG, "⚡ Running TFLite forward pass on 224x224 input (dtype=$inDataType)...")
-                activeInterpreter.run(inputBuffer, outputProbs)
-                val probs = outputProbs[0]
-                Log.i(TAG, "✅ TFLite forward pass complete! Raw probs: ${probs.joinToString { String.format("%.3f", it) }}")
-
-                val sortedIndices = probs.indices.sortedByDescending { probs[it] }
-                val topIdx = sortedIndices[0]
-                val secondIdx = sortedIndices.getOrElse(1) { 4 }
-                val topProb = probs[topIdx]
-
-                detectedLabel = CLASS_LABELS.getOrElse(topIdx) { "Sound Equipment" }
-                canonicalCategory = CANONICAL_TAXONOMY.getOrElse(topIdx) { "SOUND_EQUIPMENT" }
-                runnerUpLabel = CLASS_LABELS.getOrElse(secondIdx) { "Sound Equipment" }
-                runnerUpProb = probs[secondIdx]
-                confidence = topProb
-
-                // If SOUND_EQUIPMENT is predicted with low confidence (< confidenceThreshold) and
-                // the runner-up is a defect with >= 0.25 probability, route to REQUIRES_INSPECTION fallback
-                if (topIdx == 4 && topProb < confidenceThreshold && secondIdx != 4 && runnerUpProb >= 0.25f) {
-                    detectedLabel = runnerUpLabel
-                    canonicalCategory = CANONICAL_TAXONOMY.getOrElse(secondIdx) { "CORROSION_RUST" }
-                    isSound = false
-                } else {
-                    isSound = (topIdx == 4)
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "TFLite forward pass error: ${e.message}, falling back to signature analysis")
-                val analysis = analyzeDefectSignatures(bitmap)
-                detectedLabel = analysis.label
-                canonicalCategory = SeverityEngine.normalizeDefectKey(analysis.label)
-                confidence = analysis.confidence
-                isSound = analysis.isSound
+                rewind()
             }
         } else {
-            val analysis = analyzeDefectSignatures(bitmap)
-            detectedLabel = analysis.label
-            canonicalCategory = SeverityEngine.normalizeDefectKey(analysis.label)
-            confidence = analysis.confidence
-            isSound = analysis.isSound
+            // Standard FLOAT32 [0.0, 255.0] RGB input (matches MobileNetV3 in-graph Rescaling layer)
+            ByteBuffer.allocateDirect(1 * INPUT_SIZE * INPUT_SIZE * 3 * 4).apply {
+                order(ByteOrder.nativeOrder())
+                rewind()
+                for (p in pixels) {
+                    val r = (p shr 16 and 0xFF).toFloat()
+                    val g = (p shr 8 and 0xFF).toFloat()
+                    val b = (p and 0xFF).toFloat()
+                    putFloat(r)
+                    putFloat(g)
+                    putFloat(b)
+                }
+                rewind()
+            }
         }
+        if (scaled !== bitmap) scaled.recycle()
 
-        val duration = System.currentTimeMillis() - startTime
+        val outputProbs = Array(1) { FloatArray(5) }
+        activeInterpreter.run(inputBuffer, outputProbs)
+        return outputProbs[0]
+    }
+
+    private fun makeFinding(bitmap: Bitmap, machineId: String, index: Int, confidence: Float): Detection {
+        val detectedLabel = CLASS_LABELS[index]
+        val canonicalCategory = CANONICAL_TAXONOMY[index]
         val activeThreshold = confidenceThreshold
-        val requiresInspection = (!isSound && confidence < activeThreshold)
-
-        Log.i(
-            TAG,
-            "⚡ On-device inference: $detectedLabel [$canonicalCategory] (${(confidence * 100).toInt()}%, threshold=${(activeThreshold * 100).toInt()}%, requiresInspection=$requiresInspection) in ${duration}ms"
-        )
-
-        if (isSound || confidence < CONFIDENCE_THRESHOLD) {
-            return emptyList()
-        }
+        val requiresInspection = confidence < activeThreshold
 
         // Locate defect bounding box in bitmap
         val bbox = estimateDefectBoundingBox(bitmap, detectedLabel)
@@ -301,24 +263,22 @@ class InferenceEngine(private val context: Context) {
         }
         val predictionStatus = if (requiresInspection) STATUS_REQUIRES_INSPECTION else STATUS_CONFIRMED
 
-        return listOf(
-            Detection(
-                id = UUID.randomUUID().toString(),
-                boundingBox = bbox,
-                className = finalDisplayName,
-                classIndex = classIndex,
-                confidence = confidence,
-                featureVector = null,
-                spatialFeatures = null,
-                severityLevel = severityRec.level.name,
-                riskScore = severityRec.riskScore,
-                severityRationale = severityRec.rationale,
-                machineId = machineId,
-                timestamp = System.currentTimeMillis(),
-                requiresInspection = requiresInspection,
-                predictionStatus = predictionStatus,
-                canonicalCategory = canonicalCategory
-            )
+        return Detection(
+            id = UUID.randomUUID().toString(),
+            boundingBox = bbox,
+            className = finalDisplayName,
+            classIndex = classIndex,
+            confidence = confidence,
+            featureVector = null,
+            spatialFeatures = null,
+            severityLevel = severityRec.level.name,
+            riskScore = severityRec.riskScore,
+            severityRationale = severityRec.rationale,
+            machineId = machineId,
+            timestamp = System.currentTimeMillis(),
+            requiresInspection = requiresInspection,
+            predictionStatus = predictionStatus,
+            canonicalCategory = canonicalCategory
         )
     }
 
